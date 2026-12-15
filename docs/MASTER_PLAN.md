@@ -1,101 +1,92 @@
 # MARK 34 — Leaf Gallery Master Plan
 
-**Status:** Planning baseline  
-**Product:** Leaf Gallery (locked)  
-**Platform:** Native Android  
-**Build environment:** Google AI Studio Android Build mode  
+**Product:** Leaf Gallery (locked) | **ID:** MARK 34  
+**Platform:** Native Android | **Build environment:** Google AI Studio  
 **Stack:** Kotlin + Jetpack Compose  
-**Runtime:** Local-only, offline, no AI APIs.
+**Runtime:** Local/offline; no AI API of any provider.
 
 ## 1. Goal
 
-Build a reliable, lightweight Android gallery for local photos/videos. No login, cloud backup, automatic uploads, API keys, AI APIs or server dependency.
+A reliable, lightweight gallery for local photos/videos. No login, cloud backup, automatic upload, API keys, AI APIs or remote runtime dependency.
 
-## 2. Non-negotiable product rules
+## 2. Non-negotiable principles
 
-- No API keys, tokens or credentials in the APK.
-- No AI API from any provider: Gemini, OpenAI, Claude, Groq, OpenRouter, Hugging Face Inference API or any other hosted AI service.
-- No remote AI inference, cloud AI processing, server or external runtime API dependency.
-- No login, sign-up, cloud backup or automatic media upload.
-- No Firebase AI Logic, Firebase Auth, Firestore, Cloud Storage, analytics, ads or telemetry.
-- No INTERNET permission or network client by default; any exception needs explicit approval.
-- All approved features must be built into the app and work locally/offline.
-- On-device ML is allowed only as a separately approved feature with a measured model/device/size impact.
-- Keep the install size as small as practical.
-- Use Kotlin + Jetpack Compose in AI Studio. No Rust/NDK in the first release.
-- Keep MARK 34 separate; preserve every other MARK project's files and workflows.
+- No AI API from any provider: Gemini, OpenAI, Claude, Groq, OpenRouter, Hugging Face Inference or other hosted model service.
+- No remote AI processing, backend, API keys or credentials.
+- No cloud backup, account, automatic upload, analytics, ads or telemetry.
+- No INTERNET permission/network client by default.
+- Built-in approved tools run locally/offline.
+- On-device ML is a separate candidate and needs a model/device/size assessment.
+- Minimize dependencies/assets and keep package size small.
+- Kotlin + Compose in AI Studio; no Rust/NDK in the first release.
+- MARK 34 isolated from every other MARK project.
 
 ## 3. Phases
 
-### Phase 0 — Repository and documentation baseline
-- [x] Verify repository and branch.
-- [x] Inspect original tree.
-- [x] Establish project documentation and boundaries.
+### Phase 0 — Repository/docs baseline
+- [x] Verify repository and inspect original files.
+- [x] Establish rules and documentation.
 
 ### Phase 1 — Requirements discovery
-- [x] Record local media, no-login and no-cloud requirements.
-- [x] Record no API keys and no AI API of any provider.
-- [x] Record in-built/offline feature rule and size objective.
+- [x] Record local media/no-login/no-cloud requirements.
+- [x] Record no AI API of any provider.
+- [x] Record offline and minimum-size constraints.
 - [x] Prepare Phase 1 plan, file tree, plan tree and prompt tree.
-- [x] Research Kotlin vs Rust and the AI Studio Android workflow.
-- [ ] Capture the user's remaining ideas.
-- [ ] Define exact feature behaviour and acceptance criteria.
-- [ ] Resolve media types, actions and permission edge cases.
-- [ ] Assess offline feasibility, dependencies, model size and device requirements.
-- [ ] Prioritize P0/P1/P2/out-of-scope.
-- [ ] Obtain explicit first-release approval.
+- [x] Research Kotlin vs Rust / AI Studio.
+- [x] Research Android media permissions and Play photo/video permission policy.
+- [x] Prepare preliminary local feature feasibility matrix.
+- [ ] Capture remaining user ideas.
+- [ ] Define exact behaviour and acceptance criteria.
+- [ ] Resolve media types/actions and permission edge cases.
+- [ ] Prioritize P0/P1/P2.
+- [ ] Obtain first-release approval.
 
-**Exit:** first-release requirements are testable, privacy and permission behaviour is clear, AI API ban is explicit, sizes/risks are understood, and the user approves scope.
+**Exit:** testable first-release scope and explicit user approval.
 
-### Phase 2 — Product and UX design
-- [ ] Navigation and screen inventory.
-- [ ] User flows for approved P0 features.
-- [ ] Wireframes and visual system.
-- [ ] Loading, empty, denied, partial-access and error states.
-- [ ] Accessibility and responsive review.
+### Phase 2 — Product/UX
+- [ ] Navigation/screens, user flows, wireframes.
+- [ ] Permission/empty/loading/error states.
+- [ ] Accessibility/responsive review.
 - [ ] User approval.
 
-### Phase 3 — Technical architecture
-- [ ] Confirm SDK/support matrix and AI Studio export workflow.
-- [ ] Kotlin/Compose, one Activity and one module.
-- [ ] MediaStore/ContentResolver and permission-state design.
-- [ ] Local-only data model.
-- [ ] Minimal dependency review.
-- [ ] API/network/manifest/SDK audit.
-- [ ] Release optimization and measurable size baseline.
+### Phase 3 — Architecture
+- [ ] Kotlin/Compose single Activity/module.
+- [ ] MediaStore/ContentResolver and permission model.
+- [ ] Local data lifecycle.
+- [ ] Minimal dependency and privacy audit.
+- [ ] Release optimization and size baseline.
 - [ ] User approval.
 
-### Phase 4 — Approved implementation
+### Phase 4 — Implementation
 - [ ] Permission onboarding.
-- [ ] Local media browsing/viewing.
-- [ ] Approved built-in local tools.
-- [ ] Offline and failure-state handling.
+- [ ] Local media browse/view.
+- [ ] Approved tools only.
+- [ ] Offline/error handling.
 
-### Phase 5 — Quality and privacy
-- [ ] Build, lint, unit and instrumentation tests.
-- [ ] Permission and partial-access matrix.
-- [ ] Network-disabled operation test.
-- [ ] AI API/key/backend/SDK audit.
-- [ ] Performance, memory, crash and ANR tests.
-- [ ] Measured APK/AAB size.
-- [ ] Physical-device smoke test.
+### Phase 5 — Quality/privacy
+- [ ] Build, lint, unit and device tests.
+- [ ] Permission/partial-access test matrix.
+- [ ] Network-disabled and no-AI-API audit.
+- [ ] Performance/crash tests.
+- [ ] APK/AAB size measure.
+- [ ] Real-device verification.
 
 ### Phase 6 — Release
-- [ ] Identity/version/signing check.
-- [ ] Optimized release artifact.
-- [ ] Install and test exact APK.
-- [ ] Record checksum and measured size.
-- [ ] User release approval.
+- [ ] Identity/signing/version check.
+- [ ] Optimized artifact.
+- [ ] Install/test exact APK.
+- [ ] Checksum/size and user approval.
 
-## 4. Planning artefacts
+## 4. Planning documents
 
 - [Phase 1 plan](PHASE_1_PLAN.md)
 - [File tree](FILE_TREE.md)
 - [Plan tree](PLAN_TREE.md)
 - [Prompt tree](PROMPT_TREE.md)
-- [Prompt library](../prompts/README.md)
-- [Technical assessment](decisions/TECH_STACK.md)
+- [Feature feasibility](FEATURE_FEASIBILITY.md)
+- [AI Studio prompts](../prompts/README.md)
+- [Technology assessment](decisions/TECH_STACK.md)
 
 ## 5. Reporting
 
-Every milestone must report changed paths, commit, dependencies, manifest permissions, AI API/network audit, build/lint/test evidence, measured artifact size and known limitations. Never report planned work as completed.
+Report changed files/commit, dependency and manifest changes, no-AI-API/network audit, build/lint/tests, measured size and known limitations. Never state a planned task is complete.
