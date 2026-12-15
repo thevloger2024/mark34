@@ -61,6 +61,7 @@ The exact online-only features are still to be defined. Online connectivity does
 - [Change log](docs/CHANGELOG.md)
 - [Android media access research](docs/research/ANDROID_MEDIA_ACCESS.md)
 - [On-device image tools research](docs/research/ON_DEVICE_IMAGE_TOOLS.md)
+- [Built-in offline video tools research](docs/research/VIDEO_EDITING_TOOLS.md)
 
 ## Current status
 
