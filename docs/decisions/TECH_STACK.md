@@ -1,59 +1,76 @@
 # MARK 34 — Technology Stack Assessment
 
-**Checked:** 2026-12-15  
+**Research checked:** 2026-12-15  
 **Recommendation:** Kotlin + Jetpack Compose; no Rust in the AI Studio first release.
 
-## Google AI Studio native Android workflow
+## 1. Google AI Studio Android workflow
 
-The Android Build mode generates Kotlin + Jetpack Compose projects. Its Android-specific documentation lists a single Activity, single app module, Gradle Kotlin DSL, Compose/Material 3, browser emulator and ZIP project download. It currently states no NDK/native code support and ZIP download only for Android projects.
+Google's official Android Developers announcement (19 May 2026) says AI Studio can generate native Kotlin/Compose Android apps, preview them in a browser emulator, install to a phone using ADB, publish for Play internal testing, and hand off via ZIP download or direct GitHub export.
 
-Official doc: https://aistudio.google.com/docs/aistudio-android
+A separate Android-specific help page has described ZIP-only export and says GitHub export is not yet available. These official pages conflict. Verify the actual Android Build mode UI when using it; use GitHub export only if shown and confirm the destination repository and diff. ZIP export is the safe fallback.
 
-## Kotlin vs Rust
+Sources:
+- https://developer.android.com/blog/posts/build-native-android-apps-in-google-ai-studio
+- https://ai.google.dev/gemini-api/docs/aistudio-android
 
-| Area | Kotlin + Compose | Rust through JNI/NDK |
+## 2. Kotlin vs Rust
+
+| Area | Kotlin + Compose | Rust via JNI/NDK |
 |---|---|---|
-| AI Studio Android generator | Directly supported | Not supported as native code in the documented workflow |
-| Android UI | Direct Compose support | Needs a Kotlin/Java host or a different stack |
-| Platform APIs | Direct Android SDK access | JNI bridge generally needed |
-| Build complexity | Generated Gradle project | Extra Rust cross-compilation, ABI and JNI packaging |
-| Decision | First release | Not selected |
+| AI Studio Android generator | Direct supported path | NDK/native code not supported in documented workflow |
+| Android UI | Direct Compose | Needs Kotlin/Java host or different UI stack |
+| Android platform APIs | Direct Android SDK | JNI bridging usually required |
+| Build complexity | Generated Gradle project | Extra Rust toolchain, ABI builds and JNI integration |
+| First-release choice | Recommended | Not selected |
 
-Android is Kotlin-first: https://developer.android.com/kotlin/first  
-Android Rust JNI patterns: https://source.android.com/docs/setup/build/rust/building-rust-modules/android-rust-patterns
+Use Kotlin + Compose only for the first release. Revisit Rust only if later profiling proves a meaningful native-compute bottleneck and the project intentionally moves to a workflow that supports NDK.
 
-## Proposed lean architecture
+Sources:
+- https://developer.android.com/kotlin/first
+- https://source.android.com/docs/setup/build/rust/building-rust-modules/android-rust-patterns
 
-- One app module and one Activity.
+## 3. Absolute no-AI-API rule
+
+The installed app must not call an AI API from any provider:
+- Gemini / Google AI APIs.
+- OpenAI APIs.
+- Anthropic Claude APIs.
+- Groq, OpenRouter or any hosted model endpoint.
+- Hugging Face Inference API or equivalent AI model services.
+
+No remote AI inference, image/video upload, embedding call, hosted vision, semantic search or generative endpoint. Firebase AI Logic is also excluded because it still performs remote model inference. AI Studio may generate source code during development; this does not permit runtime model calls from the APK.
+
+## 4. On-device ML is not a remote AI API
+
+Local ML can avoid hosted inference, but models may add substantial download size, app storage, RAM, processing, battery use and device-compatibility constraints. Any local model requires separate feature approval and a written size/performance assessment.
+
+Android LiteRT documentation says its Google Play services-delivered runtime can avoid bundling the runtime/accelerator in the APK and quotes savings up to about 8 MB compared with bundling those runtime components. Model-file size is separate; Play services availability and device support must be checked.
+
+Source: https://developer.android.com/ai/custom
+
+## 5. Proposed lightweight architecture
+
+- One Activity, one app module.
 - Kotlin + Jetpack Compose.
 - MediaStore/ContentResolver for local media.
-- Version-aware permissions.
-- Local-only data and state.
-- Essential AndroidX dependencies only.
-- No server, API clients, Firebase, Internet permission, network SDKs, ads or telemetry.
-- No bundled ML model without approval.
+- Version-aware media permissions.
+- Local-only app state/data.
+- Essential AndroidX libraries only.
+- No backend, AI API clients, Firebase, network SDK, ads or telemetry.
+- No Rust/NDK in first release.
+- No model file before explicit approval.
 
-## App-size strategy
+## 6. App size strategy
 
-1. Minimize direct and transitive dependencies.
-2. Remove unused resources and duplicate assets.
-3. Avoid large bundled fonts, sample media, models and native libraries.
-4. Enable R8 and resource shrinking in the release build according to AGP version.
-5. Measure actual debug APK, release APK, AAB and installed size separately.
-6. Do not set an arbitrary MB target before the first minimal build.
+- Minimize direct/transitive dependencies, fonts, assets and duplicate resources.
+- Avoid demo photos/videos, bundled models and native binaries.
+- Use platform APIs where practical.
+- Enable R8 and resource optimization on release using the correct Android Gradle Plugin version.
+- Measure debug APK, release APK, AAB and installed size separately.
+- Set an MB goal only after the first minimal build has been measured.
 
-R8 official guide: https://developer.android.com/topic/performance/app-optimization/enable-app-optimization
+R8 guide: https://developer.android.com/topic/performance/app-optimization/enable-app-optimization
 
-## Offline feature feasibility
+## 7. Open decisions for Phase 3
 
-Basic gallery functions can use platform APIs/local code. Advanced AI tools such as generative object removal, semantic search and face embeddings need local models or significant algorithms. A local model can increase APK/storage/RAM usage; a remote model API is prohibited by current requirements. Assess each AI feature individually before approval.
-
-## Open Phase 3 decisions
-
-- Minimum and target SDK.
-- Android version/device support matrix.
-- Exact Compose/Material baseline.
-- Whether any local database is necessary.
-- Vault encryption design, if approved.
-- User-initiated share intent, if approved.
-- Actual app size target after baseline build.
+Minimum/target SDK; Android support matrix; exact Compose versions; need for local database; vault encryption if approved; user-initiated sharesheet; measured size target; actual AI Studio GitHub export availability.
