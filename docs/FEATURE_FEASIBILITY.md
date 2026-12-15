@@ -19,7 +19,7 @@
 | Rename/move/copy/delete | MediaStore and Storage Access Framework/system consent flows | No | Medium | Must design failure and confirmation paths |
 | Recently deleted/restore | MediaStore trash APIs where supported; otherwise a clearly defined app-managed trash design | No | Medium–high | Must not promise universal restore |
 | Basic photo editing | Kotlin/Android bitmap, Canvas and image-processing operations | No | Medium | Keep non-destructive and test memory use |
-| Video trim/edit | Android MediaCodec/MediaMuxer or AndroidX Media3 Transformer | No | Medium–high | Dependency and output size require measurement |
+| Video trim/edit/export | AndroidX Media3 Transformer; platform MediaCodec/MediaMuxer alternative | No, for local media and local export | Medium–high; codec/device compatibility and dependency size must be tested | Official docs cover trim, crop, rotate, resize, overlays/effects, audio processing and format conversion. Speed-change export and multi-clip/audio workflows need separate validation. See [video tools research](research/VIDEO_EDITING_TOOLS.md). |
 | Collage/slideshow | Local Compose/Canvas rendering | No | Low–medium | Possible without AI |
 | Duplicate detection | File metadata and local hashing; perceptual hashing if needed | No | Medium CPU/storage | Can start with exact duplicates; similarity is harder |
 | Smart folders/categories | Folder, MIME type and metadata rules | No | Low–medium | Non-AI classification candidate |
@@ -29,6 +29,14 @@
 | Object removal / generative fill | On-device model and local inference pipeline | No remote API, if truly local | Potentially very high | Separate from background cutout; do not promise until model/device/size test |
 | Private vault | App-private storage plus Android Keystore-backed encryption and a recovery design | No | Medium–high | Security design and duplicate storage cost required |
 | Home-screen widget | Android AppWidget/Glance (if library justified) | No | Low–medium | Candidate only |
+
+## Video editor feasibility
+
+Android Jetpack Media3 Transformer can edit local media and export locally. Documented operations include timestamp trimming, scaling/resizing, rotation, crop, text/image overlays, effects/filters, audio removal/processing and format conversion. The official guide currently illustrates Media3 1.11.1, but dependency adoption and size must be measured in the real build.
+
+Do not assume every phone codec/HDR path is supported. HDR editing depends on Android version and encoder capability. Some trim optimizations have compatibility constraints; MP4 edit-list trim can hide rather than fully remove unwanted frames in some players, so privacy-safe export must be verified. Speed-change export, split/join and replacement music/multi-track mixing need separate research.
+
+No video editor dependency is approved or added during Phase 1. See [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md).
 
 ## 2. Online + offline operating direction
 
