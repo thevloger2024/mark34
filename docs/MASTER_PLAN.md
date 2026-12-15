@@ -15,8 +15,10 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - No remote AI processing, backend, API keys or credentials.
 - No cloud backup, account, automatic upload, analytics, ads or telemetry.
 - No INTERNET permission/network client by default.
-- Built-in approved tools run locally/offline.
-- On-device ML is a separate candidate needing model/device/size assessment.
+- Support both online and offline operating conditions; the core gallery and every approved local feature run offline.
+- Built-in photo enhancement and background removal are requested, preferably offline and processed on-device only.
+- Exact online-only functions remain open; they must be named non-AI features and separately approved.
+- On-device ML requires model/device/size/licence assessment; no model is selected yet.
 - Minimize dependencies/assets; keep package size small.
 - Kotlin + Compose in AI Studio; no Rust/NDK in the first release.
 - MARK 34 remains isolated from every other MARK project.
@@ -36,7 +38,10 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Research Android media permissions and Play photo/video permission policy.
 - [x] Prepare preliminary local feature feasibility matrix.
 - [x] Draft acceptance criteria and verification matrix for confirmed requirements.
-- [ ] Capture remaining user ideas.
+- [x] Capture dual online/offline direction and on-device image enhancement/background-removal requests.
+- [x] Research candidate image models, licences, sizes and device-verification limits.
+- [ ] Capture remaining user ideas and define exact online-only functions.
+- [ ] Define enhancement operations, background-removal quality and model/package size/delivery.
 - [ ] Define exact behaviours and acceptance criteria for each approved first-release feature.
 - [ ] Resolve media types/actions and permission edge cases.
 - [ ] Prioritize P0/P1/P2.
@@ -87,6 +92,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [Plan tree](PLAN_TREE.md)
 - [Prompt tree](PROMPT_TREE.md)
 - [Feature feasibility](FEATURE_FEASIBILITY.md)
+- [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md)
 - [AI Studio prompts](../prompts/README.md)
 - [Technology assessment](decisions/TECH_STACK.md)
 
