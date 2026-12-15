@@ -1,48 +1,66 @@
 # Android Media Access — Research Notes
 
-**Date checked:** 2026-12-15  
-**Source priority:** Official Android Developers documentation.
+**Research checked:** 2026-12-15  
+**Sources:** Official Android Developers and Google Play policy documentation.
 
-## 1. Why this matters for Leaf Gallery
+## 1. Gallery access options
 
-Leaf Gallery is intended to be a gallery that browses photos and videos stored on the device. Android media permissions vary by OS version, and Android 14+ supports selected/partial access. The app must not interpret a partial grant as full-library access.
+Leaf Gallery is intended to behave as a gallery that browses user-permitted local photos/videos.
 
-## 2. Key platform points
+Two access patterns must not be confused:
+- **Photo Picker:** privacy-preserving, user-selected media access without granting full library permission. Good for apps that only need selected items.
+- **Full gallery:** maintains and manages the user's photo/video library. This may require persistent access through MediaStore and media permissions.
 
-- Android 13 (API 33) introduced separate image and video read permissions: `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO`.
-- For apps targeting Android 14 (API 34) or later, users can grant access to selected photos/videos rather than the entire library.
-- Android documents `READ_MEDIA_VISUAL_USER_SELECTED` for an app that maintains its own gallery interface and needs to handle selected-media access.
-- Re-check permissions when the app resumes. The user can change access from system settings while the app is in the background.
-- Query shared media through supported platform APIs; do not rely on a stale permanent cache of media URIs or permission state.
-- Treat selected-media URI access as something that can change or expire.
-- A full gallery experience differs from a one-off media picker. The final UX must decide whether it needs broad library browsing, selected-media-only browsing, or both.
+The user's product intent currently points toward a full local gallery, but the final scope and Play distribution plan must be confirmed in Phase 1.
 
-## 3. Initial implementation guidance (to validate during architecture phase)
+## 2. Version-aware media permissions
 
 | Android version | Permission model to account for |
 |---|---|
-| Android 12L (API 32) and lower | Legacy `READ_EXTERNAL_STORAGE` handling where needed. |
-| Android 13 (API 33) | `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO`. |
-| Android 14 (API 34) and later | Images/videos permissions plus selected-media handling with `READ_MEDIA_VISUAL_USER_SELECTED` where applicable. |
+| Android 12L / API 32 and lower | Legacy `READ_EXTERNAL_STORAGE` where needed. |
+| Android 13 / API 33 | Separate `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO`. |
+| Android 14 / API 34+ | Selected Photos Access; for custom permission-controlled galleries also handle `READ_MEDIA_VISUAL_USER_SELECTED` when appropriate. |
 
-Do not add broad all-files access (`MANAGE_EXTERNAL_STORAGE`) merely to build a photo/video gallery. Any special permission must have a separately justified, user-approved use case.
+Do not assume a grant means full access. Users may grant partial access, change permission in Settings, revoke permission or let selected URI access expire.
 
-## 4. Security and reliability checklist
+## 3. Permission UX
 
-- Request media permissions only when the user understands why access is needed.
-- Show clear UI when permission is denied or only some items are selected.
-- Provide a way to manage/reselect media where selected access is supported.
-- Re-check actual permission status after returning to the app.
-- Refresh media results after permission changes.
-- Do not upload media to a remote service.
-- Audit the app manifest, dependencies and network behaviour before release.
+- Explain the reason for media access before showing the Android system prompt.
+- Request permission when the user enters the gallery/media feature that needs access, not unexpectedly.
+- Handle full, partial/selected and denied access distinctly.
+- Provide an intentional user action before requesting permission again or asking them to reselect media.
+- Re-check permission between app foreground/resume lifecycle events.
+- Refresh media after changes; do not rely on stale lists or permission state.
+- Do not request broad all-files access for a standard photo/video gallery.
 
-## 5. Official references
+## 4. Local media query approach
 
-1. [Grant partial access to photos and videos](https://developer.android.com/about/versions/14/changes/partial-photo-video-access)
-2. [Access media files from shared storage](https://developer.android.com/training/data-storage/shared/media)
-3. [Android 14 behaviour changes](https://developer.android.com/about/versions/14/behavior-changes-14)
+Use Android `MediaStore` via `ContentResolver` for shared photos/videos. Query off the main thread, return only columns needed for the UI, paginate large libraries and load thumbnails efficiently. Android documents that images/screenshots typically map to Images collections and videos to Video collections. Download files may require Storage Access Framework for access to files created by other apps. EXIF location may require a separate permission and explicit consent.
 
-## 6. Limitations
+## 5. Google Play policy
 
-These notes are planning guidance, not a finished technical design. Confirm the final target SDK, supported Android versions and exact permission flow when the native project structure is available. Recheck the official documentation during implementation because platform requirements can evolve.
+Google Play restricts `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO` for apps targeting Android 13+:
+- Apps should use the Photo Picker when it is sufficient.
+- Apps whose core function manages and maintains users' photo/video libraries (such as gallery apps) may need broad access.
+- Apps requesting these permissions must submit a Play Console declaration explaining why Photo Picker/alternatives are insufficient.
+- `MANAGE_EXTERNAL_STORAGE` is a separate highly restricted permission and is not appropriate for a normal gallery.
+
+Before release, validate current Play policy and complete any required declaration and user-data disclosures.
+
+## 6. Official references
+
+1. https://developer.android.com/about/versions/14/changes/partial-photo-video-access
+2. https://developer.android.com/training/data-storage/shared/media
+3. https://support.google.com/googleplay/android-developer/answer/16935362
+4. https://support.google.com/googleplay/android-developer/answer/16558241
+
+## 7. Open decisions
+
+- Full gallery or selected-media-only experience.
+- Supported Android versions/device matrix.
+- Included media types and folders.
+- Whether EXIF location details are needed.
+- Whether users can modify/delete/share existing media.
+- Play distribution and media-permission declaration requirements.
+
+These are planning notes, not final implementation code. Re-check current platform and policy docs during Phase 3 and before submission.
