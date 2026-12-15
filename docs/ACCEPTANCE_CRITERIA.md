@@ -38,7 +38,13 @@ Dual online/offline operation is now a confirmed product direction, but exact on
 | Item becomes unavailable | Remove stale item or show clear unavailable state. |
 | Empty library | Clear empty state; no crash. |
 
-## 5. Requested image-tool verification (not yet approved for implementation)
+## 5. Video editor candidate verification (CAND-013; Pending)
+
+For any approved local video editor, run every edit/export with network disabled. Compare editor preview with the exported file. Test trim boundaries, crop/rotation metadata, resize/resolution, text/image overlays, filters, audio removal/processing, format conversion, progress, cancellation, failures, low storage, low memory, process interruption, battery/thermal load and codec/HDR support. Verify output on more than one player and confirm the original source file remains unchanged.
+
+Do not rely on MP4 edit-list trimming as secure deletion of excluded frames: test whether other players honour the edit list or expose pre-roll content. Speed-change export, split/join and multi-track music mix are NOT assumed supported until validated. All checks remain NOT RUN until a specific editor scope is approved and implementation exists.
+
+## 6. Requested image-tool verification (not yet approved for implementation)
 
 For background removal, test small and high-quality model candidates on the target handset; inspect hair/fur/fine edges, transparent subjects, multiple objects, complex backgrounds, latency, cold load, peak RAM, GPU fallback, cancellation, thermal behaviour and saved alpha output. Verify processing in airplane mode after any approved model asset is present locally.
 
@@ -46,7 +52,7 @@ For image enhancement, separate basic local adjustments from model-based low-lig
 
 For any optional model download, verify explicit user action, exact file size, checksum, licence, interrupted-download recovery, low-storage handling and offline use after download. These checks are NOT RUN until an exact feature/model is approved and implemented.
 
-## 6. Release evidence checklist
+## 7. Release evidence checklist
 
 - [ ] Supported Android/device matrix.
 - [ ] Clean-install permission tests.
@@ -61,6 +67,6 @@ For any optional model download, verify explicit user action, exact file size, c
 - [ ] APK/AAB hash and measured sizes.
 - [ ] Physical-device installation and smoke-test.
 
-## 7. Current execution status
+## 8. Current execution status
 
 No Android source tree or release artifact exists in the inspected repository. Therefore every runtime/build criterion is **NOT RUN**, not PASS. This is a verification plan, not proof that the app has already passed.
