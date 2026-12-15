@@ -27,14 +27,16 @@
 2. No cloud backup or automatic media upload.
 3. No server, backend, Firebase Auth, Firestore or Cloud Storage.
 4. No analytics, ads, telemetry, remote config or crash-upload SDKs.
-5. No INTERNET permission/network clients by default. Any exception requires explicit user approval and a documented decision.
+5. Leaf Gallery must support both online and offline operating conditions as requested. Core gallery and approved local tools must work offline.
+6. No INTERNET permission/network client is added until a specific non-AI online feature or model-delivery flow is documented and approved. Dual-mode support does not authorize unspecified network services.
 
 ## E. Built-in/offline feature policy
-1. Every approved feature must be part of Leaf Gallery and function locally/offline.
-2. Android OS capabilities such as MediaStore, ContentResolver, system biometric UI and system sharesheet may be used where approved.
-3. No mandatory third-party companion app, paid service or remote endpoint.
-4. Review each dependency's licence, binary footprint, transitive dependencies and network behaviour.
-5. Do not bundle or download a large ML model without approval.
+1. Every approved feature must be part of Leaf Gallery; the core gallery and every approved local tool must function offline.
+2. Online-only functions, if any, must be explicitly named, non-AI, user-approved and limited to the documented purpose. They must not transmit user media/metadata or add cloud backup, account, tracking or analytics.
+3. Android OS capabilities such as MediaStore, ContentResolver, system biometric UI and system sharesheet may be used where approved.
+4. No mandatory third-party companion app, paid service or remote AI endpoint.
+5. Review each dependency's licence, binary footprint, transitive dependencies and network behaviour.
+6. Do not bundle or download a large ML model without explicit model/size/storage approval.
 
 ## F. Technology and size
 1. Use Kotlin + Jetpack Compose for Google AI Studio Android.
