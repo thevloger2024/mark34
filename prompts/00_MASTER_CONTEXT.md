@@ -19,11 +19,13 @@ A lightweight Android gallery that browses and manages photos/videos already sto
 4. No Gemini API, OpenAI API, Claude API, Firebase AI Logic or other AI service integration.
 5. No login, sign-up, cloud backup or automatic media uploads.
 6. No backend, Firebase, analytics, ads, telemetry, remote config or crash-upload SDKs.
-7. No INTERNET permission or runtime network requests by default.
-8. All approved features must be built into Leaf Gallery and work locally/offline.
-9. On-device ML requires separate approval and model size/performance/device/licensing assessment.
-10. Keep size minimal: few dependencies, assets, fonts and native binaries.
-11. No Rust, C, C++, JNI or NDK in the AI Studio first-release project.
+7. Leaf Gallery must support both online and offline operating conditions. Core gallery and all approved local features must work offline.
+8. Do not add INTERNET permission or runtime network requests until a specific non-AI online feature or user-initiated model-pack delivery is documented and approved. Dual-mode support does not authorize AI APIs, remote AI, media uploads, cloud backup or unspecified online services.
+9. All approved tools must be built into Leaf Gallery; no required external editor, account, subscription or AI API.
+10. User requested built-in image enhancement and background removal, preferably offline. Exact behaviour and model choice are pending.
+11. On-device ML requires licence, package size, RAM/CPU/GPU, battery, device compatibility and offline verification before selection.
+12. Keep size minimal: few dependencies, assets, fonts and native binaries.
+13. No Rust, C, C++, JNI or NDK in the AI Studio first-release project.
 
 ## AI Studio distinction
 AI Studio may use its own model to generate code during development. This does not authorize the finished app to call any AI API or send personal media to any AI provider.
