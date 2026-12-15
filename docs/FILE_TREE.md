@@ -21,7 +21,9 @@ mark34/
 │   ├── PROJECT_RULES.md
 │   ├── PROMPT_TREE.md
 │   ├── decisions/TECH_STACK.md
-│   └── research/ANDROID_MEDIA_ACCESS.md
+│   └── research/
+│       ├── ANDROID_MEDIA_ACCESS.md
+│       └── ON_DEVICE_IMAGE_TOOLS.md
 └── prompts/
     ├── README.md
     ├── 00_MASTER_CONTEXT.md
