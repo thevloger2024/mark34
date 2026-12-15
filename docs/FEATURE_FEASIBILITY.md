@@ -24,11 +24,19 @@
 | Duplicate detection | File metadata and local hashing; perceptual hashing if needed | No | Medium CPU/storage | Can start with exact duplicates; similarity is harder |
 | Smart folders/categories | Folder, MIME type and metadata rules | No | Low–medium | Non-AI classification candidate |
 | Face grouping / semantic search | On-device ML model and local vector/index storage | No remote API, if truly local | High model/RAM/privacy cost | Separate approval and model assessment required |
-| Object removal / generative editing | On-device model and local inference pipeline | No remote API, if truly local | Potentially very high | Do not promise until model/device/size test |
+| Simple background removal | On-device segmentation model + local alpha-mask/compositing | No, if inference stays on device | Researched candidates range from ~4.36 MiB (U²-Netp) to ~168 MiB (ORMBG) | User-requested; test quality and performance on target device before selection. See [image-tools research](research/ON_DEVICE_IMAGE_TOOLS.md). |
+| Photo enhancement | Local bitmap/Canvas controls; optional on-device low-light/upscale/denoise models | No, if inference stays on device | Basic controls low–medium; ML size/RAM/performance varies | User-requested; define separate enhancement tasks and evaluate models/device fit. See [image-tools research](research/ON_DEVICE_IMAGE_TOOLS.md). |
+| Object removal / generative fill | On-device model and local inference pipeline | No remote API, if truly local | Potentially very high | Separate from background cutout; do not promise until model/device/size test |
 | Private vault | App-private storage plus Android Keystore-backed encryption and a recovery design | No | Medium–high | Security design and duplicate storage cost required |
 | Home-screen widget | Android AppWidget/Glance (if library justified) | No | Low–medium | Candidate only |
 
-## 2. What "built in" means
+## 2. Online + offline operating direction
+
+The user has confirmed that Leaf Gallery should support both connected and disconnected use. Core browsing and every approved local tool must work offline. The exact online-only functions remain open. A future non-AI online function or user-initiated model-pack delivery may be considered only after its purpose, host, permissions, size, privacy and offline-after-download behaviour are documented and approved. This does not allow AI APIs, remote AI inference, media uploads, cloud backup, login or a general backend.
+
+No network client, INTERNET permission or model downloader is added during Phase 1.
+
+## 3. What "built in" means
 
 A feature is considered built-in when the user operates it from Leaf Gallery and the approved feature runs on the phone. It must not require:
 - an API key or AI API from any provider;
@@ -39,7 +47,7 @@ A feature is considered built-in when the user operates it from Leaf Gallery and
 
 Android OS facilities (MediaStore, ContentResolver, Photo Picker, system permission dialogs, Keystore, biometric prompt and Sharesheet) are allowed where they are the correct platform capability. These are not hosted AI APIs.
 
-## 3. Important AI limitation
+## 4. Important AI limitation
 
 "No AI API" does not mean every AI feature can be delivered for free with no size cost. If a future feature uses local machine learning:
 - the model file may be large;
@@ -52,7 +60,7 @@ Android currently documents LiteRT as an on-device model runtime. Its Google Pla
 
 Reference: https://developer.android.com/ai/custom
 
-## 4. Media permission and Play distribution risk
+## 5. Media permission and Play distribution risk
 
 A normal gallery that manages and maintains all user photos/videos may need broad image/video access to fulfil its core function. Google Play restricts `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO`: apps targeting Android 13+ must use system pickers when those suffice, and apps that still need broad access must submit a Play Console declaration explaining why the photo picker is insufficient.
 
@@ -66,7 +74,7 @@ References:
 - https://support.google.com/googleplay/android-developer/answer/16935362
 - https://developer.android.com/about/versions/14/changes/partial-photo-video-access
 
-## 5. Android permission facts to carry into Phase 3
+## 6. Android permission facts to carry into Phase 3
 
 - Android 12L and lower: legacy `READ_EXTERNAL_STORAGE` where needed.
 - Android 13: separate `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO`.
@@ -75,13 +83,17 @@ References:
 - Use MediaStore/ContentResolver for the shared media library and query off the main thread.
 - Photo Picker is appropriate for user-selected access; it is not identical to a full gallery's persistent all-media experience.
 
-## 6. Decision still needed
+## 7. Decision still needed
 
 The user has confirmed local photos/videos should be displayed, but the exact first-release boundaries remain to be collected:
 - whether the app is a full device gallery or a user-curated selected-media gallery;
 - supported Android versions;
 - included media types and folders;
 - actions (edit/move/delete/restore/share);
-- whether any on-device AI feature is desired and its acceptable size cost.
+- exact background-removal quality tier and acceptable model/package size;
+- which enhancement operations are required (basic adjustments, low-light, denoise, deblur, upscale, etc.);
+- how model files may be delivered (bundled or user-initiated download) and acceptable local storage cost;
+- exact online-only functions, if any, beyond the online/offline operating direction;
+- supported Android versions and physical-device benchmark results.
 
 Keep all candidates Pending until the user approves them.
