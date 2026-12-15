@@ -22,8 +22,10 @@ A lightweight, privacy-first Android gallery for browsing and managing photos/vi
 7. No AI API of any provider: Gemini, OpenAI, Claude, Groq, OpenRouter, Hugging Face Inference or any other hosted AI endpoint.
 8. Approved features are built into the app and operate locally/offline.
 9. Keep app size as small as practical.
+10. Support both online and offline use; core gallery and every approved local feature must remain usable offline.
+11. Built-in photo enhancement and background removal are user-requested; prefer on-device/offline processing and never use an AI API.
 
-On-device ML is a separate candidate and requires explicit approval plus a model/device/size assessment.
+The exact online-only features are still to be defined. Online connectivity does not authorize AI APIs, cloud processing, media uploads, accounts or backup. On-device models require licence, device, RAM, performance and size checks before selection.
 
 ## Non-negotiable rules
 
@@ -57,6 +59,7 @@ On-device ML is a separate candidate and requires explicit approval plus a model
 - [Decisions](docs/DECISIONS.md)
 - [Change log](docs/CHANGELOG.md)
 - [Android media access research](docs/research/ANDROID_MEDIA_ACCESS.md)
+- [On-device image tools research](docs/research/ON_DEVICE_IMAGE_TOOLS.md)
 
 ## Current status
 
