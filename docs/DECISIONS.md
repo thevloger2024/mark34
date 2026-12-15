@@ -76,3 +76,12 @@ Append significant decisions with date, rationale, source and status.
 - LiteRT runtime may reduce bundled runtime size, but model files still consume APK or local storage.
 - Sources and constraints: [on-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md), https://developer.android.com/ai/custom
 - Status: Research only; device tests and user approval required.
+
+
+## D-018 — Local video editor feasibility research
+- 2026-12-15 — Android Media3 Transformer documentation confirms local trim, crop, rotate, scale/resize, text/image overlays, effects, audio processing/removal, format conversion and export.
+- The current guide sample uses Media3 1.11.1; this is not a dependency-adoption decision. APK/AAB size, compatibility and transitive dependencies must be measured before use.
+- HDR requires supported OS/device encoder capabilities. MP4 edit-list trimming can leave hidden pre-roll data visible in players that ignore edit lists; safe trimming/export must account for this.
+- Speed-change export, split/join and multi-track music mixing remain unverified in this research.
+- Sources: https://developer.android.com/media/implement/editing-app ; https://developer.android.com/media/media3/transformer/transformations ; https://developer.android.com/reference/androidx/media3/transformer/Transformer
+- Status: Research only. CAND-013 remains Pending; no dependency or code added.
