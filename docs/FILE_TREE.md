@@ -8,6 +8,7 @@ This document separates the current documentation tree from the planned Android 
 mark34/
 ├── README.md
 ├── docs/
+│   ├── ACCEPTANCE_CRITERIA.md
 │   ├── CHANGELOG.md
 │   ├── DECISIONS.md
 │   ├── FEATURE_BACKLOG.md
@@ -78,6 +79,4 @@ LeafGallery-Android/
 
 ## 4. AI Studio handoff
 
-Generate only after phase approval. Inspect the tree, manifest, Gradle dependencies and permissions. Verify current GitHub export options in the Android Build mode. If available, verify the target is MARK 34 and review every diff. Otherwise use reviewed ZIP import. Preserve `docs/` and `prompts/`.
-
-Google's 19 May 2026 Android announcement describes ZIP or direct GitHub export, while a separate Android-specific help page describes ZIP-only export. Check actual UI; ZIP remains the fallback.
+Generate only after phase approval. Inspect tree, manifest, Gradle dependencies and permissions. Verify current GitHub export options in Android Build mode. If available, verify target MARK 34 and review diff; otherwise use reviewed ZIP import. Preserve `docs/` and `prompts/`.
