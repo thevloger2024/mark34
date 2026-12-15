@@ -2,37 +2,22 @@
 
 All dates use ISO format. Latest entries appear first.
 
+## 2026-12-15 — Phase 1 planning package expanded
+
+- **Project:** MARK 34 — Leaf Gallery.
+- **Actor:** ChatGPT (GitHub-connected documentation workflow).
+- **Repository:** `thevloger2024/mark34`.
+- **Branch:** `main`.
+- **User constraints recorded:** no API keys, no runtime remote APIs/server, built-in/on-device/offline approved features, minimum practical app size and Google AI Studio as native Android environment.
+- **Technology assessment:** Kotlin + Jetpack Compose recommended for AI Studio Android; Rust/NDK excluded from the first-release AI Studio workflow because its Android documentation does not support NDK/native code.
+- **Files changed or added:** README, Phase 1 plan, requirements, project rules, decisions, feature backlog, master plan, file tree, plan tree, prompt tree, technology assessment, prompt index and six operational prompts.
+- **Checks:** Current repository files/tree inspected before writing. New/updated documentation will be fetched again after this commit sequence.
+- **Build/lint/tests:** NOT RUN — documentation/prompt-only changes; no Android implementation is being built.
+- **Implementation scope:** No Android source, manifest, Gradle config, dependency, signing, deployment or Actions workflow changed.
+- **Status:** Planning package prepared; Phase 1 feature discovery and first-release sign-off remain in progress.
+
 ## 2026-12-15 — Phase 1 plan created
 
-- **Project:** MARK 34 — Leaf Gallery.
-- **Actor:** ChatGPT (GitHub-connected documentation workflow).
-- **Repository:** `thevloger2024/mark34`.
-- **Branch:** `main`.
-- **Files changed:**
-  - `README.md` — current stage and Phase 1 plan link.
-  - `docs/MASTER_PLAN.md` — detailed Phase 1 gates and status.
-  - `docs/PHASE_1_PLAN.md` — new requirements-discovery work plan.
-  - `docs/CHANGELOG.md` — this record.
-- **Plan content:** baseline lock, incremental feature intake, exact behaviour/edge-case definition, Android permission compatibility, local-only privacy/data lifecycle, prioritization, user sign-off, requirement template and exit checklist.
-- **Implementation scope:** documentation only. No Android app code, app configuration, dependency, manifest, signing setting, deployment or Actions workflow was changed.
-- **Build/lint/tests:** NOT RUN — this change only updates planning documentation; no Android application source is present in the inspected repository tree.
-- **Verification:** the changed files and final repository tree will be fetched from GitHub after the writes.
-- **Status:** Phase 1 plan ready; discovery not yet complete; user sign-off still required before Phase 2.
-
-## 2026-12-15 — Initial repository documentation baseline
-
-- **Project:** MARK 34 — Leaf Gallery.
-- **Actor:** ChatGPT (GitHub-connected documentation workflow).
-- **Repository:** `thevloger2024/mark34`.
-- **Branch:** `main`.
-- **Changes:**
-  - Correct README title from stale `# mark32` to `Leaf Gallery`.
-  - Add confirmed product requirements and acceptance checks.
-  - Add the master plan and phased delivery gates.
-  - Add a feature backlog labelled as unapproved candidates.
-  - Add project isolation, privacy, workflow and quality rules.
-  - Record decisions and repository identity audit.
-  - Add Android media permission research notes.
-- **Checks:** Existing repository tree and README were inspected before writing. No Android source code, dependencies, app configuration or Actions workflows were changed.
-- **Build/lint/tests:** NOT RUN — no Android application source/project was present in the inspected initial tree.
-- **Status:** Documentation setup; not an application implementation or release.
+- Created the initial Phase 1 workstream plan and approval gate.
+- No Android code or workflows changed.
+- Build/lint/tests NOT RUN because this was a documentation-only update.
