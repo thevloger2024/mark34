@@ -3,21 +3,20 @@
 Optimize the Leaf Gallery release artifact without removing approved functionality.
 
 Measure first:
-- Debug APK size.
-- Release APK size.
-- AAB size if built.
+- Debug APK, release APK and AAB sizes.
 - Installed size where available.
-- Largest DEX/resources/assets/native libraries.
+- Largest DEX, assets, resources, ML models and native libraries.
 
-Inspect dependencies, transitive dependencies, unused resources, demo media, fonts, duplicate assets, native libraries and bundled ML models.
+Inspect dependency graph, transitive libraries, unused resources, duplicate assets, fonts, demo media, models and native binaries.
 
 Rules:
-- Keep Kotlin/Compose; no Rust/NDK.
-- Enable R8 optimization and resource shrinking in the release build using the correct Android Gradle Plugin DSL.
-- Remove only proven unused items; preserve required reflection/Compose/serialization/platform code.
-- Prefer vector assets for simple icons.
-- No large model bundle or model download without approval.
-- No API keys, remote API clients, Firebase or Internet permission.
+- Kotlin + Compose; no Rust/NDK.
+- No AI API of any provider or hosted AI model.
+- No keys, network clients, Firebase or INTERNET permission.
+- Avoid large local models unless separately approved.
+- Enable R8/code/resource optimization for release using the actual AGP version DSL.
+- Remove only proven unused dependencies/resources; preserve required reflection, Compose and Android entry points.
+- Prefer platform APIs and simple/vector assets.
 - Rebuild and rerun relevant tests after optimization.
 
-Report before/after sizes, saved bytes/percentage, dependency/resource changes, test results and remaining size contributors. Never invent size numbers.
+Report actual before/after sizes, saved bytes/percentage, changed dependencies/resources, test results and remaining size contributors. Never invent size values.
