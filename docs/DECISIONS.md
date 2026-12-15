@@ -55,3 +55,24 @@ Append significant decisions with date, rationale, source and status.
 - Avoid MANAGE_EXTERNAL_STORAGE for an ordinary gallery.
 - Source: https://support.google.com/googleplay/android-developer/answer/16935362
 - Status: Product-distribution constraint; check current policy before submission.
+
+
+## D-015 — Dual online/offline operating direction
+- 2026-12-15 — User confirmed Leaf Gallery should support both online and offline use.
+- Core gallery and every approved local feature must remain usable with network disabled.
+- Exact connected-mode features are not yet specified. No generic backend, cloud backup, account, automatic media upload or remote AI processing is approved.
+- A named non-AI online feature or model-pack download requires its own documented permission, privacy, host, size and offline-after-download decision.
+- Status: Direction confirmed; exact online scope open.
+
+## D-016 — Built-in background removal and image enhancement requests
+- 2026-12-15 — User requested both tools as built-in Leaf Gallery features, preferably usable offline.
+- Local on-device processing only; no AI API from any provider, no remote image processing and no media upload.
+- Exact controls, quality expectations, model selection, delivery method, storage cost and supported-device matrix remain open.
+- Status: User request captured; implementation scope not approved.
+
+## D-017 — On-device image model trade-off research
+- 2026-12-15 — Research found U²-Netp at about 4.36 MiB (Apache-2.0) with a quality trade-off; ORMBG LiteRT at 176,240,148 bytes (~168 MiB), tested in a published recipe on Pixel 8a only; CPGA-Net low-light enhancement at 0.1 MB (MIT), with a Pixel 8a low-light benchmark.
+- No candidate is selected. These models have not been verified on the user's handset.
+- LiteRT runtime may reduce bundled runtime size, but model files still consume APK or local storage.
+- Sources and constraints: [on-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md), https://developer.android.com/ai/custom
+- Status: Research only; device tests and user approval required.
