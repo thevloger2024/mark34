@@ -4,63 +4,51 @@
 MARK 34 — LEAF GALLERY
 │
 ├── PHASE 0 — Repository & Documentation Baseline [COMPLETE]
-│   ├── Verify repository and main branch
-│   ├── Inspect existing files
-│   ├── Record repository identity history
-│   └── Establish docs and project rules
 │
 ├── PHASE 1 — Requirements Discovery & Approval [IN PROGRESS]
-│   ├── P1.1 Lock product identity and requirements
-│   │   ├── Local photos/videos
-│   │   ├── No login, cloud backup or automatic upload
-│   │   ├── No API keys/secrets
-│   │   ├── No AI API from ANY provider
-│   │   ├── Built-in/offline approved features
-│   │   └── Minimum practical app size
-│   ├── P1.2 Capture user ideas as Pending candidates
-│   ├── P1.3 Define behaviour, flows and edge cases
-│   ├── P1.4 Define Android media permissions and coverage
-│   ├── P1.5 Assess local implementation/dependencies/model size
-│   ├── P1.6 Prioritize P0/P1/P2/out of scope
-│   └── P1.7 Obtain first-release approval
+│   ├── P1.1 Lock requirements and project constraints
+│   ├── P1.2 Capture ideas as Pending candidates
+│   ├── P1.3 Define behaviour and edge cases
+│   ├── P1.4 Define Android media permission/access model
+│   ├── P1.5 Assess local feasibility, privacy, dependencies and size
+│   ├── P1.6 Prioritize P0/P1/P2/out-of-scope
+│   ├── P1.7 Obtain first-release approval
+│   └── Testability deliverables
+│       └── Acceptance criteria and verification matrix
 │
 ├── PHASE 2 — Product & UX Design [AFTER PHASE 1]
-│   ├── Navigation and screen inventory
-│   ├── User journeys and wireframes
-│   ├── Loading/empty/denied/partial/error states
-│   └── Accessibility/responsive review
+│   ├── Navigation/screen inventory
+│   ├── User journeys/wireframes
+│   └── Permission/empty/loading/error states
 │
 ├── PHASE 3 — Technical Architecture
 │   ├── Kotlin + Jetpack Compose
-│   ├── Single Activity / single app module
-│   ├── MediaStore + ContentResolver
-│   ├── Version-aware permissions
-│   ├── Local-only state and data
-│   ├── Minimal dependencies
-│   └── Manifest/API/network and size review
+│   ├── MediaStore/ContentResolver and permissions
+│   ├── Local-only data lifecycle
+│   └── Minimal dependency/privacy/size decisions
 │
-├── PHASE 4 — Approved Implementation
+├── PHASE 4 — Approved Feature Implementation
 │   ├── Permission onboarding
-│   ├── Local media browsing/viewing
-│   ├── Approved built-in tools
-│   └── Offline/error handling
+│   ├── Local media browse/view
+│   └── Approved built-in tools
 │
-├── PHASE 5 — Quality & Privacy
-│   ├── Build/lint/unit/instrumentation tests
+├── PHASE 5 — Quality, Privacy & Compatibility
+│   ├── Build/lint/unit/instrumentation
 │   ├── Permission and partial-access matrix
-│   ├── Network-disabled / no-AI-API audit
-│   ├── Performance/memory/crash tests
-│   └── APK/AAB size measurement and device smoke test
+│   ├── Offline/no-AI-API audit
+│   ├── Performance/crash tests
+│   ├── Verify acceptance criteria
+│   └── APK/AAB size and physical-device test
 │
 └── PHASE 6 — Release
     ├── Version/signing review
-    ├── Optimized release artifact
-    ├── Install and test exact APK
+    ├── Optimized artifact
+    ├── Install exact APK and smoke-test
     └── Checksum, size and user approval
 ```
 
 ## Gate rules
 
-Phase 1 sign-off is required before Phase 2; Phase 2 approval before Phase 3; architecture approval before coding. Phase 4 implements only approved FR IDs. Phase 5 must prove offline behaviour, no AI API calls, reliability and measured size. Phase 6 requires the exact installed artifact and user approval.
+Phase 1 approval before Phase 2; Phase 2 approval before Phase 3; architecture approval before coding. Phase 4 implements approved FR IDs. Phase 5 supplies evidence against the acceptance criteria. Phase 6 requires physical-device verification and user approval.
 
-**Current:** Phase 1 plan is ready; user feature discovery and first-release sign-off remain open.
+Current: Phase 1 plan ready; user feature discovery and first-release sign-off remain open.
