@@ -1,56 +1,63 @@
 # MARK 34 — Leaf Gallery Product Requirements
 
-**Status:** Initial baseline  
+**Status:** Initial baseline and added local/offline constraints  
 **Last updated:** 2026-12-15  
 **Rule:** Confirmed requirements and proposed ideas must never be mixed.
 
 ## 1. Product summary
 
-Leaf Gallery is an Android application that displays and manages photos and videos already stored locally on the user's phone. The user's stated priority is that their personal media stays on their device.
+Leaf Gallery is a native Android gallery app for displaying and managing photos and videos already stored on the user's phone. The user's priorities are local ownership, no account, no cloud backup, no external API keys, built-in/offline features and a small install size.
 
-## 2. Confirmed requirements
+## 2. Confirmed requirements and constraints
 
 | ID | Requirement | Status | Acceptance check |
 |---|---|---|---|
-| FR-001 | The app asks the user for permission to access local photos and videos. | Confirmed | On a clean install, access is not assumed; the app requests the Android permission/access flow appropriate to the OS version and handles denial. |
-| FR-002 | The app displays the local photos and videos that the user has allowed it to access. | Confirmed | After permission is granted, locally available media is shown; empty, partial-access and denied states are understandable. |
-| FR-003 | Media browsing and core gallery operation use the user's phone/local storage. | Confirmed | Core browsing does not depend on a remote media service. |
-| FR-004 | No login or sign-up is required. | Confirmed | No account creation, login screen or authentication backend is part of the product. |
-| FR-005 | There is no cloud backup; user media remains on the phone and is not automatically uploaded. | Confirmed | No automatic upload or cloud-media backup feature is implemented. Network and third-party SDK behaviour must be audited before release. |
+| FR-001 | Ask for suitable permission to access local photos and videos. | Confirmed | Access is not assumed; the app requests the OS-appropriate permission and handles denial and partial access. |
+| FR-002 | Display local photos/videos the user has allowed the app to access. | Confirmed | The app displays permitted local media and clear empty/denied/partial-access states. |
+| FR-003 | Core gallery operation uses the user's local phone storage. | Confirmed | Core browsing does not depend on network or server availability. |
+| FR-004 | No login or sign-up. | Confirmed | No account creation, login screen or authentication backend. |
+| FR-005 | No cloud backup or automatic media upload; media stays on the phone. | Confirmed | No backup/upload feature or automatic remote transfer. |
+| FR-006 | No API keys and no external/remote API dependency in the installed app. | Confirmed | No app secrets, Gemini API, Firebase AI Logic, remote API clients, tokens or server calls. |
+| FR-007 | Approved tools/features are built into the app and run locally/offline. | Confirmed product constraint | Approved core features work with network disabled and do not require a separate service, account or API key. |
+| NFR-001 | Keep application size as small as practical. | Confirmed quality constraint | Dependencies/assets/models are justified; optimized release artifact size is measured and reported. |
 
-## 3. Privacy and security interpretation
+## 3. Offline/local implementation rules
 
-The user's privacy requirement is a product constraint, not a claim that risk can be eliminated completely. The implementation must be reviewed for:
-- Android permissions and the exact scope of media access.
-- Network permissions, network calls, analytics, advertising and third-party SDKs.
-- Local database/cache contents and app backup behaviour.
-- Any future share/export action, which must be initiated by the user and clearly explained.
-- Safe handling of private media and temporary media URIs.
+- The app should not declare `android.permission.INTERNET` or perform network requests by default.
+- Do not add Firebase AI Logic, Firebase App Check, Firestore, Firebase Authentication, Gemini API, Cloud Storage, remote ML, analytics, ads, telemetry or crash-upload SDKs.
+- Android platform APIs (such as MediaStore, ContentResolver, system permission UI and system biometric prompt) may be used where approved.
+- Any third-party library must be justified, size-measured and checked for network behaviour.
+- Any on-device ML model must have its size, memory, performance, compatibility, battery and licensing implications documented and explicitly approved.
+- No remote model download or large bundled model without approval.
+- App runtime is separate from AI Studio's use of Gemini to generate code during development. Runtime Gemini access is not approved.
 
-A future build must not claim "100% secure" or "zero data-leak risk" without a defined threat model and independent verification.
+## 4. Size strategy
 
-## 4. Not yet approved
+- Prefer platform features and minimal AndroidX dependencies.
+- Avoid unnecessary resources, large fonts, demo assets, duplicate images and native binaries.
+- Use R8 optimization and resource shrinking for the release build according to the generated Android Gradle Plugin version.
+- Measure debug and release artifacts; record installed/download size separately when possible.
+- Do not set an arbitrary size promise before the first build. Agree a target from the measured baseline.
 
-The following are ideas only. They are not confirmed requirements until the user explicitly approves them:
-- Albums, folders, favorites, sorting and search.
-- Hidden/private vault, biometric lock and encryption.
-- Recycle bin, restore, move, copy and rename.
-- Photo editor, video editor, collage, slideshow and memories.
-- Duplicate detection, AI search, face grouping and automatic categories.
-- Widgets, stories and advanced video tools.
+## 5. Not yet approved feature ideas
 
-See [Feature Backlog](FEATURE_BACKLOG.md).
+Albums, favorites, sorting, search, private vault, biometric lock, recycle bin, editors, collage, slideshow, memories, duplicate detection, AI object removal, face recognition, widgets and other ideas remain pending until the user approves them. See [Feature Backlog](FEATURE_BACKLOG.md).
 
-## 5. Platform and permission compatibility
+## 6. Platform and permission compatibility
 
-The permission implementation must be version-aware. Android 14 and later can provide selected/partial photo and video access; the app must not assume that a grant always means full-library access. Re-check access when returning to the foreground and refresh the displayed media when permissions change.
+Android 14 and later can grant selected/partial access to photos/videos. The app must not assume full-library access. Permission state must be checked again when the app resumes, and results must refresh when selection/access changes.
 
-Implementation details are tracked in [Android Media Access Research](research/ANDROID_MEDIA_ACCESS.md).
+See [Android Media Access Research](research/ANDROID_MEDIA_ACCESS.md).
 
-## 6. Change control
+## 7. Privacy and data lifecycle review
 
-When a requirement is added, changed, deferred or removed:
-1. Update this file.
-2. Record the decision and reason in [DECISIONS.md](DECISIONS.md).
-3. Add an entry to [CHANGELOG.md](CHANGELOG.md).
-4. Keep the requirement ID stable; do not reuse retired IDs.
+Before release, inspect manifest permissions, all dependencies, transitive dependencies, generated configuration, app backup settings, local cache/index files, network calls and APK contents. Never claim zero risk or absolute security without a clear threat model and verified evidence.
+
+## 8. Change control
+
+For every new confirmed requirement:
+1. Assign the next stable FR ID.
+2. Define exact behaviour and testable acceptance criteria.
+3. Update this file and the candidate backlog.
+4. Record the rationale in [DECISIONS.md](DECISIONS.md).
+5. Record paths and checks in [CHANGELOG.md](CHANGELOG.md).
