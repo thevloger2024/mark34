@@ -23,7 +23,8 @@ mark34/
 │   ├── decisions/TECH_STACK.md
 │   └── research/
 │       ├── ANDROID_MEDIA_ACCESS.md
-│       └── ON_DEVICE_IMAGE_TOOLS.md
+│       ├── ON_DEVICE_IMAGE_TOOLS.md
+│       └── VIDEO_EDITING_TOOLS.md
 └── prompts/
     ├── README.md
     ├── 00_MASTER_CONTEXT.md
