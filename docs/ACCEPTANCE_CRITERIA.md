@@ -15,6 +15,7 @@
 | FR-007 No AI API from any provider | No client/call path to Gemini, OpenAI, Claude, Groq, OpenRouter, Hugging Face Inference or any hosted AI provider. No remote inference, embeddings, cloud vision or generative endpoint. | Source/dependency/SBOM scan, merged manifest, APK strings and runtime traffic inspection. | NOT RUN |
 | FR-008 No remote AI/media transfer | No photos, videos, thumbnails, metadata, embeddings or prompts leave device for remote processing. | Network path review and runtime traffic capture; manifest and dependency review. | NOT RUN |
 | FR-009 Built-in/offline features | Every approved feature operates from inside Leaf Gallery without API key, hosted service, account, subscription or required companion app. | Feature-by-feature test with network disabled using its own acceptance criteria. | NOT RUN |
+| FR-010 Online + offline modes | Core gallery and all approved local tools work with Wi-Fi/mobile data disabled. When connected, only explicitly approved non-AI online functions run; no remote AI, media/metadata upload, cloud backup or tracking occurs. | Cold-launch and exercise core flows offline; repeat online; inspect merged manifest, dependency graph and runtime traffic against an explicit allowlist. | NOT RUN |
 | NFR-001 Minimum practical size | Dependencies/assets/models are justified; release shrinking is configured for actual AGP; real APK/AAB/installed sizes are recorded. | Dependency report, APK Analyzer and optimized release build. | NOT RUN |
 
 ## 2. Provider-neutral AI API ban audit
@@ -23,7 +24,7 @@ All hosted/remote AI APIs are prohibited, including Gemini, OpenAI, Anthropic Cl
 
 ## 3. Network gate
 
-The default release must have no `android.permission.INTERNET`, no network client and no remote runtime endpoint. Static code search alone is insufficient: inspect merged manifest, dependency graph, binary and runtime network traffic.
+Dual online/offline operation is now a confirmed product direction, but exact online-only features remain open. Do not add INTERNET permission or a network client until a specific non-AI online feature or user-initiated model-pack delivery is documented and approved. No AI endpoint, remote inference, image/video/thumbnail/metadata upload, cloud backup, login, analytics, ads or telemetry is allowed. Static code search alone is insufficient: inspect merged manifest, dependency graph, binary and runtime network traffic.
 
 ## 4. Permission scenario matrix
 
@@ -37,7 +38,15 @@ The default release must have no `android.permission.INTERNET`, no network clien
 | Item becomes unavailable | Remove stale item or show clear unavailable state. |
 | Empty library | Clear empty state; no crash. |
 
-## 5. Release evidence checklist
+## 5. Requested image-tool verification (not yet approved for implementation)
+
+For background removal, test small and high-quality model candidates on the target handset; inspect hair/fur/fine edges, transparent subjects, multiple objects, complex backgrounds, latency, cold load, peak RAM, GPU fallback, cancellation, thermal behaviour and saved alpha output. Verify processing in airplane mode after any approved model asset is present locally.
+
+For image enhancement, separate basic local adjustments from model-based low-light, denoise, deblur and super-resolution tasks. Use before/after quality fixtures, prevent accidental original overwrite, measure output resolution/artifacts, memory, latency and battery. A low-light-only model must not be presented as general photo restoration.
+
+For any optional model download, verify explicit user action, exact file size, checksum, licence, interrupted-download recovery, low-storage handling and offline use after download. These checks are NOT RUN until an exact feature/model is approved and implemented.
+
+## 6. Release evidence checklist
 
 - [ ] Supported Android/device matrix.
 - [ ] Clean-install permission tests.
@@ -52,6 +61,6 @@ The default release must have no `android.permission.INTERNET`, no network clien
 - [ ] APK/AAB hash and measured sizes.
 - [ ] Physical-device installation and smoke-test.
 
-## 6. Current execution status
+## 7. Current execution status
 
 No Android source tree or release artifact exists in the inspected repository. Therefore every runtime/build criterion is **NOT RUN**, not PASS. This is a verification plan, not proof that the app has already passed.
