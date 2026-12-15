@@ -40,6 +40,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Draft acceptance criteria and verification matrix for confirmed requirements.
 - [x] Capture dual online/offline direction and on-device image enhancement/background-removal requests.
 - [x] Research candidate image models, licences, sizes and device-verification limits.
+- [x] Research built-in offline video editing options, codec/trim risks and dependency evaluation.
 - [ ] Capture remaining user ideas and define exact online-only functions.
 - [ ] Define enhancement operations, background-removal quality and model/package size/delivery.
 - [ ] Define exact behaviours and acceptance criteria for each approved first-release feature.
@@ -93,6 +94,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [Prompt tree](PROMPT_TREE.md)
 - [Feature feasibility](FEATURE_FEASIBILITY.md)
 - [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md)
+- [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md)
 - [AI Studio prompts](../prompts/README.md)
 - [Technology assessment](decisions/TECH_STACK.md)
 
