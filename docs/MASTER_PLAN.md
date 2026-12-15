@@ -1,123 +1,119 @@
 # MARK 34 — Leaf Gallery Master Plan
 
 **Status:** Planning baseline  
-**Owner direction:** Build an Android gallery app using Google AI Studio.  
-**Product name:** Leaf Gallery (locked)
+**Product name:** Leaf Gallery (locked)  
+**Platform:** Native Android  
+**Build environment:** Google AI Studio Android Build mode  
+**Recommended stack:** Kotlin + Jetpack Compose  
+**Runtime design:** Local-only, offline, no API keys or remote APIs.
 
 ## 1. Goal
 
-Create a reliable Android gallery app that displays the user's permitted local photos and videos while keeping media on the phone. No login, sign-up or cloud backup.
+Build a reliable, lightweight Android gallery for photos and videos stored on the user's phone. No login, sign-up, cloud backup, automatic uploads, API keys or server dependency.
 
-## 2. Project principles
+## 2. Non-negotiable principles
 
-1. **Local-first:** core gallery browsing must work with local device media and without a cloud account.
-2. **Privacy by design:** request only necessary permissions; explain access; do not upload media automatically.
-3. **No cross-project changes:** this repository is exclusively for MARK 34.
-4. **No unapproved scope:** researched features remain candidates until the user confirms them.
-5. **No workflow regression:** preserve existing project behaviour and avoid unrelated changes.
-6. **Evidence-based completion:** do not call a phase complete without its evidence and checks.
+1. Local-first, offline core operation.
+2. No API keys, remote APIs, server calls or runtime Gemini/Firebase integrations.
+3. Approved tools/features built into Leaf Gallery and processed locally.
+4. Minimal dependencies, assets, bundled models and package size.
+5. Kotlin + Jetpack Compose in Google AI Studio.
+6. No Rust/NDK in the AI Studio first release.
+7. MARK 34 isolation; no other MARK project or workflow changes.
+8. User approval before features and phase transitions.
+9. Verified builds, tests, privacy audit and measured size before release claims.
 
 ## 3. Delivery phases
 
 ### Phase 0 — Repository and documentation baseline
-- [x] Confirm the GitHub repository and default branch.
-- [x] Inspect the existing repository tree and README.
-- [x] Record repository identity history and correct the project documentation title.
-- [x] Create the initial documentation structure.
-- [ ] Confirm repository history with the owner if there is any uncertainty around its earlier MARK 32 name.
+- [x] Verify repository and main branch.
+- [x] Inspect original tree and record repository identity history.
+- [x] Establish documentation and project guardrails.
 
-### Phase 1 — Requirements discovery
-**Detailed plan:** [Phase 1 Requirements Discovery Plan](PHASE_1_PLAN.md)
+### Phase 1 — Requirements discovery and planning
+Detailed package:
+- [Phase 1 plan](PHASE_1_PLAN.md)
+- [File tree](FILE_TREE.md)
+- [Plan tree](PLAN_TREE.md)
+- [Prompt tree](PROMPT_TREE.md)
+- [Technology assessment](decisions/TECH_STACK.md)
+- [Google AI Studio prompts](../prompts/README.md)
 
-- [x] Record the initial five confirmed requirements.
-- [x] Create a structured Phase 1 work plan and requirement-record template.
-- [ ] Collect the user's remaining feature ideas incrementally.
-- [ ] Define exact behaviour, user flows and edge cases for each feature proposed for release.
-- [ ] Resolve media types, browsing, album and file-action expectations.
-- [ ] Define permission-denied, selected/partial-access, revocation and app-resume behaviour.
-- [ ] Review local-only privacy, network, cache, app backup and data-lifecycle implications.
-- [ ] Classify features as P0/P1/P2 or Out of scope, with user approval.
-- [ ] Record dependencies, risks and unresolved questions.
-- [ ] Get explicit user approval for the first-release scope.
+- [x] Record local media, no-login and no-cloud requirements.
+- [x] Record zero API keys/remote APIs, built-in/offline features and minimum-size constraints.
+- [x] Research Kotlin vs Rust and AI Studio Android capabilities.
+- [x] Prepare file tree, plan tree and prompt tree.
+- [ ] Capture remaining user ideas incrementally.
+- [ ] Define exact behaviour, user flows and acceptance criteria.
+- [ ] Finalize media types and file actions.
+- [ ] Resolve permission, partial-access and revocation behaviour.
+- [ ] Assess offline feasibility and size impact of each proposed feature.
+- [ ] Prioritize P0/P1/P2/out of scope.
+- [ ] Obtain explicit first-release approval.
 
-**Exit condition:** all first-release requirements have clear acceptance criteria, privacy and permission behaviour is defined, priorities/exclusions are documented, open risks are visible, and the user explicitly approves the initial release scope.
+**Exit condition:** approved first-release scope with measurable requirements, permission/privacy behaviour, API/network prohibition, size strategy and documented risks.
 
 ### Phase 2 — Product and UX design
-- [ ] Define navigation and primary screens from the approved Phase 1 scope.
-- [ ] Define photo grid, video grid, albums and media details only if approved.
-- [ ] Define loading, empty, permission-denied, partial-access and error states.
-- [ ] Define accessibility, touch targets, responsive layouts and dark/light themes.
-- [ ] Review the screen flow with the user before implementation.
-
-**Exit condition:** screen map, key flows and design direction are approved.
+- [ ] Navigation map and screen inventory.
+- [ ] User flows for approved P0 features.
+- [ ] Wireframes and visual system.
+- [ ] Empty, loading, denied, partial-access and error states.
+- [ ] Accessibility and responsive design review.
+- [ ] User approval.
 
 ### Phase 3 — Technical architecture
-- [ ] Confirm the native Android project structure produced through Google AI Studio.
-- [ ] Select language, UI toolkit, minimum SDK and target SDK based on project requirements.
-- [ ] Design media discovery using Android-supported shared-media APIs.
-- [ ] Design permission handling for supported Android versions, including partial access.
-- [ ] Define thumbnail loading, pagination, caching and memory limits.
-- [ ] Define a local-only data model; avoid introducing a remote backend.
-- [ ] Audit dependencies for network calls, telemetry, ads and data collection.
-- [ ] Define backup exclusions or explicit backup behaviour consistent with the no-cloud-backup requirement.
-
-**Exit condition:** architecture and dependencies are documented and approved.
+- [ ] Inspect the generated native Android project.
+- [ ] Confirm supported Android versions and SDK levels.
+- [ ] Kotlin/Compose, single Activity and single app module.
+- [ ] MediaStore/ContentResolver and permission-state design.
+- [ ] Local-only data model and lifecycle.
+- [ ] Minimal dependency review.
+- [ ] Manifest/network/API privacy gate.
+- [ ] R8/size baseline and release configuration.
+- [ ] User approval.
 
 ### Phase 4 — Core implementation
-Implementation starts only after the first release scope and architecture are approved.
-- [ ] Permission onboarding and permission-state handling.
-- [ ] Local media indexing/querying.
-- [ ] Photo and video browsing.
-- [ ] Smooth thumbnail loading and full-screen viewing.
-- [ ] Empty, error, denied and partial-access states.
-- [ ] Implement only the additional features approved for the release.
+Only approved requirements may be implemented:
+- [ ] Permission onboarding.
+- [ ] Local media browsing.
+- [ ] Approved photo/video views and actions.
+- [ ] Approved built-in tools.
+- [ ] Offline and failure-state handling.
 
 ### Phase 5 — Quality, privacy and compatibility
-- [ ] Build succeeds.
-- [ ] Lint/static checks pass or all remaining warnings are explained.
-- [ ] Unit and instrumentation tests pass where applicable.
-- [ ] Test clean install, upgrade, permission denial and permission changes.
-- [ ] Test Android versions and real devices selected for the support matrix.
-- [ ] Verify no automatic media upload or cloud backup.
-- [ ] Review manifest permissions and third-party dependencies.
-- [ ] Check performance with large photo/video libraries.
-- [ ] Check crash-free navigation, rotation/configuration changes and app resume.
+- [ ] Build, lint, unit and instrumentation tests.
+- [ ] Permission/partial-access tests across supported Android versions.
+- [ ] Offline test with network disabled.
+- [ ] API-key, remote API, SDK and manifest audit.
+- [ ] Performance, memory, crash and ANR tests.
+- [ ] APK/AAB size report.
+- [ ] Real-device smoke test.
 
-**Exit condition:** test evidence and privacy review are recorded; known limitations are documented.
+### Phase 6 — Release
+- [ ] App identity/version/signing review.
+- [ ] Optimized release artifact.
+- [ ] Install and test the exact APK.
+- [ ] Record artifact hash and measured sizes.
+- [ ] User release approval.
 
-### Phase 6 — Release preparation
-- [ ] Confirm application ID, app label, versioning and signing approach.
-- [ ] Build a release APK/AAB as appropriate.
-- [ ] Install and smoke-test the exact release artifact.
-- [ ] Record artifact version and checksum.
-- [ ] Prepare release notes and known limitations.
+## 4. Current release boundary
 
-**Exit condition:** user approves release after verification.
+Confirmed: local media access/display, no login, no cloud backup/automatic upload, no API keys or remote APIs, built-in/offline approved features and minimum practical size.
 
-## 4. Initial release boundary
+Other gallery/editor/AI/private-vault ideas remain candidates until individually approved. A large on-device ML model requires a separate size/performance decision.
 
-Confirmed: local photo/video permission, local media display, local-first operation, no login/sign-up, no cloud backup or automatic media upload.
-
-Not confirmed: all other features. Refer to [Feature Backlog](FEATURE_BACKLOG.md); do not silently promote candidates into scope.
-
-## 5. Risks and mitigations
+## 5. Risks
 
 | Risk | Mitigation |
 |---|---|
-| Android permission behaviour differs by OS version | Implement and test version-aware permission handling; support partial/selected access. |
-| Large libraries cause slow loading or memory pressure | Use paging, thumbnails, lifecycle-aware loading and profiling. |
-| User revokes or changes media access while app is open | Re-check permissions and refresh media when the app resumes. |
-| A dependency transmits data | Audit manifests, SDKs and network calls; remove unnecessary network-capable dependencies. |
-| Documentation drift | Update the correct source-of-truth file and changelog in every project change. |
-| Cross-MARK contamination | Work only in this repository and verify owner/repo/branch before every write. |
+| Partial media permissions | Implement Android-version-aware access; refresh on resume. |
+| Advanced AI needs large models | Assess each model's size/performance and get approval before bundling. |
+| AI Studio may configure Firebase | Explicitly prohibit Firebase/Gemini runtime integration and audit generated files. |
+| App size grows through dependencies/assets | Keep a dependency inventory and measure release artifacts. |
+| Rust complicates AI Studio workflow | Use Kotlin/Compose; no NDK in first release. |
+| Android ZIP/GitHub workflow differs | Use reviewed ZIP export and controlled repository transfer. |
+| Project confusion | Preserve MARK 34 repository boundary and audit note. |
 
-## 6. Status reporting format
+## 6. Reporting rules
 
-Every milestone report must include:
-- What changed (file paths and commit SHA).
-- What was inspected.
-- Build/lint/test results, or "not run" with a reason.
-- Privacy/security checks completed and outstanding.
-- Known blockers and next milestone.
-
-Never report a planned task as completed.
+Every milestone reports changed paths, commit SHA, dependency/permission changes, build/lint/test results, network/API audit, APK/AAB size where measured, limitations and next gate. Never report planned work as completed.
