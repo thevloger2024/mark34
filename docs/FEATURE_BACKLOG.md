@@ -20,9 +20,20 @@
 | CAND-014 | Collage and slideshow | Google, vivo | Pending |
 | CAND-015 | Memories, stories and generated collections | Google, Samsung, Apple | Pending |
 | CAND-016 | Smart local categories (screenshots/documents/selfies) | vivo, Google, Apple | Pending |
-| CAND-017 | AI object removal/enhancement | Selected competitor devices | Pending; local model feasibility only |
+| CAND-017 | Local intelligent object removal / generative fill (beyond simple background cutout) | Selected competitor devices | Pending; on-device model only; no AI API |
 | CAND-018 | Home-screen widget | Samsung | Pending |
 | CAND-019 | Photo details and storage info | Xiaomi | Pending |
+| CAND-020 | Connected + disconnected operating experience; exact online-only tools still to be defined | User request | Dual-mode direction confirmed; online feature scope Pending |
+| CAND-021 | Built-in background removal with local/offline processing | User request | Requested; exact quality/model/device scope Pending |
+| CAND-022 | Built-in photo enhancement (basic controls plus possible local low-light/upscale/denoise tools) | User request | Requested; exact tool list/model/device scope Pending |
+
+## Newly captured user requests (2026-12-15)
+
+CAND-020 records the requested online + offline product direction. Core gallery and every approved local tool must still work without network access. The exact connected-mode feature list is open; no generic backend, cloud backup, media upload or AI endpoint is implied.
+
+CAND-021 and CAND-022 record the requested built-in background removal and image enhancement. Treat them as product requests, not implementation approval. Research candidate models, but do not bundle or download a large model, enable a network permission, or promise quality/device support before an explicit model and size decision.
+
+See [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md) for model sizes, licences, benchmark caveats and the small-vs-high-quality trade-off.
 
 ## Required approval filter
 
@@ -40,7 +51,7 @@ For every candidate:
 - No API keys, AI APIs, remote AI endpoints or cloud inference from any provider.
 - No login, cloud backup or automatic media upload.
 - No backend/Firebase/network analytics/ads/telemetry.
-- No INTERNET permission or network client by default.
+- No INTERNET permission or network client until an exact non-AI online feature or model-delivery flow is specified and approved.
 - All approved features must work locally/offline.
 - No large model bundle/download without explicit approval.
 - Competitor features are inspiration, not approval.
