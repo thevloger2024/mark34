@@ -4,7 +4,8 @@
 **Platform:** Native Android  
 **Official name:** Leaf Gallery (locked)  
 **Build environment:** Google AI Studio Android Build mode  
-**Recommended stack:** Kotlin + Jetpack Compose  
+**Recommended stack:** Kotlin + Jetpack Compose
+**Operating mode:** Online + offline direction; core gallery and approved local tools work offline  
 **Repository:** https://github.com/thevloger2024/mark34  
 **Branch:** `main`  
 **Current stage:** Phase 1 — Requirements discovery and approval
