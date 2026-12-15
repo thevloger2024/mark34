@@ -1,158 +1,129 @@
 # MARK 34 — Phase 1: Requirements Discovery & Planning
 
 **Project:** Leaf Gallery  
-**Project ID:** MARK 34  
-**Status:** Planning package ready; discovery in progress  
-**Created / updated:** 2026-12-15  
-**Repository branch:** `main`
+**ID:** MARK 34  
+**Status:** Plan ready; requirements discovery in progress  
+**Updated:** 2026-12-15
 
-## 1. Phase objective
+## 1. Purpose
 
-Convert all user ideas into a complete, unambiguous, testable first-release scope for Leaf Gallery before UI design or Android implementation.
+Turn all user ideas into a precise, privacy-aware, lightweight and testable first-release scope before UI design and implementation. Phase 1 is planning only; it does not authorize app coding.
 
-Phase 1 is planning and requirements discovery only. It does not authorize app coding, dependency installation, manifest changes, UI implementation, API integration or release work.
+## 2. Confirmed requirements and constraints
 
-## 2. Confirmed baseline
-
-| ID | Confirmed requirement | Acceptance direction |
+| ID | Requirement | Status |
 |---|---|---|
-| FR-001 | Ask for suitable permission to access local photos and videos. | Permission is requested appropriately for the OS and user can decline or limit access. |
-| FR-002 | Display the photos/videos the user has allowed. | Only accessible media is shown; empty, denied and partial-access states are clear. |
-| FR-003 | Core gallery operates on local phone storage. | Core browsing works without a server/account or network. |
-| FR-004 | No login or sign-up. | No authentication flow/backend exists. |
-| FR-005 | No cloud backup and no automatic media upload. | No media backup/upload service is included. |
-| FR-006 | No API keys and no external/remote API dependency in the installed app. | No app secrets, Gemini API calls, Firebase AI Logic calls, remote API clients or server-dependent feature paths. |
-| FR-007 | Approved user tools/features are built into Leaf Gallery and process locally/offline. | Core approved feature paths remain usable with network disabled; no mandatory third-party companion app/service. |
-| NFR-001 | Keep app install size as small as practical. | Dependency/resource/model size is reviewed; release size is measured and reported before sign-off. |
+| FR-001 | Request appropriate permission for local photos and videos. | Confirmed |
+| FR-002 | Display local photos/videos that the user permits. | Confirmed |
+| FR-003 | Core gallery operation uses the phone's local storage. | Confirmed |
+| FR-004 | No login or sign-up. | Confirmed |
+| FR-005 | No cloud backup or automatic media upload. | Confirmed |
+| FR-006 | No API keys or secrets in the installed app. | Confirmed |
+| FR-007 | No AI API of any provider, including Gemini, OpenAI, Claude, Groq, OpenRouter, Hugging Face Inference API or hosted/remote AI services. | Confirmed |
+| FR-008 | No remote AI inference, cloud AI processing or mandatory backend. | Confirmed |
+| FR-009 | Approved app features must be built in and work locally/offline. | Confirmed |
+| NFR-001 | Keep the application size as small as practical. | Confirmed |
 
-The AI Studio website uses AI to generate code during development; that does not authorize the installed Leaf Gallery app to call Gemini or another remote service at runtime.
+AI Studio may use its own model to generate code during development. The finished app must not call any AI API or send user media to a remote AI service.
 
-## 3. Hard technical/product constraints
+## 3. Hard constraints
 
-### 3.1 No keys, APIs or network services
-- No raw API keys, OAuth client secrets or service credentials in source code, resources, Gradle files or APK.
-- No Gemini API, Firebase AI Logic, Firebase App Check, Firestore, Firebase Authentication, cloud storage, remote AI endpoints or server functions in the installed app.
-- No analytics, ads, telemetry, crash-upload SDKs or third-party network SDKs by default.
-- Do not declare Android `INTERNET` permission or add network clients unless the user explicitly approves an exception.
-- Use local Android APIs and on-device algorithms for approved features.
+### 3.1 AI API ban
+- No Gemini API, OpenAI API, Anthropic Claude API, Groq API, OpenRouter or other hosted AI inference/service APIs.
+- No remote generative AI, image understanding, embeddings, face recognition, semantic search or cloud AI endpoint.
+- No API keys, bearer tokens, credentials or secrets for AI services.
+- Firebase AI Logic is also excluded: it makes remote model calls even when a raw API key is not embedded in the app.
+- AI features, if any, must use local algorithms or approved on-device models. Model size and device impact must be disclosed before approval.
 
-### 3.2 Built-in and offline feature behaviour
-- Features must be part of the Leaf Gallery app; they must not require an external API key, paid account, website or cloud service to function.
-- Android platform capabilities (MediaStore, ContentResolver, system permission UI, system biometric prompt, system sharesheet) may be used where approved; these are OS facilities, not remote APIs.
-- If a feature needs an ML model, record model size, runtime, hardware compatibility, battery and storage costs before approval.
-- Do not silently download a model or bundle a large model. The user must approve that trade-off.
-- Do not promise AI features that cannot reasonably run locally on the supported devices.
+### 3.2 No backend/cloud dependency
+- No login, signup, cloud backup, automatic upload or server dependency.
+- No Firebase Auth, Firestore, Cloud Storage, remote config, analytics, ads, telemetry or crash-upload SDKs.
+- No INTERNET permission or network client by default. Any exception requires explicit user approval and documented decision.
+- Do not send photos, videos, thumbnails, metadata or prompts off-device.
 
-### 3.3 Minimum size
-- Minimize libraries and transitive dependencies.
-- Prefer Android platform APIs and small AndroidX libraries where practical.
-- Avoid unnecessary image/font/video assets, duplicate resources, dynamic frameworks and native binaries.
-- No Rust/NDK code in the AI Studio first-release workflow.
-- Enable R8 code shrinking, minification and resource shrinking in the tested release build, using the correct DSL for the generated Android Gradle Plugin version.
-- Measure debug APK and release APK/AAB; report both size and what they contain.
-- Do not invent a fixed MB target before there is a real baseline artifact. Agree a target after the first minimal native build is measured.
-- If distributing through Play, assess Android App Bundle device-specific delivery; do not confuse AAB size with installed APK size.
+### 3.3 In-built/offline operation
+- Every approved feature must be part of Leaf Gallery and must work locally without API keys, a paid subscription, remote service or a mandatory companion app.
+- Android platform facilities such as MediaStore, ContentResolver, system permission dialogs, biometric prompt and sharesheet are allowed where approved.
+- A local ML model is not a remote AI API, but may greatly increase size/RAM/battery use. Evaluate before inclusion.
 
-## 4. Workstreams and outputs
+### 3.4 Small app size
+- Minimize dependencies, transitive packages, fonts, assets and native binaries.
+- Prefer Android platform APIs when practical.
+- Do not bundle or download large ML models without user approval.
+- Use release R8/code/resource optimization compatible with the generated Android Gradle Plugin version.
+- Measure the actual release artifact; do not invent an MB target before the first baseline build.
 
-### P1.1 — Lock identity and existing requirements
-- Confirm Leaf Gallery / MARK 34.
-- Preserve FR-001 through FR-005.
-- Add and preserve FR-006, FR-007 and NFR-001.
-- Keep the repository isolated from every other MARK project.
-- Output: a stable baseline and project guardrails.
+## 4. Workstreams
 
-### P1.2 — Collect feature ideas incrementally
-- Capture each idea in `docs/FEATURE_BACKLOG.md` with a CAND ID.
-- Default status is Pending.
-- Do not promote competitor research or an assistant suggestion into an approved requirement.
-- Output: complete candidate inventory.
+### P1.1 — Lock identity and baseline
+Preserve Leaf Gallery / MARK 34, the original five requirements, AI API prohibition, offline rule and size goal. Keep other MARK projects untouched.
 
-### P1.3 — Define exact user-visible behaviour
-For every proposed feature define purpose, entry point, workflow, controls, media type, local file changes, failure/empty states, undo/recovery, privacy, offline behaviour and measurable acceptance criteria.
+### P1.2 — Collect user ideas
+Record each idea in `FEATURE_BACKLOG.md` with a CAND ID and Pending status. Competitor research is not approval.
 
-### P1.4 — Define media access and Android compatibility
-- Decide first-run permission explanation and request timing.
-- Define full access, selected/partial access, denial, revocation, app resume and re-selection.
-- Decide included folders/media types and unsupported formats.
-- Select supported Android versions and device classes.
-- Output: an approved permission/media-access specification.
+### P1.3 — Define feature behaviour
+For each proposed feature capture purpose, entry point, steps, controls, media scope, read/write/delete effects, undo/recovery, error cases, permission needs, offline feasibility, model/dependency size, privacy and testable acceptance criteria.
 
-### P1.5 — Review offline/local implementation feasibility
-For each proposed feature check:
-- Does Android expose a built-in API or can the operation be implemented with small local code?
-- Does it require a library? What size and transitive dependencies does it add?
-- Does it need an on-device ML model? What size, RAM, CPU/GPU and battery cost?
-- Does it add Internet permission or any remote call?
-- What temporary files, thumbnails, indexes, metadata or caches are created?
-- Does it modify originals or create a copy?
-- Is it compatible with the user's phone and supported Android range?
+### P1.4 — Define media access
+Resolve full/selected/partial access, denial, re-selection, permission revocation, app resume, folders, file types, media formats and supported Android versions. Use Android-supported media APIs; do not request broad all-files access without an approved need.
 
-Output: local feasibility, dependencies, size impact and risks.
+### P1.5 — Local implementation and size review
+For every feature decide whether it can be implemented with platform APIs, small local algorithms or a local ML model. Record dependencies, licences, network behaviour, package size, RAM, CPU/GPU, battery and device support. Stop any feature requiring an AI API.
 
-### P1.6 — Prioritize first release
-- P0: essential for the first usable gallery or confirmed rules.
-- P1: important if stable and size/privacy compatible.
+### P1.6 — Prioritize
+- P0: essential for a usable first gallery.
+- P1: important if stable and compatible with privacy/size.
 - P2: later enhancement.
-- Out of scope: explicitly excluded.
-- Priority is not approval; user confirmation is still required.
-- Output: proposed first-release scope and exclusions.
+- Out of scope: excluded from current release.
 
-### P1.7 — Final review and user sign-off
-- Confirm each P0 requirement, behaviour and acceptance criterion.
-- Confirm API/network prohibition and offline behaviour.
-- Confirm the size strategy and any model decisions.
-- Record open questions and known limitations.
-- Obtain the user's explicit approval before Phase 2.
+Priority is not user approval. Pending ideas must remain Pending.
 
-Output: approved scope handoff.
+### P1.7 — Sign-off
+Review the first-release scope with the user. Confirm every P0 behaviour, acceptance criterion, privacy condition and known trade-off. Obtain explicit approval before Phase 2.
 
-## 5. Required requirement record
+## 5. Requirement template
 
-Every approved FR must record: ID, feature name, user value, behaviour, start point, media scope, permission requirements, local data effects, offline/API implications, dependencies, size impact, edge cases, priority, status and acceptance criteria.
+Each approved FR must include: ID, name, user value, exact behaviour, entry point, media scope, permissions, local data effects, offline/API status, dependencies/model size, edge cases, priority, approval status and acceptance criteria.
 
-## 6. Questions that remain open
+## 6. Open discovery topics
 
-These are collected one at a time as the user gives ideas; they are not an instruction to stop and ask the user a large questionnaire.
+- Supported media types and folders.
+- Photos/Videos tabs, timeline, albums and sorting.
+- Search and organization methods.
+- Rename/move/copy/share/delete/restore actions.
+- Photo/video editing scope.
+- Hidden album/private vault and security expectations.
+- On-device AI candidates and model size trade-offs.
+- Android version/device support.
+- First-release APK size target after a minimal baseline is measured.
 
-- Media types: photos, videos, GIF, RAW, screenshots, downloads and formats.
-- Main navigation: Photos, Videos, Albums/Folders and other views.
-- Sorting, grouping and search behaviour.
-- File actions: favorite, move, copy, rename, share, hide, delete and restore.
-- Photo/video editor scope and non-destructive editing expectations.
-- Private vault requirements and threat model.
-- Local search / AI feature expectations and model-size trade-offs.
-- Target Android versions, devices and tablet support.
-- First release size target after measuring a base APK.
-- Whether system sharesheet is allowed for user-initiated sharing.
+These will be collected incrementally; this is not a mandatory questionnaire.
 
-## 7. Phase 1 completion checklist
+## 7. Exit checklist
 
-- [ ] All user ideas captured and status-marked.
-- [ ] Confirmed FRs and candidates are kept separate.
-- [ ] No-key/no-remote-API/offline constraints have measurable checks.
-- [ ] All P0 features have behaviour and acceptance criteria.
-- [ ] Permission, partial-access, denial and revocation paths defined.
-- [ ] Media types and file actions defined.
-- [ ] Local-only implementation, dependencies and size impact reviewed.
-- [ ] AI/ML model trade-offs documented; no large model silently included.
-- [ ] P0/P1/P2/Out-of-scope scope is agreed.
-- [ ] Open risks and compatibility assumptions documented.
+- [ ] All user ideas captured.
+- [ ] Confirmed requirements separated from candidates.
+- [ ] P0 features have exact behaviours and acceptance criteria.
+- [ ] Permission and media edge cases defined.
+- [ ] No-AI-API/no-cloud/offline rules have measurable checks.
+- [ ] Local implementation and model/dependency impact documented.
+- [ ] App size strategy and target agreed from measured baseline.
+- [ ] P0/P1/P2/out-of-scope approved.
+- [ ] Open risks and technical dependencies recorded.
 - [ ] User explicitly approves first-release scope.
 
-**Phase status remains In Progress until all required items are complete and the user signs off.**
+**If any required item is open, Phase 1 remains In Progress.**
 
 ## 8. Handoff
-After sign-off:
-- Phase 2 produces navigation, screen inventory, user flows, wireframes and UI state designs.
-- Phase 3 confirms the native project structure, Android SDK range, MediaStore permission implementation, dependency list and build/size approach.
-- Implementation begins only after the relevant phase gates are approved.
 
-## 9. Linked planning artefacts
-- [File Tree](FILE_TREE.md)
-- [Plan Tree](PLAN_TREE.md)
-- [Prompt Tree](PROMPT_TREE.md)
-- [Google AI Studio prompts](../prompts/README.md)
-- [Technology research](decisions/TECH_STACK.md)
+After sign-off, Phase 2 may design navigation, screen inventory, user flows, wireframes, accessibility and error/permission states. App implementation remains gated behind Phase 3 architecture approval.
 
-**Current state:** Plan and planning artefacts are ready; user feature discovery and approval are not complete.
+## 9. Planning links
+
+- [File tree](FILE_TREE.md)
+- [Plan tree](PLAN_TREE.md)
+- [Prompt tree](PROMPT_TREE.md)
+- [Google AI Studio prompt library](../prompts/README.md)
+- [Kotlin/Rust and AI Studio assessment](decisions/TECH_STACK.md)
+
+Current state: Plan ready; feature discovery and user sign-off remain incomplete.
