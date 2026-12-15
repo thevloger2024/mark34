@@ -11,15 +11,15 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 
 ## 2. Non-negotiable principles
 
-- No AI API from any provider: Gemini, OpenAI, Claude, Groq, OpenRouter, Hugging Face Inference or other hosted model service.
+- No AI API from any provider: Gemini, OpenAI, Claude, Groq, OpenRouter, Hugging Face or other hosted AI services.
 - No remote AI processing, backend, API keys or credentials.
 - No cloud backup, account, automatic upload, analytics, ads or telemetry.
 - No INTERNET permission/network client by default.
 - Built-in approved tools run locally/offline.
-- On-device ML is a separate candidate and needs a model/device/size assessment.
-- Minimize dependencies/assets and keep package size small.
+- On-device ML is a separate candidate needing model/device/size assessment.
+- Minimize dependencies/assets; keep package size small.
 - Kotlin + Compose in AI Studio; no Rust/NDK in the first release.
-- MARK 34 isolated from every other MARK project.
+- MARK 34 remains isolated from every other MARK project.
 
 ## 3. Phases
 
@@ -35,8 +35,9 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Research Kotlin vs Rust / AI Studio.
 - [x] Research Android media permissions and Play photo/video permission policy.
 - [x] Prepare preliminary local feature feasibility matrix.
+- [x] Draft acceptance criteria and verification matrix for confirmed requirements.
 - [ ] Capture remaining user ideas.
-- [ ] Define exact behaviour and acceptance criteria.
+- [ ] Define exact behaviours and acceptance criteria for each approved first-release feature.
 - [ ] Resolve media types/actions and permission edge cases.
 - [ ] Prioritize P0/P1/P2.
 - [ ] Obtain first-release approval.
@@ -44,7 +45,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 **Exit:** testable first-release scope and explicit user approval.
 
 ### Phase 2 — Product/UX
-- [ ] Navigation/screens, user flows, wireframes.
+- [ ] Navigation/screens, user flows and wireframes.
 - [ ] Permission/empty/loading/error states.
 - [ ] Accessibility/responsive review.
 - [ ] User approval.
@@ -65,10 +66,11 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 
 ### Phase 5 — Quality/privacy
 - [ ] Build, lint, unit and device tests.
-- [ ] Permission/partial-access test matrix.
+- [ ] Permission/partial-access matrix.
 - [ ] Network-disabled and no-AI-API audit.
 - [ ] Performance/crash tests.
 - [ ] APK/AAB size measure.
+- [ ] Verify release against [Acceptance Criteria](ACCEPTANCE_CRITERIA.md).
 - [ ] Real-device verification.
 
 ### Phase 6 — Release
@@ -80,6 +82,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 ## 4. Planning documents
 
 - [Phase 1 plan](PHASE_1_PLAN.md)
+- [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
 - [File tree](FILE_TREE.md)
 - [Plan tree](PLAN_TREE.md)
 - [Prompt tree](PROMPT_TREE.md)
@@ -89,4 +92,4 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 
 ## 5. Reporting
 
-Report changed files/commit, dependency and manifest changes, no-AI-API/network audit, build/lint/tests, measured size and known limitations. Never state a planned task is complete.
+Report changed files/commit, dependency/manifest changes, no-AI-API/network audit, build/lint/tests, measured size and limitations. Never state a planned task is complete.
