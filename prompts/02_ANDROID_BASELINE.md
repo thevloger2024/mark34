@@ -1,24 +1,19 @@
-# 02 — MINIMAL ANDROID BASELINE (GATED)
+# 02 — MINIMAL ANDROID BASELINE (PHASE GATED)
 
-Only use after the user approves Phase 1's scope, Phase 2 UX and Phase 3 architecture.
+Use only after the user approves Phase 1 first-release scope, Phase 2 UX and Phase 3 architecture.
 
-Create only the minimal native Leaf Gallery foundation using Kotlin + Jetpack Compose in the existing AI Studio Android project.
+Create only the minimal native Leaf Gallery foundation in the existing AI Studio Android project.
 
-- One Activity and one app module.
+- Kotlin + Jetpack Compose; one Activity and one app module.
 - No Rust/NDK/C/C++/JNI.
-- No Firebase, Google services configuration or backend.
-- No Gemini API, external API, network request, INTERNET permission or server.
-- No login, cloud backup, upload, analytics, ads or telemetry.
-- No feature outside the approved P0 scope.
-- Avoid unnecessary libraries, assets, fonts and bundled models.
-- Preserve package name, signing and user files unless explicitly approved.
-- Implement only the approved shell/screens and necessary empty/loading/error states.
+- No AI API from any provider: Gemini, OpenAI, Claude, Groq, OpenRouter, Hugging Face Inference or any hosted AI endpoint.
+- No remote AI inference or media/prompt upload.
+- No API keys, tokens, Firebase, backend, external APIs or server.
+- No INTERNET permission or runtime network request.
+- No login, cloud backup, analytics, ads or telemetry.
+- No unapproved feature outside P0 scope.
+- Avoid unnecessary libraries, assets, fonts and bundled ML models.
+- Preserve package identity, signing, generated Gradle files and user data.
+- Implement only approved shell/screens and required empty/loading/error states.
 
-Before finishing:
-1. List every changed file.
-2. List every added dependency and why it is needed.
-3. List every manifest permission.
-4. Confirm network/API audit result.
-5. Run available build and tests.
-6. Report APK size only if a real artifact was built.
-7. List limitations; do not claim release readiness.
+Report changed files, dependencies and reasons, manifest permissions, AI API/network audit, actual build/tests, measured APK size if produced and limitations. Do not claim release readiness.
