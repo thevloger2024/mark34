@@ -1,0 +1,87 @@
+# MARK 34 — Local Feature Feasibility (Phase 1 Research)
+
+**Purpose:** Preliminary technical assessment of candidates already present in `FEATURE_BACKLOG.md`.  
+**Status:** Research only. Nothing in this file is automatically approved for the first release.  
+**Constraints:** No AI API of any provider, no remote AI, no API keys, no cloud backup, local/offline operation and minimum practical app size.
+
+## 1. Candidate feasibility matrix
+
+| Candidate | Possible local implementation | External AI API needed? | Likely size/complexity | Phase 1 view |
+|---|---|---:|---|---|
+| Photo/video listing | Android MediaStore + ContentResolver | No | Low | Core gallery foundation |
+| Timeline/date sorting | MediaStore metadata and local sorting | No | Low | Good early candidate |
+| Albums/folders | MediaStore bucket/path metadata | No | Low–medium | Good candidate |
+| Full-screen image viewer | Android image decoding and Compose UI | No | Low–medium | Good candidate |
+| Video playback | Android platform media APIs; Media3 is an optional library alternative | No | Medium | Compare compatibility and size before selection |
+| Search by filename/date/type | MediaStore metadata and local filtering | No | Low | Local, non-AI search |
+| Favorites | Small local preferences or local database, depending on scale | No | Low–medium | Choose simplest persistence after scope |
+| Photo details/metadata | MediaStore columns; EXIF where user permits | No | Low | Local, permission-scoped |
+| Rename/move/copy/delete | MediaStore and Storage Access Framework/system consent flows | No | Medium | Must design failure and confirmation paths |
+| Recently deleted/restore | MediaStore trash APIs where supported; otherwise a clearly defined app-managed trash design | No | Medium–high | Must not promise universal restore |
+| Basic photo editing | Kotlin/Android bitmap, Canvas and image-processing operations | No | Medium | Keep non-destructive and test memory use |
+| Video trim/edit | Android MediaCodec/MediaMuxer or AndroidX Media3 Transformer | No | Medium–high | Dependency and output size require measurement |
+| Collage/slideshow | Local Compose/Canvas rendering | No | Low–medium | Possible without AI |
+| Duplicate detection | File metadata and local hashing; perceptual hashing if needed | No | Medium CPU/storage | Can start with exact duplicates; similarity is harder |
+| Smart folders/categories | Folder, MIME type and metadata rules | No | Low–medium | Non-AI classification candidate |
+| Face grouping / semantic search | On-device ML model and local vector/index storage | No remote API, if truly local | High model/RAM/privacy cost | Separate approval and model assessment required |
+| Object removal / generative editing | On-device model and local inference pipeline | No remote API, if truly local | Potentially very high | Do not promise until model/device/size test |
+| Private vault | App-private storage plus Android Keystore-backed encryption and a recovery design | No | Medium–high | Security design and duplicate storage cost required |
+| Home-screen widget | Android AppWidget/Glance (if library justified) | No | Low–medium | Candidate only |
+
+## 2. What "built in" means
+
+A feature is considered built-in when the user operates it from Leaf Gallery and the approved feature runs on the phone. It must not require:
+- an API key or AI API from any provider;
+- remote AI inference or cloud image processing;
+- account, subscription, website or server;
+- automatic media upload;
+- another mandatory gallery or editor app.
+
+Android OS facilities (MediaStore, ContentResolver, Photo Picker, system permission dialogs, Keystore, biometric prompt and Sharesheet) are allowed where they are the correct platform capability. These are not hosted AI APIs.
+
+## 3. Important AI limitation
+
+"No AI API" does not mean every AI feature can be delivered for free with no size cost. If a future feature uses local machine learning:
+- the model file may be large;
+- inference consumes RAM, CPU/GPU and battery;
+- devices may not support the same acceleration;
+- model licences and security updates need review;
+- a model delivered by Google Play services still has device/service availability considerations.
+
+Android currently documents LiteRT as an on-device model runtime. Its Google Play services runtime can avoid bundling the runtime/accelerator components in the APK, but the model itself still has a size/storage cost. This is a possible architecture option, not an approval or requirement.
+
+Reference: https://developer.android.com/ai/custom
+
+## 4. Media permission and Play distribution risk
+
+A normal gallery that manages and maintains all user photos/videos may need broad image/video access to fulfil its core function. Google Play restricts `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO`: apps targeting Android 13+ must use system pickers when those suffice, and apps that still need broad access must submit a Play Console declaration explaining why the photo picker is insufficient.
+
+Therefore:
+- Decide whether Leaf Gallery is a full device gallery or only a user-selected media viewer.
+- If it is a full gallery, document why persistent/broad access is core functionality.
+- Avoid `MANAGE_EXTERNAL_STORAGE`; it is not needed for normal photo/video gallery access.
+- If Play distribution is planned, prepare the media-permission declaration and privacy disclosures.
+
+References:
+- https://support.google.com/googleplay/android-developer/answer/16935362
+- https://developer.android.com/about/versions/14/changes/partial-photo-video-access
+
+## 5. Android permission facts to carry into Phase 3
+
+- Android 12L and lower: legacy `READ_EXTERNAL_STORAGE` where needed.
+- Android 13: separate `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO`.
+- Android 14+: selected/partial access; a custom gallery should handle `READ_MEDIA_VISUAL_USER_SELECTED` when using its own permission-controlled gallery interface.
+- Re-check permissions when the app resumes; a previous grant may no longer represent current access.
+- Use MediaStore/ContentResolver for the shared media library and query off the main thread.
+- Photo Picker is appropriate for user-selected access; it is not identical to a full gallery's persistent all-media experience.
+
+## 6. Decision still needed
+
+The user has confirmed local photos/videos should be displayed, but the exact first-release boundaries remain to be collected:
+- whether the app is a full device gallery or a user-curated selected-media gallery;
+- supported Android versions;
+- included media types and folders;
+- actions (edit/move/delete/restore/share);
+- whether any on-device AI feature is desired and its acceptable size cost.
+
+Keep all candidates Pending until the user approves them.
