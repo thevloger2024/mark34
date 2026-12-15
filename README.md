@@ -2,67 +2,68 @@
 
 **Project ID:** MARK 34  
 **Platform:** Native Android  
-**Official project name:** Leaf Gallery (locked)  
-**Development workspace:** Google AI Studio — Android Build mode  
+**Official name:** Leaf Gallery (locked)  
+**Build environment:** Google AI Studio Android Build mode  
 **Recommended stack:** Kotlin + Jetpack Compose  
 **Repository:** https://github.com/thevloger2024/mark34  
-**Default branch:** `main`  
-**Current stage:** Phase 1 — Requirements discovery and planning
+**Branch:** `main`  
+**Current stage:** Phase 1 — Requirements discovery and approval
 
-Leaf Gallery is a privacy-first local Android gallery for browsing and managing photos and videos already stored on the user's device.
+A lightweight, privacy-first Android gallery for browsing and managing photos and videos stored on the user's device.
 
-## Confirmed product requirements and constraints
+## Confirmed requirements
 
-1. Ask for appropriate permission to access local photos and videos.
-2. Display the local photos and videos that the user has allowed the app to access.
-3. Core gallery features operate on-device/local storage.
+1. Request the appropriate permission for local photos/videos.
+2. Display the local media the user has allowed.
+3. Core app features operate on the user's phone.
 4. No login or sign-up.
-5. No cloud backup and no automatic media upload.
-6. No API keys, no external/remote APIs and no server dependency in the installed app.
-7. Approved tools and features must be built into the app and work locally/offline.
-8. Keep the install size as small as practical; avoid unnecessary dependencies, assets and bundled ML models.
+5. No cloud backup and no automatic upload.
+6. No API keys or credentials in the installed app.
+7. **No AI API of any provider**: Gemini, OpenAI, Claude, Groq, OpenRouter, Hugging Face Inference API or any other hosted AI inference/service API.
+8. Approved features must be built into the app and operate locally/offline.
+9. Keep the app size as small as practical.
 
-Only features explicitly approved by the user become product requirements. Competitor research is a source of candidates, not automatic approval.
+Any on-device ML feature is a separate candidate. It must not call an AI API, and its model size, RAM, CPU/GPU, battery, licensing and supported-device costs must be assessed before approval.
 
-## Non-negotiable project boundaries
+## Non-negotiable rules
 
-- MARK 34 is Leaf Gallery and remains separate from every other MARK project.
-- No other MARK repository, file, workflow, service or deployment may be modified.
-- Preserve existing workflows and user data.
-- Read existing documentation before editing.
-- No raw API keys, Firebase AI Logic, Gemini API calls, Firestore, Firebase Authentication, cloud storage, remote AI processing, analytics, ads or telemetry in the installed app unless the user explicitly changes the product boundary.
-- No Android INTERNET permission or network request in the app by default; any exception requires explicit user approval and a recorded decision.
-- Do not bundle a large on-device AI model without documenting its size/runtime impact and getting approval.
-- Run applicable build, lint, unit and device tests before claiming implementation or release is verified.
-- Never make absolute security claims; verify actual permissions, storage, networking and dependencies.
+- No remote AI inference, remote APIs, backend, Firebase services, analytics, ads, telemetry or automatic upload in the installed app.
+- No Gemini/OpenAI/Claude/other AI API keys, tokens or secrets.
+- No INTERNET permission or network client by default. Any proposed exception requires explicit user approval and a recorded decision.
+- AI Studio may use its model to generate code during development; this does not permit the installed app to call an AI service.
+- Use Kotlin + Jetpack Compose for the AI Studio native Android workflow. No Rust/NDK in the first release.
+- Prefer Android platform APIs; keep dependencies, resources, assets and bundled models minimal.
+- Do not modify any other MARK project or its workflows.
+- Inspect docs before changing files. Document all meaningful changes.
+- Build, lint, test and verify offline behaviour before making release claims.
 
 ## Phase 1 planning package
 
-- [Phase 1 requirements discovery plan](docs/PHASE_1_PLAN.md)
-- [File tree — current and planned](docs/FILE_TREE.md)
+- [Phase 1 plan](docs/PHASE_1_PLAN.md)
+- [File tree](docs/FILE_TREE.md)
 - [Plan tree](docs/PLAN_TREE.md)
-- [Google AI Studio prompt tree](docs/PROMPT_TREE.md)
-- [Prompts directory](prompts/README.md)
-- [Kotlin / Rust / AI Studio architecture research](docs/decisions/TECH_STACK.md)
+- [Prompt tree](docs/PROMPT_TREE.md)
+- [AI Studio prompts](prompts/README.md)
+- [Kotlin / Rust / AI Studio assessment](docs/decisions/TECH_STACK.md)
 
-## Main documentation
+## Main documents
 
 - [Master plan](docs/MASTER_PLAN.md)
 - [Product requirements](docs/PRODUCT_REQUIREMENTS.md)
-- [Feature backlog — candidates, not approved](docs/FEATURE_BACKLOG.md)
+- [Feature backlog](docs/FEATURE_BACKLOG.md)
 - [Project rules](docs/PROJECT_RULES.md)
-- [Architecture and product decisions](docs/DECISIONS.md)
+- [Decisions](docs/DECISIONS.md)
 - [Change log](docs/CHANGELOG.md)
-- [Android media-access research](docs/research/ANDROID_MEDIA_ACCESS.md)
+- [Android media access research](docs/research/ANDROID_MEDIA_ACCESS.md)
 
 ## Current status
 
-Phase 0 documentation baseline is established. Phase 1's plan, file tree, plan tree and prompt tree are being prepared. Requirements discovery and first-release sign-off are still in progress. No Android implementation or build/test result is claimed.
+Phase 0 documentation baseline is established. Phase 1 plan and guardrails are prepared; the user is still collecting and approving the first-release features. No Android implementation or build/test result is claimed.
 
 ## Google AI Studio workflow note
 
-The native Android Build mode generates Kotlin/Jetpack Compose projects. Its Android-specific documentation currently describes ZIP project download and does not list NDK/native-code support or direct GitHub export for Android projects. The planned workflow is to generate/export the Android project ZIP, inspect it, then sync the reviewed files into this repository without overwriting unrelated documentation or workflows.
+Google's Android announcement of 19 May 2026 describes handing a native Android project to Android Studio through ZIP download or direct GitHub export. A separate Android-specific help page has also described ZIP-only export. Verify the options shown in the user's current AI Studio Android UI before transfer; use reviewed ZIP import as fallback. See [TECH_STACK.md](docs/decisions/TECH_STACK.md).
 
-## Repository identity note
+## Repository identity audit
 
-During the initial connection check, the repository URL/name changed from `mark32` to `mark34` while GitHub returned the same repository ID (**1497761562**); the only original file was a README containing `# mark32`. The repository is being documented as MARK 34 / Leaf Gallery under the user's current instruction. This audit note does not imply MARK 32 and MARK 34 are the same project.
+During initial checks, GitHub returned the same repository ID (**1497761562**) for earlier `mark32` and later `mark34` lookups; the original README was `# mark32`. This repository is being documented as MARK 34 / Leaf Gallery under the user's current instruction. Do not import MARK 32 code or requirements.
