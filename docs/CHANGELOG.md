@@ -2,6 +2,18 @@
 
 All dates use ISO format; latest entry first.
 
+## 2026-12-15 — Built-in offline video editor research
+
+- **Actor:** ChatGPT (GitHub-connected documentation workflow).
+- **Repository:** thevloger2024/mark34, branch main.
+- **Research added:** docs/research/VIDEO_EDITING_TOOLS.md, based on official Android Media3 Transformer documentation.
+- **Captured candidate:** CAND-013 now lists trim, crop, rotate, resize, text/image overlays, filters, audio controls and local export; speed-change export, split/join and music mixing remain pending further validation.
+- **Updated:** feature backlog, feasibility matrix, decisions, master plan, Phase 1 plan, file tree, README, acceptance criteria and this changelog.
+- **Important risks recorded:** codec/HDR compatibility, dependency footprint, MP4 edit-list trim privacy risk, and export verification across players.
+- **Implementation scope:** Documentation/research only. No Android source, manifest, Gradle, dependencies, signing, deployments or workflows changed.
+- **Build/lint/tests:** NOT RUN — no Android application source/build exists. CAND-013 remains Pending.
+- **Status:** Preliminary feasibility research complete; exact controls and first-release approval remain open.
+
 ## 2026-12-15 — Dual-mode and offline image tools captured
 
 - **Actor:** ChatGPT (GitHub-connected documentation workflow).
