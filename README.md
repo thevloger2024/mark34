@@ -23,19 +23,19 @@ A lightweight, privacy-first Android gallery for browsing and managing photos an
 8. Approved features must be built into the app and operate locally/offline.
 9. Keep the app size as small as practical.
 
-Any on-device ML feature is a separate candidate. It must not call an AI API, and its model size, RAM, CPU/GPU, battery, licensing and supported-device costs must be assessed before approval.
+On-device ML is a separate candidate. It must not call an AI API, and model size, RAM, CPU/GPU, battery, licensing and device compatibility must be assessed before approval.
 
 ## Non-negotiable rules
 
-- No remote AI inference, remote APIs, backend, Firebase services, analytics, ads, telemetry or automatic upload in the installed app.
-- No Gemini/OpenAI/Claude/other AI API keys, tokens or secrets.
-- No INTERNET permission or network client by default. Any proposed exception requires explicit user approval and a recorded decision.
-- AI Studio may use its model to generate code during development; this does not permit the installed app to call an AI service.
-- Use Kotlin + Jetpack Compose for the AI Studio native Android workflow. No Rust/NDK in the first release.
-- Prefer Android platform APIs; keep dependencies, resources, assets and bundled models minimal.
-- Do not modify any other MARK project or its workflows.
-- Inspect docs before changing files. Document all meaningful changes.
-- Build, lint, test and verify offline behaviour before making release claims.
+- No remote AI inference, backend, Firebase services, analytics, ads, telemetry or automatic upload.
+- No AI API keys, tokens, secrets or hosted AI requests.
+- No INTERNET permission or network client by default; an exception requires explicit user approval.
+- AI Studio may generate code during development; the installed app must not call an AI service.
+- Kotlin + Jetpack Compose for AI Studio native Android; no Rust/NDK in first release.
+- Prefer Android platform APIs; minimize dependencies, resources, assets and models.
+- Do not modify another MARK project or workflow.
+- Inspect docs before editing; document meaningful changes.
+- Build, lint, test and verify offline behaviour before release claims.
 
 ## Phase 1 planning package
 
@@ -43,6 +43,7 @@ Any on-device ML feature is a separate candidate. It must not call an AI API, an
 - [File tree](docs/FILE_TREE.md)
 - [Plan tree](docs/PLAN_TREE.md)
 - [Prompt tree](docs/PROMPT_TREE.md)
+- [Feature feasibility matrix](docs/FEATURE_FEASIBILITY.md)
 - [AI Studio prompts](prompts/README.md)
 - [Kotlin / Rust / AI Studio assessment](docs/decisions/TECH_STACK.md)
 
@@ -58,12 +59,12 @@ Any on-device ML feature is a separate candidate. It must not call an AI API, an
 
 ## Current status
 
-Phase 0 documentation baseline is established. Phase 1 plan and guardrails are prepared; the user is still collecting and approving the first-release features. No Android implementation or build/test result is claimed.
+Phase 0 documentation is established. Phase 1 planning and technical research are prepared; feature discovery and first-release approval remain in progress. No Android implementation or build/test result is claimed.
 
-## Google AI Studio workflow note
+## Google AI Studio workflow
 
-Google's Android announcement of 19 May 2026 describes handing a native Android project to Android Studio through ZIP download or direct GitHub export. A separate Android-specific help page has also described ZIP-only export. Verify the options shown in the user's current AI Studio Android UI before transfer; use reviewed ZIP import as fallback. See [TECH_STACK.md](docs/decisions/TECH_STACK.md).
+Google's Android announcement of 19 May 2026 describes ZIP download or direct GitHub export, while a separate Android-specific help page has described ZIP-only export. Verify the current Android Build UI; ZIP is the safe fallback. See [TECH_STACK.md](docs/decisions/TECH_STACK.md).
 
 ## Repository identity audit
 
-During initial checks, GitHub returned the same repository ID (**1497761562**) for earlier `mark32` and later `mark34` lookups; the original README was `# mark32`. This repository is being documented as MARK 34 / Leaf Gallery under the user's current instruction. Do not import MARK 32 code or requirements.
+GitHub returned the same repository ID (**1497761562**) for earlier `mark32` and later `mark34` lookups; the original README was `# mark32`. This repository is documented as MARK 34 / Leaf Gallery under the user's current instruction. Do not import MARK 32 code or requirements.
