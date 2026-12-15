@@ -16,7 +16,7 @@
 | CAND-010 | Full-screen viewer, zoom and media details | Gallery apps | Pending |
 | CAND-011 | Video player controls and playback speed | Gallery apps | Pending |
 | CAND-012 | Photo editor: crop, rotate, light, colour and filters | Google, Apple, vivo | Pending |
-| CAND-013 | Video editor: trim, speed, captions, audio and filters | Samsung, Xiaomi | Pending |
+| CAND-013 | Built-in offline video editor: trim, crop, rotate, resize, overlays/text, filters, audio controls and export; speed, split/join and music mixing need separate validation | Samsung, Xiaomi | Pending; local processing only; exact controls TBD |
 | CAND-014 | Collage and slideshow | Google, vivo | Pending |
 | CAND-015 | Memories, stories and generated collections | Google, Samsung, Apple | Pending |
 | CAND-016 | Smart local categories (screenshots/documents/selfies) | vivo, Google, Apple | Pending |
@@ -34,6 +34,8 @@ CAND-020 records the requested online + offline product direction. Core gallery 
 CAND-021 and CAND-022 record the requested built-in background removal and image enhancement. Treat them as product requests, not implementation approval. Research candidate models, but do not bundle or download a large model, enable a network permission, or promise quality/device support before an explicit model and size decision.
 
 See [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md) for model sizes, licences, benchmark caveats and the small-vs-high-quality trade-off.
+
+CAND-013 remains Pending. Android Media3 Transformer documents local trim, crop, rotate, scale, overlays/effects, audio processing, format conversion and export. Speed-change export, split/join and multi-track music mixing require additional verification. See [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md).
 
 ## Required approval filter
 
