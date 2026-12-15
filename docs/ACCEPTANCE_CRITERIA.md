@@ -1,0 +1,57 @@
+# Leaf Gallery — Acceptance Criteria & Verification Matrix
+
+**Status:** Planning draft. All app/runtime checks are **NOT RUN** because no Android application source/build has been created.
+
+## 1. Confirmed requirement verification
+
+| ID | Acceptance criteria | Verification method | Status |
+|---|---|---|---|
+| FR-001 Permission | A clean install requests the correct OS-version media access; full, selected/partial and denied states do not crash. Access changes in Settings are rechecked on resume. | Fresh install; allow, select, deny, revoke, resume; manifest and permission-flow review. | NOT RUN |
+| FR-002 Local media display | Only photos/videos currently accessible to the app appear. Empty, partial, deleted/moved and unsupported media states are handled. | Seed test media; compare against permitted MediaStore results; test empty and changed files. | NOT RUN |
+| FR-003 Local operation | Approved core gallery flows work with Wi-Fi/mobile data disabled and have no server dependency. | Cold launch and browse in airplane mode/network-disabled state; inspect runtime traffic. | NOT RUN |
+| FR-004 No account | Clean install reaches approved gallery functionality without login, signup, OAuth or account creation. No auth backend/SDK. | Fresh-install walkthrough; dependency/config review. | NOT RUN |
+| FR-005 No backup/upload | No automatic upload, media sync or cloud backup. Photos, videos, thumbnails and metadata are not sent to a server. | Source/dependency/config review; runtime network inspection; Android backup configuration review. | NOT RUN |
+| FR-006 No keys | No AI API key, token, client secret or service credential in source, Gradle, assets, logs or APK/AAB. | Secret scan and APK/AAB string/config inspection; never reveal secret values. | NOT RUN |
+| FR-007 No AI API from any provider | No client/call path to Gemini, OpenAI, Claude, Groq, OpenRouter, Hugging Face Inference or any hosted AI provider. No remote inference, embeddings, cloud vision or generative endpoint. | Source/dependency/SBOM scan, merged manifest, APK strings and runtime traffic inspection. | NOT RUN |
+| FR-008 No remote AI/media transfer | No photos, videos, thumbnails, metadata, embeddings or prompts leave device for remote processing. | Network path review and runtime traffic capture; manifest and dependency review. | NOT RUN |
+| FR-009 Built-in/offline features | Every approved feature operates from inside Leaf Gallery without API key, hosted service, account, subscription or required companion app. | Feature-by-feature test with network disabled using its own acceptance criteria. | NOT RUN |
+| NFR-001 Minimum practical size | Dependencies/assets/models are justified; release shrinking is configured for actual AGP; real APK/AAB/installed sizes are recorded. | Dependency report, APK Analyzer and optimized release build. | NOT RUN |
+
+## 2. Provider-neutral AI API ban audit
+
+All hosted/remote AI APIs are prohibited, including Gemini, OpenAI, Anthropic Claude, Groq, OpenRouter, Hugging Face Inference and any other provider. Firebase AI Logic is also prohibited because it performs remote model calls. A provider not named here is still prohibited if it exposes a hosted AI API.
+
+## 3. Network gate
+
+The default release must have no `android.permission.INTERNET`, no network client and no remote runtime endpoint. Static code search alone is insufficient: inspect merged manifest, dependency graph, binary and runtime network traffic.
+
+## 4. Permission scenario matrix
+
+| Scenario | Expected result |
+|---|---|
+| Fresh install | No assumed access; explain and request at appropriate point. |
+| Full media permission | Permitted local photos/videos appear. |
+| Selected/partial permission | Only selected/accessible items appear. |
+| Denied permission | No media exposed; no crash; clear explanation. |
+| Permission changed in Settings | Recheck and refresh on resume. |
+| Item becomes unavailable | Remove stale item or show clear unavailable state. |
+| Empty library | Clear empty state; no crash. |
+
+## 5. Release evidence checklist
+
+- [ ] Supported Android/device matrix.
+- [ ] Clean-install permission tests.
+- [ ] Full/partial/denied/revoked permission results.
+- [ ] Offline core-feature results.
+- [ ] Merged manifest/permission list.
+- [ ] Dependency/SBOM and licence review.
+- [ ] API-key/secret scan.
+- [ ] All-provider no-AI-API source/binary/network audit.
+- [ ] No upload/cloud-backup audit.
+- [ ] Build/lint/unit/instrumentation evidence.
+- [ ] APK/AAB hash and measured sizes.
+- [ ] Physical-device installation and smoke-test.
+
+## 6. Current execution status
+
+No Android source tree or release artifact exists in the inspected repository. Therefore every runtime/build criterion is **NOT RUN**, not PASS. This is a verification plan, not proof that the app has already passed.
