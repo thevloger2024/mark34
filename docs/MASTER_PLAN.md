@@ -27,16 +27,23 @@ Create a reliable Android gallery app that displays the user's permitted local p
 - [ ] Confirm repository history with the owner if there is any uncertainty around its earlier MARK 32 name.
 
 ### Phase 1 — Requirements discovery
-- [x] Record the initial five confirmed requirements.
-- [ ] Collect the user's remaining feature ideas.
-- [ ] Separate must-have, should-have, optional and later features.
-- [ ] Decide how the app should behave when permission is denied or only selected media is allowed.
-- [ ] Get user approval for the first implementation scope.
+**Detailed plan:** [Phase 1 Requirements Discovery Plan](PHASE_1_PLAN.md)
 
-**Exit condition:** the first release scope is explicit and approved.
+- [x] Record the initial five confirmed requirements.
+- [x] Create a structured Phase 1 work plan and requirement-record template.
+- [ ] Collect the user's remaining feature ideas incrementally.
+- [ ] Define exact behaviour, user flows and edge cases for each feature proposed for release.
+- [ ] Resolve media types, browsing, album and file-action expectations.
+- [ ] Define permission-denied, selected/partial-access, revocation and app-resume behaviour.
+- [ ] Review local-only privacy, network, cache, app backup and data-lifecycle implications.
+- [ ] Classify features as P0/P1/P2 or Out of scope, with user approval.
+- [ ] Record dependencies, risks and unresolved questions.
+- [ ] Get explicit user approval for the first-release scope.
+
+**Exit condition:** all first-release requirements have clear acceptance criteria, privacy and permission behaviour is defined, priorities/exclusions are documented, open risks are visible, and the user explicitly approves the initial release scope.
 
 ### Phase 2 — Product and UX design
-- [ ] Define navigation and primary screens.
+- [ ] Define navigation and primary screens from the approved Phase 1 scope.
 - [ ] Define photo grid, video grid, albums and media details only if approved.
 - [ ] Define loading, empty, permission-denied, partial-access and error states.
 - [ ] Define accessibility, touch targets, responsive layouts and dark/light themes.
