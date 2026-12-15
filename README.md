@@ -6,7 +6,7 @@
 **Development workspace:** Google AI Studio  
 **Repository:** https://github.com/thevloger2024/mark34  
 **Default branch:** `main`  
-**Current stage:** Project planning and requirements collection
+**Current stage:** Phase 1 — Requirements discovery
 
 Leaf Gallery is a privacy-first Android gallery application for browsing and managing photos and videos already stored on the user's device.
 
@@ -33,6 +33,7 @@ Only the requirements above are confirmed so far. Ideas gathered from Google Pho
 ## Documentation
 
 - [Master plan](docs/MASTER_PLAN.md)
+- [Phase 1 — Requirements discovery plan](docs/PHASE_1_PLAN.md)
 - [Product requirements](docs/PRODUCT_REQUIREMENTS.md)
 - [Feature backlog — candidates, not approved](docs/FEATURE_BACKLOG.md)
 - [Project rules](docs/PROJECT_RULES.md)
@@ -42,7 +43,7 @@ Only the requirements above are confirmed so far. Ideas gathered from Google Pho
 
 ## Current status
 
-The repository documentation baseline is being established. This does **not** mean the Android application has been implemented or tested. The next milestone is to finish requirements discovery and approve the initial UX and technical architecture before implementation.
+Phase 0 documentation baseline is established. The Phase 1 plan is ready, but requirements discovery is not yet complete. No Android application implementation or tests are claimed. The first-release scope must be approved before Phase 2 UX design begins.
 
 ## Repository identity note
 
