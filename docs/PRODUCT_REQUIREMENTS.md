@@ -20,6 +20,7 @@ Leaf Gallery is a native Android gallery for displaying/managing the user's loca
 | FR-007 | No AI API of any provider. | No Gemini, OpenAI, Claude, Groq, OpenRouter, Hugging Face Inference API or other hosted AI requests. |
 | FR-008 | No remote AI inference or cloud AI processing. | Images, videos, thumbnails, metadata and prompts are not sent to AI endpoints. |
 | FR-009 | Approved features are built in and work locally/offline. | No required remote service, subscription or companion app for core approved features. |
+| FR-010 | Support both online and offline operating conditions. | Core gallery and every approved local feature work with network disabled; connected mode only runs specifically approved non-AI online functions; no photo/video upload or remote AI. |
 | NFR-001 | Minimum practical app size. | Dependencies/assets/model sizes reviewed; real release size recorded. |
 
 Detailed, testable criteria and evidence requirements are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
@@ -30,9 +31,10 @@ Detailed, testable criteria and evidence requirements are in [ACCEPTANCE_CRITERI
 - No AI endpoint, model-hosting API, embedding endpoint, remote vision API or cloud inference.
 - No Firebase AI Logic; it still makes remote model calls.
 - No server, remote backend, Firebase Auth, Firestore, Cloud Storage, analytics, ads, telemetry or crash-upload SDKs.
-- No INTERNET permission or network clients by default.
+- No INTERNET permission, network client or model downloader is added until a specific non-AI online feature or model-delivery flow is documented and approved. Dual-mode support does not approve unspecified online services.
+- Connected mode must not send photos, videos, thumbnails, metadata, embeddings or prompts off-device. No AI API or remote AI inference is allowed.
 - AI Studio may use Gemini during code generation; this is development-time assistance and must not be embedded as runtime functionality.
-- If local ML is proposed, it must be explicitly approved and its model/package size, memory, hardware, battery, licensing and compatibility documented.
+- If a local ML model is proposed, its licence, exact package size, memory, hardware, battery, download/storage lifecycle and device compatibility must be assessed before selection.
 
 ## 4. Allowed local/platform functionality
 
@@ -46,15 +48,19 @@ Android platform APIs such as MediaStore, ContentResolver, system permission UI,
 - Enable release optimization/shrinking according to the actual Android Gradle Plugin version.
 - Establish a size target after measuring a first minimal release artifact.
 
-## 6. Candidate features
+## 6. User-requested feature candidates (exact scope pending)
 
-Albums, favorites, sorting, search, private vault, recycle bin, editing, collage, slideshow, memories, duplicate detection, AI enhancements and widgets remain Pending until user approval. See [FEATURE_BACKLOG.md](FEATURE_BACKLOG.md).
+- Built-in photo enhancement, preferably offline.
+- Built-in background removal, preferably offline.
+- Both connected and disconnected operating conditions; exact online-only capabilities remain to be defined.
+
+These requests are captured in [FEATURE_BACKLOG.md](FEATURE_BACKLOG.md). Exact controls, quality tiers, model/runtime, model delivery, storage costs and device support are not yet approved. No implementation begins solely from this request.
 
 ## 7. Android media access
 
 Handle Android 14+ selected/partial photo-video access. Re-check permission state when the app resumes and refresh media. Do not assume full access from a previous permission result.
 
-See [Android media access research](research/ANDROID_MEDIA_ACCESS.md).
+See [Android media access research](research/ANDROID_MEDIA_ACCESS.md) and [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md).
 
 ## 8. Change control
 
