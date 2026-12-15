@@ -22,6 +22,8 @@ Leaf Gallery is a native Android gallery for displaying/managing the user's loca
 | FR-009 | Approved features are built in and work locally/offline. | No required remote service, subscription or companion app for core approved features. |
 | NFR-001 | Minimum practical app size. | Dependencies/assets/model sizes reviewed; real release size recorded. |
 
+Detailed, testable criteria and evidence requirements are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+
 ## 3. AI and network restrictions
 
 - The installed app must not call any AI API from any provider.
