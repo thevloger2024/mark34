@@ -55,7 +55,7 @@ For each feature record purpose, entry point, steps, controls, media scope, file
 ### P1.4 — Define Android media access
 Resolve full/selected/partial access, denial, reselection, revocation, resume, media types/folders and Android support range. For a full gallery, use MediaStore/ContentResolver with the proper permission model. For a selected-media-only experience, evaluate Android Photo Picker.
 
-**Important Google Play policy:** `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO` are restricted permissions. Gallery apps whose core function manages the user's photo/video library may need broad access, but must submit a Play Console declaration explaining why the Photo Picker is insufficient. Do not use `MANAGE_EXTERNAL_STORAGE` for a normal gallery.
+**Google Play note:** `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO` are restricted permissions. A gallery app requesting broad access may need a Play Console declaration explaining why Photo Picker is insufficient. Do not use `MANAGE_EXTERNAL_STORAGE` for a normal gallery.
 
 ### P1.5 — Local feasibility and size
 Assess each candidate against [Feature Feasibility](FEATURE_FEASIBILITY.md). Identify platform APIs, libraries, licences, network behaviour, binary size, model size, RAM, CPU/GPU, battery and supported devices. Stop anything requiring an AI API.
@@ -72,7 +72,9 @@ Review each P0 behaviour, acceptance criterion, permissions, local-only boundary
 
 ## 5. Requirement template
 
-Each approved FR records: ID, name, user value, exact behaviour, entry point, media scope, permissions, local data effects, offline/API status, dependencies/model size, edge cases, priority, status, acceptance criteria.
+Each approved FR records: ID, name, user value, exact behaviour, entry point, media scope, local data effects, permissions, offline/API status, dependencies/model size, edge cases, priority, status and acceptance criteria.
+
+The baseline is drafted in [Acceptance Criteria & Verification Matrix](ACCEPTANCE_CRITERIA.md). These are planned verification procedures; app/runtime checks remain NOT RUN until implementation exists.
 
 ## 6. Open discovery topics
 
@@ -84,8 +86,9 @@ Topics are resolved incrementally, not through a compulsory questionnaire.
 
 - [ ] All user ideas captured and status-marked.
 - [ ] Confirmed requirements separated from candidates.
-- [ ] P0 features have exact behaviour and acceptance criteria.
-- [ ] Media access and permission edge cases defined.
+- [ ] P0 features have exact behaviours and acceptance criteria.
+- [x] Draft verification criteria prepared for current confirmed baseline (execution NOT RUN).
+- [ ] Media access and permission edge cases defined for selected support range.
 - [ ] Play permission strategy recorded if Play distribution is selected.
 - [ ] No-AI-API/no-cloud/offline constraints have measurable checks.
 - [ ] Local feasibility, dependencies and model/size impact documented.
@@ -105,5 +108,6 @@ After sign-off, Phase 2 designs navigation, screens, user flows, wireframes, acc
 - [Plan tree](PLAN_TREE.md)
 - [Prompt tree](PROMPT_TREE.md)
 - [Feature feasibility](FEATURE_FEASIBILITY.md)
+- [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
 - [Google AI Studio prompts](../prompts/README.md)
 - [Technology assessment](decisions/TECH_STACK.md)
