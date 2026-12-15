@@ -45,11 +45,9 @@ This file records decisions and important audit facts. New decisions must be app
 - **Status:** Technical constraint; implementation details to be validated against the final target SDK and Android compatibility matrix.
 - **Reference:** [Android Developers — Grant partial access to photos and videos](https://developer.android.com/about/versions/14/changes/partial-photo-video-access).
 
-## Open decisions
+## D-007 — Phase 1 approval gate
 
-- Supported Android versions and minimum SDK.
-- Target SDK and permission UX.
-- Kotlin/Java and Compose/View-based UI.
-- Navigation structure and approved first-release features.
-- Local vault design and threat model, if private-media protection is approved.
-- Whether the app should completely omit the INTERNET permission (recommended for a strictly offline app, subject to dependency/build requirements).
+- **Date:** 2026-12-15
+- **Decision:** Phase 1 is requirements discovery and scope approval only. UI design and app implementation must not be declared started by writing this plan. Every new feature idea stays Pending until explicitly approved by the user.
+- **Status:** Active project gate.
+- **Exit condition:** first-release requirements have behaviour and acceptance criteria; permission/privacy/data-lifecycle decisions are recorded; priorities/exclusions and open risks are visible; user explicitly approves the first-release scope.
