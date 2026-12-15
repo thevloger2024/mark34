@@ -21,6 +21,7 @@ Convert user ideas into a precise, privacy-aware, lightweight and testable first
 | FR-007 | No AI API of any provider (Gemini, OpenAI, Claude, Groq, OpenRouter, Hugging Face Inference or any hosted AI service). | Confirmed |
 | FR-008 | No remote AI inference or cloud AI processing. | Confirmed |
 | FR-009 | Approved features are built in and work locally/offline. | Confirmed |
+| FR-010 | Support both online and offline use; core gallery and approved local features work offline. | Confirmed direction; online-only features TBD |
 | NFR-001 | Keep app size as small as practical. | Confirmed |
 
 AI Studio may assist code generation during development. The installed app must not call any AI API or send media/prompts to a remote AI service.
@@ -32,11 +33,12 @@ AI Studio may assist code generation during development. The installed app must 
 - No AI keys, tokens, secrets or credentials.
 - Firebase AI Logic is prohibited because it still performs remote model calls.
 - No login, backend, cloud backup, automatic upload, analytics, ads, telemetry or crash-upload SDK.
-- No INTERNET permission or network client by default. Any exception needs explicit user approval.
+- The user has confirmed online + offline operating conditions. Core gallery and every approved local tool must work offline.
+- No INTERNET permission or network client until an exact non-AI online feature or model-delivery flow is specified and documented. No AI API, remote AI, media upload or cloud backup is allowed.
 - No photos, videos, thumbnails, metadata, embeddings or prompts leave the device.
 
 ### Built-in/offline
-Approved tools must work inside Leaf Gallery and locally without keys, server, subscription or required companion app. Android OS facilities (MediaStore, ContentResolver, Photo Picker, system permission/biometric UI and Sharesheet) may be used where approved. On-device ML is not a remote API but needs a separate size, RAM, CPU/GPU, battery, licence and device assessment.
+Approved tools must work inside Leaf Gallery and locally without keys, server, subscription or required companion app. The user has requested built-in background removal and image enhancement, preferably offline. Exact tool behaviour, model selection, size and device support remain pending; see [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md). Android OS facilities (MediaStore, ContentResolver, Photo Picker, system permission/biometric UI and Sharesheet) may be used where approved. On-device ML is not a remote API but needs a separate size, RAM, CPU/GPU, battery, licence and device assessment.
 
 ### Minimum app size
 Minimize dependencies/transitive packages/assets/fonts/native binaries. Prefer platform APIs. No unapproved model bundle/download. Use R8/resource optimization appropriate to the generated AGP version and measure real artifact sizes before setting an MB target.
@@ -44,7 +46,7 @@ Minimize dependencies/transitive packages/assets/fonts/native binaries. Prefer p
 ## 4. Phase 1 workstreams
 
 ### P1.1 — Lock baseline
-Preserve all nine FR/NFR constraints, Leaf Gallery name and MARK 34 isolation.
+Preserve all ten FR/NFR constraints, Leaf Gallery name and MARK 34 isolation.
 
 ### P1.2 — Collect ideas
 Record every idea in `FEATURE_BACKLOG.md` with a CAND ID and Pending status. Competitor research is not approval.
@@ -78,7 +80,7 @@ The baseline is drafted in [Acceptance Criteria & Verification Matrix](ACCEPTANC
 
 ## 6. Open discovery topics
 
-Media types/folders; photos-videos navigation; timeline/albums/sorting; search; file actions; photo/video editing; private vault; on-device ML possibilities; Android support matrix; Play distribution and permission declaration; measured APK size target.
+Media types/folders; photos-videos navigation; timeline/albums/sorting; search; file actions; photo/video editing; private vault; exact online-only features; background-removal quality/model size; enhancement operations/model size; model delivery; Android support matrix; Play distribution and permission declaration; measured APK size target.
 
 Topics are resolved incrementally, not through a compulsory questionnaire.
 
@@ -92,6 +94,8 @@ Topics are resolved incrementally, not through a compulsory questionnaire.
 - [ ] Play permission strategy recorded if Play distribution is selected.
 - [ ] No-AI-API/no-cloud/offline constraints have measurable checks.
 - [ ] Local feasibility, dependencies and model/size impact documented.
+- [ ] Exact online functions and any approved network permission documented.
+- [ ] Background-removal and enhancement behaviour, model/package size, delivery, device support and offline tests approved.
 - [ ] P0/P1/P2/out-of-scope approved.
 - [ ] Open risks and compatibility decisions visible.
 - [ ] User explicitly approves first-release scope.
@@ -108,6 +112,7 @@ After sign-off, Phase 2 designs navigation, screens, user flows, wireframes, acc
 - [Plan tree](PLAN_TREE.md)
 - [Prompt tree](PROMPT_TREE.md)
 - [Feature feasibility](FEATURE_FEASIBILITY.md)
+- [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md)
 - [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
 - [Google AI Studio prompts](../prompts/README.md)
 - [Technology assessment](decisions/TECH_STACK.md)
