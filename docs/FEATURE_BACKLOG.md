@@ -1,7 +1,7 @@
 # Leaf Gallery — Feature Backlog
 
 **Status:** Research candidates only; not approved for implementation.  
-**Rule:** Only the five requirements in [Product Requirements](PRODUCT_REQUIREMENTS.md) are currently confirmed.
+**Rule:** Confirmed requirements and constraints live in [Product Requirements](PRODUCT_REQUIREMENTS.md).
 
 | ID | Candidate feature | Reference inspiration | User decision |
 |---|---|---|---|
@@ -21,21 +21,34 @@
 | CAND-014 | Collage and slideshow | Google Photos, vivo | Pending |
 | CAND-015 | Memories, stories or automatically generated collections | Google Photos, Samsung, Apple | Pending |
 | CAND-016 | Smart categories (screenshots, documents, selfies, etc.) | vivo, Google Photos, Apple Photos | Pending |
-| CAND-017 | AI object removal or enhancement | Selected Google/Samsung/Apple devices | Pending |
+| CAND-017 | AI object removal or enhancement | Selected Google/Samsung/Apple devices | Pending; local model feasibility required |
 | CAND-018 | Home-screen widget | Samsung-style gallery widget | Pending |
 | CAND-019 | Photo details and storage information | Xiaomi and other galleries | Pending |
 
+## Mandatory implementation filter for every candidate
+
+Before a candidate can be approved:
+1. Define exact user-visible behaviour and acceptance criteria.
+2. Confirm it can operate on-device/offline without API keys or remote APIs.
+3. Identify Android platform APIs or libraries needed.
+4. Record dependency and transitive dependency size.
+5. If it needs an ML model, record model file size, RAM, battery, hardware compatibility and licensing; obtain user approval before bundling/downloading.
+6. Confirm privacy and media-file side effects.
+7. Assign P0/P1/P2 or Out of scope after user approval.
+
+## Current hard constraints
+
+- No login, signup, cloud sync, cloud backup or automatic media upload.
+- No API keys, Gemini API, Firebase AI Logic, App Check, Firestore, Auth, Cloud Storage or remote services.
+- No INTERNET permission or network requests by default.
+- All approved features must be built into Leaf Gallery and run locally/offline.
+- Keep package size minimal; no unapproved bundled ML models.
+- Competitor features are inspiration only; user approval is required.
+
 ## Approval workflow
 
-For every candidate the user chooses:
-1. Move it to confirmed requirements with a stable requirement ID.
-2. Define exact expected behaviour and edge cases.
-3. Define local-only/privacy implications.
-4. Add acceptance criteria and tests.
-5. Record the approval in [Decisions](DECISIONS.md) and [Change Log](CHANGELOG.md).
-
-## Constraints
-
-- Cloud sync, cloud backup, account login and automatic uploads are excluded by the confirmed project requirements.
-- AI features must be evaluated for on-device processing. A feature that requires sending personal media to a remote AI service does not fit the current privacy boundary unless the user explicitly changes that requirement.
-- Device/OEM-specific features must not be promised as universally available on every Android phone.
+For each approved feature:
+1. Move it from candidate status and assign a stable FR ID.
+2. Define behaviour, edge cases, privacy, offline feasibility and size impact.
+3. Add acceptance criteria.
+4. Record the decision and change log.
