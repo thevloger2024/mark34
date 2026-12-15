@@ -1,14 +1,22 @@
-# 04 — LOCAL-ONLY PRIVACY AND NETWORK AUDIT
+# 04 — LOCAL-ONLY PRIVACY AND NO-AI-API AUDIT
 
-Perform an audit without modifying files.
+READ ONLY. Do not modify files.
 
-Inspect AndroidManifest permissions/exported components, Gradle dependencies and transitive dependencies, Firebase/Google configuration, API keys/secrets/tokens, network clients/WebViews/URLs, Gemini/Firebase AI Logic/App Check/Firestore/Auth/Cloud Storage, analytics/ads/telemetry/crash reporting, background jobs, local databases/cache and backup rules.
+Inspect:
+- AndroidManifest permissions and exported components.
+- Direct and transitive Gradle dependencies and native libraries.
+- AI API providers/endpoints: Gemini, OpenAI, Anthropic Claude, Groq, OpenRouter, Hugging Face Inference and equivalent hosted AI services.
+- API keys, tokens and secrets (never print values).
+- Firebase AI Logic, Firebase Auth, Firestore, Cloud Storage and backend integrations.
+- HTTP clients, WebViews, remote URLs, background workers and uploads.
+- Analytics, ads, telemetry, remote config and crash-reporting/upload SDKs.
+- Local media copies, thumbnails, database/index/cache and backup rules.
+- Media permission and URI lifecycle.
 
-Rules:
-- Never print secret values.
-- Do not assume "no raw API key" means "offline"; Firebase AI Logic and other remote services still make remote calls.
-- Check INTERNET permission and actual network calls.
-- Check whether user media is copied to cache and whether app backups include it.
-- Identify features requiring server or remote models.
+Important:
+- No raw API key does not mean offline. Any hosted AI service call is prohibited.
+- Check INTERNET permission and real network call paths.
+- Check whether photos, videos, thumbnails, metadata, embeddings or prompts leave the device.
+- Identify any remote model or server dependency.
 
-Return findings with path, evidence, severity and recommended action. Mark PASS only with evidence. Do not fix findings until separately instructed.
+Return findings with file path, evidence, severity and recommended action. Mark PASS only with evidence. Do not fix findings in this prompt.
