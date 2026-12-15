@@ -1,20 +1,18 @@
 # 05 — TESTING AND RELEASE AUDIT
 
-Test the approved Leaf Gallery scope without expanding it.
+Test only the approved Leaf Gallery scope.
 
-Run available Gradle build, Kotlin compilation, lint, unit tests and instrumentation/UI tests.
+Run available Gradle build, Kotlin compilation, lint, unit and instrumentation/UI tests.
 
-Test:
-- Clean install and first-run permission prompt.
-- Full media access, selected/partial access, denial and permission changes in Settings.
+Verify:
+- Clean install and permission onboarding.
+- Full access, selected/partial access, denial and permission changes in Settings.
 - App resume after permission changes.
-- Empty library, large library, mixed photos/videos and unavailable/deleted media.
-- Offline operation with network disabled.
-- Stability, memory and crash/ANR behaviour on the supported device matrix.
+- Empty/large/mixed photo-video libraries and unavailable media.
+- Approved file actions and recovery behaviour.
+- Core approved features operate with network disabled.
+- No AI API from any provider is called.
+- No API key, hosted AI endpoint, Internet permission, network SDK or media upload is present.
+- Performance, memory, crashes and ANRs on the approved device matrix.
 
-Rules:
-- Do not add API keys, Internet permission, Firebase or remote services to fix tests.
-- Do not change signing or application identity.
-- Do not delete user files.
-- Report exact commands/tasks and actual results as PASS/FAIL/BLOCKED/NOT RUN.
-- Do not mark release-ready until the exact APK is installed and smoke-tested on a physical device.
+Never add an AI API, network permission, Firebase or remote service to make tests pass. Do not change signing/package identity or delete user files. Report exact commands/results as PASS/FAIL/BLOCKED/NOT RUN. Do not claim release readiness until the exact APK is installed and smoke-tested on a physical phone.
