@@ -2,13 +2,25 @@
 
 All dates use ISO format; latest entry first.
 
+## 2026-12-15 — Dual-mode and offline image tools captured
+
+- **Actor:** ChatGPT (GitHub-connected documentation workflow).
+- **Repository:** thevloger2024/mark34, branch main.
+- **User direction recorded:** Leaf Gallery must support online and offline operating conditions; core gallery and approved local tools must remain usable offline.
+- **User requests recorded:** built-in image enhancement and background removal, preferably offline; no AI API from any provider and no remote image processing.
+- **Research added:** docs/research/ON_DEVICE_IMAGE_TOOLS.md compares U²-Netp (~4.36 MiB), ORMBG (~168 MiB) and CPGA-Net low-light enhancement (~0.1 MB), including licence, benchmark and device-compatibility caveats.
+- **Updated:** README, product requirements, feature backlog, feature feasibility, decisions, master plan, Phase 1 plan, project rules, acceptance criteria, file tree, AI Studio master context, local privacy audit prompt and this changelog.
+- **Important limitations:** no model was selected; no INTERNET permission, network client, model downloader or AI service was added. Exact online-only functions and image tool scope remain open.
+- **Implementation scope:** Documentation/research only. No Android source, manifest, Gradle, dependencies, signing, deployments or workflows changed.
+- **Build/lint/tests:** NOT RUN — no Android application source/build exists. All runtime acceptance checks remain NOT RUN.
+- **Status:** Requirements captured; model/device evaluation and first-release sign-off remain open.
+
 ## 2026-12-15 — Acceptance criteria matrix prepared
 
 - **Actor:** ChatGPT (GitHub-connected documentation workflow).
-- **Repository:** `thevloger2024/mark34`, branch `main`.
-- **Added:** `docs/ACCEPTANCE_CRITERIA.md` with observable criteria and verification methods for FR-001 through FR-009 and NFR-001.
+- **Repository:** thevloger2024/mark34, branch main.
+- **Added:** docs/ACCEPTANCE_CRITERIA.md with observable criteria and verification methods for FR-001 through FR-009 and NFR-001.
 - **Covers:** permission grant/denial/partial access/revocation, local media display, network-disabled operation, no login, no backup/upload, no API keys, no AI API from any provider, no remote AI/media transfer, built-in offline feature checks and size measurement.
-- **Updated:** README, Phase 1 plan, product requirements, master plan, file tree, plan tree and this changelog.
 - **Implementation scope:** Documentation only. No Android source, manifest, Gradle, dependencies, signing, deployments or workflows changed.
 - **Build/lint/tests:** NOT RUN — no Android application source/build exists yet. All runtime acceptance criteria are explicitly NOT RUN, not PASS.
 - **Status:** Draft acceptance plan complete; user feature discovery and first-release approval remain open.
