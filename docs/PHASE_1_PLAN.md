@@ -80,7 +80,7 @@ The baseline is drafted in [Acceptance Criteria & Verification Matrix](ACCEPTANC
 
 ## 6. Open discovery topics
 
-Timeline/albums/sorting research is documented but product decisions remain open: home view, day/month grouping, nested-folder hierarchy, virtual albums, sort choices/defaults and per-view persistence. CAND-004 offline metadata search is now researched; its entry point, searchable fields/matching modes, filters, search-history policy and performance target remain open. See [Offline Local Search research](research/LOCAL_SEARCH.md). CAND-005 duplicate detection is researched; exact-vs-visual scope, pHash threshold, video frame analysis, cache and review-only behaviour remain open. See [Duplicate Detection research](research/DUPLICATE_DETECTION.md). Other topics include file actions; photo/video editing (including exact video editor controls); Private Vault and hidden-album separation; vault authentication/recovery/threat model; Recently Deleted source scope, retention and permanent-delete protection; exact online-only features; Liquid Glass screen design; background-removal quality/model size; enhancement operations/model size; model delivery; Android support matrix; Play distribution and permission declaration; measured APK size target.
+Timeline/albums/sorting research is documented but product decisions remain open: home view, day/month grouping, nested-folder hierarchy, virtual albums, sort choices/defaults and per-view persistence. CAND-004 offline metadata search is now researched; its entry point, searchable fields/matching modes, filters, search-history policy and performance target remain open. See [Offline Local Search research](research/LOCAL_SEARCH.md). CAND-005 duplicate detection is researched; exact-vs-visual scope, pHash threshold, video frame analysis, cache and review-only behaviour remain open. See [Duplicate Detection research](research/DUPLICATE_DETECTION.md). CAND-006 Hidden Album is researched as app-local visibility-only state; normal-surface filtering, stale-item reconciliation, backup exclusion and clear non-security disclosure remain to be approved. See [Hidden Album research](research/HIDDEN_ALBUM.md). Other topics include file actions; photo/video editing (including exact video editor controls); Private Vault and hidden-album separation; vault authentication/recovery/threat model; Recently Deleted source scope, retention and permanent-delete protection; exact online-only features; Liquid Glass screen design; background-removal quality/model size; enhancement operations/model size; model delivery; Android support matrix; Play distribution and permission declaration; measured APK size target.
 
 Topics are resolved incrementally, not through a compulsory questionnaire.
 
@@ -104,6 +104,7 @@ Topics are resolved incrementally, not through a compulsory questionnaire.
 - [ ] CAND-003 favourite persistence/stale-item policy, sort choices/defaults and per-view preference behaviour approved.
 - [ ] CAND-004 metadata-search fields, matching/filter behaviour, history policy, permission scope and performance criteria approved.
 - [ ] CAND-005 exact-vs-visual scope, false-positive tolerance, video frame analysis, scan/cache lifecycle and review-only UX approved.
+- [ ] CAND-006 Hidden Album navigation, all-surface visibility filtering, batch/undo, stale-item reconciliation, backup/uninstall disclosure and non-security wording approved.
 - [ ] Liquid Glass screens pass contrast, accessibility, blur-fallback and performance review in Phase 2.
 - [ ] P0/P1/P2/out-of-scope approved.
 - [ ] Open risks and compatibility decisions visible.
@@ -128,6 +129,7 @@ After sign-off, Phase 2 designs navigation, screens, user flows, wireframes, acc
 - [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md)
 - [Offline Local Search research](research/LOCAL_SEARCH.md)
 - [Duplicate Detection research](research/DUPLICATE_DETECTION.md)
+- [Hidden Album research](research/HIDDEN_ALBUM.md)
 - [Liquid Glass UI design system](decisions/UI_DESIGN_SYSTEM.md)
 - [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
 - [Google AI Studio prompts](../prompts/README.md)
