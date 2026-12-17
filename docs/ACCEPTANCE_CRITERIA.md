@@ -105,7 +105,23 @@ For any optional model download, verify explicit user action, exact file size, c
 
 All rows above are planned tests, not completed results. Product decisions (home view, exact groupings, folder hierarchy, virtual albums, sort defaults and per-view preferences) remain open in [research](research/ALBUMS_TIMELINE_SORTING.md).
 
-## 11. Release evidence checklist
+## 11. Offline local search candidate verification (CAND-004; Pending)
+
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| Metadata-only search scope | Free text matches only approved MediaStore metadata fields; no OCR, face/person, object/scene, semantic, GPS or transcript search is silently included. | Inspect query projection, code/dependencies and fixtures; search filenames with network disabled. | NOT RUN |
+| Search field coverage | Approved filename/title, Photos/Videos, dates, folder, size, dimensions and video-duration filters work with missing/null metadata handled safely. | Seed mixed image/video fixtures with known/missing metadata; verify each filter and combined filters. | NOT RUN |
+| Query input safety | User text is passed with placeholders and selectionArgs; no user-provided text is concatenated into SQL. | Source review and test strings containing quotes, wildcard characters, SQL-like text and Unicode. | NOT RUN |
+| Current permission scope | Results reflect only currently accessible full/selected media; revocation/reselection removes inaccessible matches, including cached results. | Full/partial/denied/revoked scenarios; compare results to current MediaStore query. | NOT RUN |
+| Search refresh | Added/renamed/deleted/moved media and MediaStore resync events refresh the result set without stale duplicates. | Change media from another app while search is open; test resume, ContentObserver and version-refresh paths. | NOT RUN |
+| Responsive search | Queries are off-main-thread, cancellable and paginated; obsolete query results cannot overwrite newer results. | Rapidly type/change filters, close screen mid-query and test a large seeded library with profiler/frame trace. | NOT RUN |
+| Privacy / no history | Search terms and filenames are absent from logs/telemetry/network traffic; history is not persisted unless separately approved. | Inspect source/logcat/dependencies/network traffic and app data after process restart. | NOT RUN |
+| Offline / no extra service | Search works in airplane mode and does not add INTERNET permission, backend or AI API. | Disable network; inspect merged manifest, dependencies, runtime traffic and source. | NOT RUN |
+| Index/dependency restraint | Basic search works without AppSearch/Room/database unless measured performance evidence and a separate decision approve one. | Inspect Gradle dependency graph and architecture notes; compare measured direct-query performance before considering an index. | NOT RUN |
+
+All checks are planned, not completed. Exact search entry point, matching modes, filter list, search-history policy and performance target remain open in [Offline Local Search research](research/LOCAL_SEARCH.md).
+
+## 12. Release evidence checklist
 
 - [ ] Supported Android/device matrix.
 - [ ] Clean-install permission tests.
@@ -120,6 +136,6 @@ All rows above are planned tests, not completed results. Product decisions (home
 - [ ] APK/AAB hash and measured sizes.
 - [ ] Physical-device installation and smoke-test.
 
-## 11. Current execution status
+## 13. Current execution status
 
 No Android source tree or release artifact exists in the inspected repository. Therefore every runtime/build criterion is **NOT RUN**, not PASS. This is a verification plan, not proof that the app has already passed.
