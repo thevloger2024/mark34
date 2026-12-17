@@ -39,6 +39,8 @@ For API 29+, RELATIVE_PATH is useful for folder organisation but is not a filesy
 
 Structured ContentResolver sort arguments support ordered columns and tie-break columns. A combined image/video timeline should normalise timestamp units and use a deterministic comparator. Favourites can be an app-local marker without modifying the underlying media; no Room/DataStore dependency is approved during research. See [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md).
 
+For cache freshness, use `MediaStore.getVersion()` at process startup to detect substantial index changes and trigger a full reconciliation. A `ContentObserver` may signal that a relevant collection changed; coalesce its callbacks and re-query with the current permission state. On devices exposing R Extensions 1+ generation APIs, generation-based incremental sync is an optional optimization after verifying the MediaStore version. Do not require extension APIs for the minimum supported device. Access to another app's `MediaStore.Downloads` item requires a user-mediated SAF flow; a normal gallery media permission does not imply universal Downloads access.
+
 ## Recently Deleted / recycle-bin feasibility
 
 Android 11+ supports a user-confirmed MediaStore trash state. Leaf Gallery can request trash and restore through createTrashRequest; trashed items are excluded from ordinary MediaStore queries by default and can be queried using MATCH_ONLY. A separate createDeleteRequest asks the system to permanently delete selected items. System DATE_EXPIRES is typically about 30 days but is provider-controlled and must be read per item. Do not use MANAGE_MEDIA to bypass confirmation prompts for this ordinary gallery use case.
