@@ -9,8 +9,8 @@
 | CAND-003 | Favorites and custom sorting | Gallery apps | Pending |
 | CAND-004 | Search by name, date, file type and metadata | Google Photos, Apple Photos | Pending |
 | CAND-005 | Similar/duplicate media detection | Google Photos, Apple Photos | Pending |
-| CAND-006 | Hidden/private album | Samsung, Apple, Xiaomi | Pending |
-| CAND-007 | Biometric/device-authenticated private vault | Samsung | Pending |
+| CAND-006 | In-app hidden album: hide selected items from Leaf Gallery's normal views; hiding alone is not encryption/security | Samsung, Apple, Xiaomi | Pending; visibility-only behaviour must be clearly labelled |
+| CAND-007 | Private Vault: encrypted app-private photo/video storage, Android Keystore-protected key and system biometric/device-credential authentication | Samsung | Pending; recovery, copy/move and threat model must be approved |
 | CAND-008 | Recently deleted / recycle bin | Gallery apps | Pending |
 | CAND-009 | Move, copy, rename, share and delete | Gallery apps | Pending |
 | CAND-010 | Full-screen viewer, zoom and media details | Gallery apps | Pending |
@@ -36,6 +36,11 @@ CAND-021 and CAND-022 record the requested built-in background removal and image
 See [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md) for model sizes, licences, benchmark caveats and the small-vs-high-quality trade-off.
 
 CAND-013 remains Pending. Android Media3 Transformer documents local trim, crop, rotate, scale, overlays/effects, audio processing, format conversion and export. Speed-change export, split/join and multi-track music mixing require additional verification. See [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md).
+
+## Newly captured UI and privacy direction (2026-12-17)
+
+- **UI-001 — Liquid Glass:** user-confirmed visual direction; translucent glass-like surfaces, controlled blur, layered depth and accessible fallback. Detailed tokens and screens remain Phase 2 work. See [UI Design System Direction](decisions/UI_DESIGN_SYSTEM.md).
+- **CAND-006/CAND-007 — Hidden album and Private Vault:** private media options have entered discovery. A hidden album is only an in-app visibility feature; a secure vault must use encrypted app-private storage and an Android Keystore-protected key with system authentication. They remain Pending until exact behaviour and recovery are approved. See [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md).
 
 ## Required approval filter
 
