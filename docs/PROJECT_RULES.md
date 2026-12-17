@@ -71,3 +71,13 @@ Phase 1 = requirements only; Phase 2 = UX; Phase 3 = architecture; Phase 4 = imp
 3. Blur must be adaptive and performance-aware, with a translucent gradient/tint fallback on unsupported, disabled or low-performance devices.
 4. Do not add heavy UI/blur dependencies without size, licence and performance review.
 5. Detailed tokens and screens are approved in Phase 2; no UI runtime performance may be claimed before device testing.
+
+
+## K. Timeline, albums and favourites safety
+1. Gallery results, album thumbnails and counts must reflect only currently accessible media; never imply full-library visibility under selected/partial access.
+2. Keep MediaStore date units explicit: DATE_TAKEN is milliseconds; DATE_ADDED and DATE_MODIFIED are seconds. Do not label modified time as capture time.
+3. Folder identity must not be based only on a display name. Include storage-volume identity and relative folder path where supported; do not build filesystem paths from RELATIVE_PATH.
+4. Under scoped storage, query shared images/videos from their appropriate MediaStore collections; do not assume MediaStore.Files exposes other apps' full library.
+5. Favourites are app-local metadata only and must never alter, relocate or upload the original media. Reconcile stale/moved/inaccessible items safely.
+6. Keep sorting deterministic when values tie; query and thumbnail work must not block the UI. No new database/dependency until architecture review.
+7. CAND-001, CAND-002 and CAND-003 remain Pending until the user approves exact behaviour and acceptance criteria.
