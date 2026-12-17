@@ -30,7 +30,8 @@ mark34/
 │       ├── RECENTLY_DELETED_AND_TRASH.md
 │       ├── ALBUMS_TIMELINE_SORTING.md
 │       ├── LOCAL_SEARCH.md
-│       └── DUPLICATE_DETECTION.md
+│       ├── DUPLICATE_DETECTION.md
+│       └── HIDDEN_ALBUM.md
 └── prompts/
     ├── README.md
     ├── 00_MASTER_CONTEXT.md
