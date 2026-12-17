@@ -33,6 +33,7 @@ A lightweight, privacy-first Android gallery for browsing and managing photos/vi
 16. Offline metadata search (CAND-004) is researched; exact searchable fields, filters, match behaviour and history policy remain Pending.
 17. Duplicate/near-duplicate media detection (CAND-005) is researched; scan scope, similarity thresholds, video analysis and review UX remain Pending.
 18. Hidden Album (CAND-006) is researched as an app-local visibility filter only; it is not encryption or secure storage.
+19. File operations (CAND-009) are researched for MediaStore/SAF ownership and consent, safe copy/move/rename, content-URI sharing and CAND-008 delete separation; exact scope remains Pending.
 
 The exact online-only features are still to be defined. Online connectivity does not authorize AI APIs, cloud processing, media uploads, accounts or backup. On-device models require licence, device, RAM, performance and size checks before selection.
 
@@ -76,6 +77,7 @@ The exact online-only features are still to be defined. Online connectivity does
 - [Offline Local Search research](docs/research/LOCAL_SEARCH.md)
 - [Duplicate Detection research](docs/research/DUPLICATE_DETECTION.md)
 - [Hidden Album research](docs/research/HIDDEN_ALBUM.md)
+- [File Operations research](docs/research/FILE_OPERATIONS.md)
 - [Liquid Glass UI design system](docs/decisions/UI_DESIGN_SYSTEM.md)
 
 ## Current status
