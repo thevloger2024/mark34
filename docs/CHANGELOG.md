@@ -1,3 +1,15 @@
+## 2026-12-17 — Hidden Album visibility and privacy research
+
+- **Actor:** ChatGPT (GitHub-connected documentation workflow).
+- **Repository:** thevloger2024/mark34, branch main.
+- **Candidate:** CAND-006 — in-app Hidden Album; remains Pending, not approved for first release.
+- **Research added:** `docs/research/HIDDEN_ALBUM.md` covering app-local visibility markers, all-surface filtering, permission-aware item identity/reconciliation, no-backup state, uninstall behaviour and the explicit difference from encrypted Private Vault.
+- **Updated:** feature backlog, product requirements, feature feasibility, acceptance criteria, master plan, Phase 1 plan, plan tree, file tree, decisions (D-026), project rules, README, AI Studio master context, Private Vault research cross-link and this changelog.
+- **Safeguards:** originals remain unchanged in shared storage; Hidden Album is not encryption/PIN/biometric security; do not use directory-wide `.nomedia`, MediaStore IS_PENDING or IS_TRASHED as hide flags; inaccessible/stale content must not leak; hidden metadata must be excluded from cloud backup; no auto-delete.
+- **Implementation scope:** Documentation/research only. No Android source, manifest, permissions, Gradle, dependencies, database, signing, deployment or workflow changed.
+- **Build/lint/tests:** NOT RUN — no Android application source/build exists. All CAND-006 runtime checks remain NOT RUN.
+- **Status:** Preliminary technical discovery complete; navigation, batch/undo, stale-marker policy and final disclosures remain open.
+
 ## 2026-12-17 — Duplicate and similar media detection research
 
 - **Actor:** ChatGPT (GitHub-connected documentation workflow).
