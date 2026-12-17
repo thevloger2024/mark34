@@ -36,7 +36,11 @@ AI Studio may use its own model to generate code during development. This does n
 
 ## Android implementation
 - Kotlin + Jetpack Compose.
-- Use MediaStore/ContentResolver for local media where appropriate.
+- Use MediaStore/ContentResolver for local media where appropriate. Query the Images and Video collections for shared media; under scoped storage, do not assume MediaStore.Files exposes other apps' complete media library.
+- For timeline grouping, keep MediaStore time units explicit: DATE_TAKEN is milliseconds; DATE_ADDED and DATE_MODIFIED are seconds. Prefer valid capture time; keep added/modified meanings distinct.
+- Use RELATIVE_PATH only for organisational folder display/grouping, never to build a raw filesystem path. Pair folder identity with storage volume; never rely on display name alone.
+- Under Android 14+ selected/partial media access, show only currently accessible media and calculate album counts from that visible set.
+- Favourites, if later approved, are app-local markers only: never mutate, move, upload or sync the original media. Do not add a database/dependency before architecture approval.
 - Handle OS-version-specific permission, including selected/partial access on Android 14+.
 - Re-check permission on app resume.
 - Ask only permissions needed by approved features.
@@ -44,6 +48,7 @@ AI Studio may use its own model to generate code during development. This does n
 - Prefer OS/platform capabilities over third-party dependencies.
 - UI implementation must follow docs/decisions/UI_DESIGN_SYSTEM.md, including blur fallback and accessibility requirements.
 - Any approved vault must follow docs/research/PRIVATE_VAULT_SECURITY.md; never treat a hidden folder as encryption.
+- Timeline/albums/favourites/sorting are discovery candidates only; follow docs/research/ALBUMS_TIMELINE_SORTING.md and do not implement before the user approves their exact scope.
 
 ## Scope/workflow
 - Implement only features the user explicitly approved and MARK 34 docs record.
