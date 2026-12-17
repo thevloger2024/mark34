@@ -123,3 +123,11 @@ Append significant decisions with date, rationale, source and status.
 - Sources: https://developer.android.com/reference/android/provider/MediaStore.MediaColumns ; https://developer.android.com/reference/android/provider/MediaStore ; https://developer.android.com/training/data-storage/shared/media ; https://developer.android.com/reference/android/content/ContentResolver ; https://developer.android.com/about/versions/14/changes/partial-photo-video-access
 - Status: Research only. CAND-001/002/003 remain Pending; no UI, default, permission, dependency, database or code approved.
 - Research document: [Albums, Timeline and Sorting](research/ALBUMS_TIMELINE_SORTING.md).
+
+## D-023 — MediaStore cache freshness and Downloads access
+- 2026-12-17 — Current Android documentation confirms `MediaStore.getVersion()` can detect substantial MediaStore changes; compare it at process startup and fully reconcile cached data if it changed. Ordinary app-side media inserts do not necessarily change this version.
+- Where R Extensions 1+ generation APIs are available, `getGeneration()` and `GENERATION_ADDED` / `GENERATION_MODIFIED` can support incremental sync. Confirm version first; a changed version requires a full sync because generation values may reset. This remains optional and must not raise the minimum supported API requirement.
+- A `ContentObserver` can notify Leaf Gallery that a collection may have changed; callbacks should be debounced and followed by a current-permission query. Notifications are refresh signals, not a complete index.
+- Another app's `MediaStore.Downloads` item requires user-mediated SAF access; a normal photo/video permission is not a universal Downloads grant.
+- Sources: https://developer.android.com/training/data-storage/shared/media ; https://developer.android.com/reference/android/provider/MediaStore ; https://developer.android.com/reference/android/content/ContentResolver
+- Status: Research only. No cache implementation, SAF permission, new dependency, manifest change or first-release approval.
