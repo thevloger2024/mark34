@@ -1,3 +1,15 @@
+## 2026-12-17 — Duplicate and similar media detection research
+
+- **Actor:** ChatGPT (GitHub-connected documentation workflow).
+- **Repository:** thevloger2024/mark34, branch main.
+- **Candidate:** CAND-005 — local duplicate and near-duplicate media detection; remains Pending and is not approved for first release.
+- **Research added:** `docs/research/DUPLICATE_DETECTION.md` covering streaming SHA-256 for exact file copies, pHash/dHash photo similarity, optional video-frame comparison trade-offs, permission-aware/cancellable scanning, privacy, false positives and no-auto-delete safeguards.
+- **Updated:** feature backlog, product requirements, feature feasibility, acceptance criteria, master plan, Phase 1 plan, plan tree, file tree, decisions (D-025), project rules, README, AI Studio master context and this changelog.
+- **Safeguards:** byte-identical matches and visual similarity are separate labels; no automatic delete/move/overwrite; user-initiated cancellable scan; no network/hash lookup/logging; no new model, OpenCV, database, native code or dependency approved.
+- **Implementation scope:** Documentation/research only. No Android source, manifest, permissions, Gradle, dependencies, database/index, signing, deployment or workflow changed.
+- **Build/lint/tests:** NOT RUN — no Android application source/build exists. All CAND-005 runtime checks remain NOT RUN.
+- **Status:** Preliminary technical research complete; first-release scope, false-positive limits, video frame analysis, cache and review UX remain open.
+
 ## 2026-12-17 — Offline local metadata search research
 
 - **Actor:** ChatGPT (GitHub-connected documentation workflow).
