@@ -29,7 +29,8 @@ mark34/
 │       ├── PRIVATE_VAULT_SECURITY.md
 │       ├── RECENTLY_DELETED_AND_TRASH.md
 │       ├── ALBUMS_TIMELINE_SORTING.md
-│       └── LOCAL_SEARCH.md
+│       ├── LOCAL_SEARCH.md
+│       └── DUPLICATE_DETECTION.md
 └── prompts/
     ├── README.md
     ├── 00_MASTER_CONTEXT.md
