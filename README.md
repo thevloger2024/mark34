@@ -30,6 +30,7 @@ A lightweight, privacy-first Android gallery for browsing and managing photos/vi
 13. Private Vault / hidden media / biometric lock is a pending research candidate.
 14. Recently Deleted / Restore / Permanent Delete Protection is a pending feature candidate; retention and older-Android fallback need review.
 15. Timeline, Albums/Folders, Favourites and Sorting are researched candidates (CAND-001/002/003); exact UI and defaults remain Pending.
+16. Offline metadata search (CAND-004) is researched; exact searchable fields, filters, match behaviour and history policy remain Pending.
 
 The exact online-only features are still to be defined. Online connectivity does not authorize AI APIs, cloud processing, media uploads, accounts or backup. On-device models require licence, device, RAM, performance and size checks before selection.
 
@@ -70,6 +71,7 @@ The exact online-only features are still to be defined. Online connectivity does
 - [Private Vault security research](docs/research/PRIVATE_VAULT_SECURITY.md)
 - [Recently Deleted and Trash research](docs/research/RECENTLY_DELETED_AND_TRASH.md)
 - [Albums, Timeline and Sorting research](docs/research/ALBUMS_TIMELINE_SORTING.md)
+- [Offline Local Search research](docs/research/LOCAL_SEARCH.md)
 - [Liquid Glass UI design system](docs/decisions/UI_DESIGN_SYSTEM.md)
 
 ## Current status
