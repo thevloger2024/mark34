@@ -66,8 +66,9 @@ These requests are captured in [FEATURE_BACKLOG.md](FEATURE_BACKLOG.md). Exact c
 - **CAND-003 — Favourites/Sorting:** app-local favourites plus user-selectable sort orders; exact choices, defaults and persistence remain open.
 - **CAND-004 — Offline Local Search:** search permitted local photo/video metadata such as filename/title, type, date, folder, size, dimensions and duration. Search history, exact match semantics and filter set remain open; no OCR/face/object/semantic/GPS/transcript search is implied.
 - **CAND-005 — Duplicate/Similar Media:** local exact byte-level matching with streaming SHA-256, plus optional non-AI perceptual-hash review for visually near-duplicate photos. Exact duplicates and visual matches must be labelled separately; automatic deletion is prohibited. Video frame-similarity, cache and scan scope remain open.
+- **CAND-006 — Hidden Album:** app-local visibility-only markers hide selected items from all normal Leaf Gallery surfaces while preserving originals. It is not encryption, a lock or a Private Vault; other apps may still access shared originals. Exact navigation, batch/undo and stale-item policy remain open.
 
-These candidates have not been approved for the first release. No database/library, permission, UI or implementation decision follows from their appearance here. See [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md) and [Offline Local Search research](research/LOCAL_SEARCH.md). See [Duplicate Detection research](research/DUPLICATE_DETECTION.md).
+These candidates have not been approved for the first release. No database/library, permission, UI or implementation decision follows from their appearance here. See [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md) and [Offline Local Search research](research/LOCAL_SEARCH.md). See [Duplicate Detection research](research/DUPLICATE_DETECTION.md). See [Hidden Album research](research/HIDDEN_ALBUM.md).
 
 ## 7. Android media access
 
