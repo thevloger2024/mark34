@@ -19,6 +19,8 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - Built-in photo enhancement and background removal are requested, preferably offline and processed on-device only.
 - Exact online-only functions remain open; they must be named non-AI features and separately approved.
 - On-device ML requires model/device/size/licence assessment; no model is selected yet.
+- Liquid Glass-inspired UI is the user-confirmed visual direction, with accessible low-cost fallbacks.
+- Private Vault / Hidden Photos / biometric lock is the next research candidate; encrypted local storage and recovery risks must be resolved before approval.
 - Minimize dependencies/assets; keep package size small.
 - Kotlin + Compose in AI Studio; no Rust/NDK in the first release.
 - MARK 34 remains isolated from every other MARK project.
@@ -41,6 +43,8 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Capture dual online/offline direction and on-device image enhancement/background-removal requests.
 - [x] Research candidate image models, licences, sizes and device-verification limits.
 - [x] Research built-in offline video editing options, codec/trim risks and dependency evaluation.
+- [x] Record Liquid Glass UI direction and research Android blur fallbacks/performance.
+- [x] Research private vault storage, Keystore, biometric authentication and recovery risks.
 - [ ] Capture remaining user ideas and define exact online-only functions.
 - [ ] Define enhancement operations, background-removal quality and model/package size/delivery.
 - [ ] Define exact behaviours and acceptance criteria for each approved first-release feature.
@@ -52,6 +56,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 
 ### Phase 2 — Product/UX
 - [ ] Navigation/screens, user flows and wireframes.
+- [ ] Liquid Glass visual system, adaptive blur and accessible/performance fallbacks.
 - [ ] Permission/empty/loading/error states.
 - [ ] Accessibility/responsive review.
 - [ ] User approval.
@@ -95,6 +100,8 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [Feature feasibility](FEATURE_FEASIBILITY.md)
 - [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md)
 - [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md)
+- [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md)
+- [Liquid Glass UI design system](decisions/UI_DESIGN_SYSTEM.md)
 - [AI Studio prompts](../prompts/README.md)
 - [Technology assessment](decisions/TECH_STACK.md)
 
