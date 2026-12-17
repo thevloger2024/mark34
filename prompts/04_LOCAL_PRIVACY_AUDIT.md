@@ -13,6 +13,8 @@ Inspect:
 - HTTP clients, WebViews, remote URLs, background workers and uploads.
 - Analytics, ads, telemetry, remote config and crash-reporting/upload SDKs.
 - Local media copies, thumbnails, database/index/cache and backup rules.
+- Recently Deleted/Trash state, MediaStore IS_TRASHED and DATE_EXPIRES use, MATCH_ONLY query, Restore flow and createDeleteRequest/system confirmation.
+- Any pre-API-30 app-managed trash copy/verify/delete flow, checksums, low-storage failure handling, uninstall data loss and retention/purge policy.
 - Media permission and URI lifecycle.
 
 Important:
