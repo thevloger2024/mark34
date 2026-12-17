@@ -28,7 +28,8 @@ mark34/
 │       ├── VIDEO_EDITING_TOOLS.md
 │       ├── PRIVATE_VAULT_SECURITY.md
 │       ├── RECENTLY_DELETED_AND_TRASH.md
-│       └── ALBUMS_TIMELINE_SORTING.md
+│       ├── ALBUMS_TIMELINE_SORTING.md
+│       └── LOCAL_SEARCH.md
 └── prompts/
     ├── README.md
     ├── 00_MASTER_CONTEXT.md
