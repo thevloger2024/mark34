@@ -62,6 +62,8 @@ Resolve full/selected/partial access, denial, reselection, revocation, resume, m
 ### P1.5 — Local feasibility and size
 Assess each candidate against [Feature Feasibility](FEATURE_FEASIBILITY.md). Identify platform APIs, libraries, licences, network behaviour, binary size, model size, RAM, CPU/GPU, battery and supported devices. Stop anything requiring an AI API.
 
+CAND-009 file actions have been researched in [File Operations](research/FILE_OPERATIONS.md): distinguish MediaStore-owned and other-app-owned items, require user consent where needed, check SAF provider capabilities, stream and preserve copies, never silently emulate unsupported Move with copy+delete, share through content URIs, and route trash/permanent deletion through CAND-008. Exact media/destination scope and UX remain open.
+
 ### P1.6 — Prioritize
 - P0: essential first release.
 - P1: important if stable/privacy/size compatible.
@@ -80,7 +82,7 @@ The baseline is drafted in [Acceptance Criteria & Verification Matrix](ACCEPTANC
 
 ## 6. Open discovery topics
 
-Timeline/albums/sorting research is documented but product decisions remain open: home view, day/month grouping, nested-folder hierarchy, virtual albums, sort choices/defaults and per-view persistence. CAND-004 offline metadata search is now researched; its entry point, searchable fields/matching modes, filters, search-history policy and performance target remain open. See [Offline Local Search research](research/LOCAL_SEARCH.md). CAND-005 duplicate detection is researched; exact-vs-visual scope, pHash threshold, video frame analysis, cache and review-only behaviour remain open. See [Duplicate Detection research](research/DUPLICATE_DETECTION.md). CAND-006 Hidden Album is researched as app-local visibility-only state; normal-surface filtering, stale-item reconciliation, backup exclusion and clear non-security disclosure remain to be approved. See [Hidden Album research](research/HIDDEN_ALBUM.md). Other topics include file actions; photo/video editing (including exact video editor controls); Private Vault and hidden-album separation; CAND-007 crypto/key lifecycle, hardware level, API 28/29 vs 30+ biometric/device-credential compatibility, streaming encryption, backup/D2D exclusion, uninstall loss and recovery export; Recently Deleted source scope, retention and permanent-delete protection; exact online-only features; Liquid Glass screen design; background-removal quality/model size; enhancement operations/model size; model delivery; Android support matrix; Play distribution and permission declaration; measured APK size target.
+Timeline/albums/sorting research is documented but product decisions remain open: home view, day/month grouping, nested-folder hierarchy, virtual albums, sort choices/defaults and per-view persistence. CAND-004 offline metadata search is now researched; its entry point, searchable fields/matching modes, filters, search-history policy and performance target remain open. See [Offline Local Search research](research/LOCAL_SEARCH.md). CAND-005 duplicate detection is researched; exact-vs-visual scope, pHash threshold, video frame analysis, cache and review-only behaviour remain open. See [Duplicate Detection research](research/DUPLICATE_DETECTION.md). CAND-006 Hidden Album is researched as app-local visibility-only state; normal-surface filtering, stale-item reconciliation, backup exclusion and clear non-security disclosure remain to be approved. See [Hidden Album research](research/HIDDEN_ALBUM.md). Other topics include CAND-009 file-action decisions (photo/video-only versus general SAF documents, destination roots, collision and extension rules, copy verification, cross-volume move fallback, batch partial-success UX, share metadata/EXIF and hidden/vault sharing policy); photo/video editing (including exact video editor controls); Private Vault and hidden-album separation; CAND-007 crypto/key lifecycle, hardware level, API 28/29 vs 30+ biometric/device-credential compatibility, streaming encryption, backup/D2D exclusion, uninstall loss and recovery export; Recently Deleted source scope, retention and permanent-delete protection; exact online-only features; Liquid Glass screen design; background-removal quality/model size; enhancement operations/model size; model delivery; Android support matrix; Play distribution and permission declaration; measured APK size target.
 
 Topics are resolved incrementally, not through a compulsory questionnaire.
 
@@ -106,6 +108,7 @@ Topics are resolved incrementally, not through a compulsory questionnaire.
 - [ ] CAND-004 metadata-search fields, matching/filter behaviour, history policy, permission scope and performance criteria approved.
 - [ ] CAND-005 exact-vs-visual scope, false-positive tolerance, video frame analysis, scan/cache lifecycle and review-only UX approved.
 - [ ] CAND-006 Hidden Album navigation, all-surface visibility filtering, batch/undo, stale-item reconciliation, backup/uninstall disclosure and non-security wording approved.
+- [ ] CAND-009 media types, destinations, MediaStore/SAF operation matrix, name collision/extension policy, copy integrity, cross-volume Move fallback, share privacy, batch partial-success UX and CAND-008 delete integration approved.
 - [ ] Liquid Glass screens pass contrast, accessibility, blur-fallback and performance review in Phase 2.
 - [ ] P0/P1/P2/out-of-scope approved.
 - [ ] Open risks and compatibility decisions visible.
@@ -131,6 +134,7 @@ After sign-off, Phase 2 designs navigation, screens, user flows, wireframes, acc
 - [Offline Local Search research](research/LOCAL_SEARCH.md)
 - [Duplicate Detection research](research/DUPLICATE_DETECTION.md)
 - [Hidden Album research](research/HIDDEN_ALBUM.md)
+- [File Operations research](research/FILE_OPERATIONS.md)
 - [Liquid Glass UI design system](decisions/UI_DESIGN_SYSTEM.md)
 - [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
 - [Google AI Studio prompts](../prompts/README.md)
