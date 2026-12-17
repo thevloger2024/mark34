@@ -4,9 +4,9 @@
 
 | ID | Candidate feature | Reference inspiration | Status |
 |---|---|---|---|
-| CAND-001 | Photo/video timeline and date grouping | Google Photos, Apple Photos | Pending |
-| CAND-002 | Albums and folder browsing | Samsung, vivo, Xiaomi, POCO | Pending |
-| CAND-003 | Favorites and custom sorting | Gallery apps | Pending |
+| CAND-001 | Combined photo/video timeline with capture-date grouping, day/month navigation and photo/video filters | Google Photos, Apple Photos | Pending; date precedence and timezone handling researched, UI/default grouping not approved |
+| CAND-002 | Real folder albums plus carefully distinguished provider buckets; album counts, covers and folder browsing | Samsung, vivo, Xiaomi, POCO | Pending; duplicate folder names, volume identity, hierarchy and virtual-album scope open |
+| CAND-003 | Local Favourites and configurable sort orders for timeline/albums/favourites | Gallery apps | Pending; local persistence, sort menu/defaults and per-view preference policy open |
 | CAND-004 | Search by name, date, file type and metadata | Google Photos, Apple Photos | Pending |
 | CAND-005 | Similar/duplicate media detection | Google Photos, Apple Photos | Pending |
 | CAND-006 | In-app hidden album: hide selected items from Leaf Gallery's normal views; hiding alone is not encryption/security | Samsung, Apple, Xiaomi | Pending; visibility-only behaviour must be clearly labelled |
@@ -47,6 +47,14 @@ CAND-008 — Recently Deleted is now under technical research. Android 11+ Media
 ## Recently Deleted feature discovery (2026-12-17)
 
 CAND-008 now covers accidental-deletion protection, local offline recovery and a clearly separate permanent-delete flow. Android 11+ MediaStore has system trash/restore and permanent-delete confirmation requests. Typical system trash expiry is around 30 days, but Leaf Gallery must read the item's actual DATE_EXPIRES rather than assume an exact fixed period. Android versions below API 30 need a separately evaluated app-managed copy/verify/delete fallback; app uninstall and storage cost risks must be visible. No fallback auto-purge period or broad storage permission is approved. See [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md).
+
+## Timeline, Albums and Sorting discovery (2026-12-17)
+
+- **CAND-001:** Proposed combined photo/video timeline. Prefer valid `DATE_TAKEN` (milliseconds); fall back to `DATE_ADDED` (seconds, converted carefully); keep `DATE_MODIFIED` distinct from capture time. Daily/monthly grouping and newest-first default are proposals, not approved UI decisions.
+- **CAND-002:** Use Images and Video MediaStore collections. On API 29+, group real folders by storage volume + `RELATIVE_PATH`; bucket metadata is a first-level cluster, not a globally unique name. Counts must reflect only accessible media. Do not use `MediaStore.Files` as a full third-party-gallery shortcut under scoped storage.
+- **CAND-003:** Favourites are app-local markers, never media mutations or cloud sync. Candidate sort orders include capture date, added date, name, size and modified date in both directions; manual drag order is not part of this research.
+- The exact home view, folder hierarchy, virtual albums, sort list/default, per-view persistence, removable-storage and minimum-Android decisions remain open.
+- See [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md). No code, manifest permission, dependency or database was added. All three candidates remain Pending.
 
 ## Required approval filter
 
