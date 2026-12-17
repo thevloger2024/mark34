@@ -1,3 +1,15 @@
+## 2026-12-17 — File operations (Move/Copy/Rename/Share/Delete) research
+
+- **Actor:** ChatGPT (GitHub-connected documentation workflow).
+- **Repository:** thevloger2024/mark34, branch main.
+- **Candidate:** CAND-009 — Move, Copy, Rename, Share and Delete for local gallery media; remains Pending and is not approved for first release.
+- **Research added:** `docs/research/FILE_OPERATIONS.md` covering MediaStore ownership/consent, SAF provider capability flags, safe stream copy, native versus fallback move, rename URI changes, Sharesheet content-URI grants, delete/trash separation, failure handling and target-device verification.
+- **Updated:** feature backlog, product requirements, feature feasibility, acceptance criteria, master plan, Phase 1 plan, plan tree, file tree, project rules, decisions (D-028), README, AI Studio master context and this changelog.
+- **Safeguards:** copy preserves source; no silent overwrite or partial published destination; unsupported Move never silently becomes copy+delete; no `file://` sharing; hidden/vault items excluded by default; Delete remains distinct from CAND-008 trash; no convenience MANAGE_MEDIA/MANAGE_EXTERNAL_STORAGE permission.
+- **Implementation scope:** Documentation/research only. No Android source, manifest, permissions, Gradle, dependencies, FileProvider, database, signing, deployment or workflow changed.
+- **Build/lint/tests:** NOT RUN — no Android application source/build exists. All CAND-009 runtime acceptance checks remain NOT RUN.
+- **Status:** Preliminary technical research complete; media types, destinations, collision policy, batch UX, cross-volume move, sharing metadata and first-release approval remain open.
+
 ## 2026-12-17 — Private Vault cryptography, authentication and recovery research
 
 - **Actor:** ChatGPT (GitHub-connected documentation workflow).
