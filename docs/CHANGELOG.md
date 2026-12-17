@@ -9,6 +9,7 @@
 - **Implementation scope:** Documentation/research only. No Android source, manifest, permissions, Gradle, dependencies, database, signing, deployment or workflow changed.
 - **Build/lint/tests:** NOT RUN — no Android application source/build exists. All CAND-006 runtime checks remain NOT RUN.
 - **Status:** Preliminary technical discovery complete; navigation, batch/undo, stale-marker policy and final disclosures remain open.
+- **Hidden-state integration note:** CAND-004 ordinary search and CAND-005 ordinary duplicate scans must also exclude hidden items if CAND-006 is approved.
 
 ## 2026-12-17 — Duplicate and similar media detection research
 
