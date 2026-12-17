@@ -35,18 +35,27 @@ Dual online/offline operation is now a confirmed product direction, but exact on
 - Confirm no control depends only on blur, glow or colour to communicate its state.
 - Status: NOT RUN until Phase 2 design review and real-device tests.
 
-## 5. Private Vault candidate verification (CAND-006/CAND-007; Pending)
+## 5. Private Vault candidate verification (CAND-007; Pending)
 
-- A visibility-only hidden album must not be labelled encrypted or secure.
-- Verify vault media bytes, sensitive metadata and thumbnails are encrypted or protected; no plaintext copies remain in ordinary cache, external storage, logs, notifications or the normal media index.
-- Verify key material is held by Android Keystore and key use is gated by the selected system biometric/device-credential policy.
-- Test no hardware, no enrollment, unsupported authenticator, cancel, failed attempts, lockout, device credential fallback, app process death and re-authentication after background timeout.
-- Test failed/interrupted import, low storage, corruption, integrity/read-back, key invalidation after biometric changes and the documented recovery path.
-- Preserve the original media unless the user explicitly approves removal after a verified vault copy. Do not silently delete the original.
-- Verify backup exclusion, uninstall/reinstall warning, device migration/recovery expectations and explicit encrypted export policy.
-- Confirm offline operation and zero network transfer.
-- Status: NOT RUN; exact threat model and recovery policy must be approved before implementation.
+CAND-006 Hidden Album is visibility-only and must never be labelled encryption or secure storage. CAND-007 requires separate encrypted app-private storage and an authentication threat model.
 
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| Authenticated encryption | Media bytes, filenames, source paths/URIs, dates, metadata manifest, thumbnails and previews are encrypted/authenticated; tampering fails closed. | Inspect storage bytes and format; corrupt/truncate/modify ciphertext and AAD; verify no plaintext is rendered. | NOT RUN |
+| Key protection | Keys are generated/protected in Android Keystore, not hard-coded or saved as plaintext files/preferences; actual security level is identified. | Inspect key generation and KeyInfo; test software/TEE/StrongBox capability and invalid key handling. | NOT RUN |
+| Authentication gate | No vault content is opened before the selected system authentication policy succeeds; no custom PIN or biometric template is stored. | Test BiometricManager availability, strong biometric, device credential, no hardware/enrollment, cancel, failure and lockout. | NOT RUN |
+| API compatibility | Allowed authenticator combinations and Keystore auth settings work on all supported Android versions; API 28/29 restrictions are handled. | Device/emulator matrix across API 28/29 and API 30+; test device-credential-only and combined policies. | NOT RUN |
+| Key invalidation | Biometric enrollment/lock-screen reset/Keystore invalidation never results in silent key regeneration or a false empty vault. | Enroll/remove biometrics, change/disable secure lock screen, force key invalidation; verify ciphertext preserved and recovery instructions displayed. | NOT RUN |
+| Large-file streaming | Large photos/videos encrypt/decrypt with bounded memory, correct authentication and working seek/random access where supported. | Test long videos and files larger than available RAM; corrupt/reorder/truncate segments; profile memory and playback. | NOT RUN |
+| Plaintext leakage | No plaintext media or sensitive metadata remains in normal cache, shared storage, temp files, logs, notifications, app-switcher previews or telemetry. | Inspect app-private/shared/cache directories, logs, Recents, manifest and runtime traffic after viewing and process kill. | NOT RUN |
+| Atomic import / integrity | Import publishes a vault item only after complete encryption, authentication/read-back and metadata commit; interruptions leave no visible partial item. | Kill app, revoke permission, fill storage, change source and inject I/O/tag/manifest errors at every stage. | NOT RUN |
+| Original preservation | Original remains unchanged by default. Optional removal requires separate user confirmation after complete vault verification. | Compare source bytes/metadata before/after import; test cancellation/failure and any approved removal consent flow. | NOT RUN |
+| Backup and device transfer | Vault data, keyset and metadata are excluded from cloud backup and D2D transfer unless an explicit recovery export is selected. | Inspect manifest/data-extraction rules for target SDK and legacy devices; run backup/restore and OEM device-transfer tests. | NOT RUN |
+| Recovery and uninstall | Loss of device key, uninstall/data clear or migration is disclosed; optional passphrase-encrypted export restores on another device; wrong/lost passphrase never bypasses encryption. | Restore export on a second device; test wrong/lost passphrase, corrupt/partial export, reinstall and absent-key states. | NOT RUN |
+| Session and screenshot privacy | App relocks under approved timeout/background rules; vault snapshots/screenshots are protected where FLAG_SECURE is enabled. | Background/foreground, process death, screen lock, recents preview and screenshot/screen-share checks. | NOT RUN |
+| Offline / no service | Vault import, unlock, view, lock and restore from local export work offline with no Internet/AI/API/telemetry path. | Airplane-mode tests; inspect merged manifest, dependency graph, strings and runtime traffic. | NOT RUN |
+
+All tests are planned, not completed. Exact threat model, hardware fallback, minimum Android version, auth timeout, streaming crypto choice, recovery export, original-removal policy and screenshot preference remain open in [Private Vault research](research/PRIVATE_VAULT_SECURITY.md). Status: NOT RUN.
 ## 6. Recently Deleted candidate verification (CAND-008; Pending)
 
 - On Android 11+, verify trash uses the MediaStore user confirmation request; cancellation/denial leaves the item in its prior state.
