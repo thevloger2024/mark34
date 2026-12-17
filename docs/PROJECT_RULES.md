@@ -91,3 +91,15 @@ Phase 1 = requirements only; Phase 2 = UX; Phase 3 = architecture; Phase 4 = imp
 6. Do not add AppSearch, Room, SQLite or another index/database without measured need and an approved Phase 3 architecture decision. If AppSearch is evaluated for private gallery metadata, review storage/visibility and prefer app-specific LocalStorage.
 7. OCR, object/person/face/semantic search, GPS search and audio transcription are outside CAND-004 and require separate permission/model/privacy/size review. No AI API from any provider is ever permitted.
 8. CAND-004 remains Pending until exact fields, matching behaviour, filters, history policy and acceptance criteria are approved.
+
+## M. Duplicate detection safety
+1. Exact byte-level matches and perceptual/visual similarity must be separate result types and confidence labels. A perceptual hash match is not proof that files are duplicates.
+2. CAND-005 scans only currently accessible media and works offline. Any scan cache/signature is sensitive local metadata and requires app-private storage, clearability and an approved Phase 3 lifecycle.
+3. Prefer platform streaming SHA-256 after cheap same-size grouping; never load an entire large media file into memory for hashing.
+4. pHash/dHash thresholds require labelled target-device fixtures and measured precision/recall; do not invent a universal threshold.
+5. Video frame similarity is a later optional experiment unless performance and codec support are measured; exact video-file hashing is a separate safe baseline.
+6. Scans should be user-initiated and cancellable; no continuous background full-library hashing without explicit approval.
+7. Duplicate review must never auto-delete, move, overwrite or choose a "best" original automatically. Any later delete follows approved CAND-008/CAND-009 confirmation and restore rules.
+8. Do not surface inaccessible, hidden, vault or Recently Deleted media by default. No hash, filename, URI, thumbnail or scan result may be logged or sent to any network.
+9. Do not add OpenCV, a hash library, AppSearch, Room/database, native code or ML model without measured need and explicit architecture/size/privacy approval.
+10. CAND-005 remains Pending until exact-vs-similar scope, video handling, cache, scan UX and false-positive tolerance are approved.
