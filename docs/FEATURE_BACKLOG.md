@@ -10,7 +10,7 @@
 | CAND-004 | Offline metadata search: filename/title, photo/video type, capture/added/modified date, folder, size, dimensions/resolution and video duration | Gallery apps | Pending; query semantics, filters, history policy and large-library performance open |
 | CAND-005 | Local duplicate and near-duplicate detection for photos/videos: exact SHA-256 plus optional perceptual-hash review | Gallery apps | Pending; exact-vs-visual confidence, video frame scope, scan cache, false-positive threshold and review-only UX open |
 | CAND-006 | In-app Hidden Album: app-local per-item visibility markers exclude selected media from all normal Leaf Gallery surfaces without changing originals | Gallery apps | Pending; clear non-security disclosure, identity/reconciliation, backup exclusion, batch/undo and stale-item policy open |
-| CAND-007 | Private Vault: encrypted app-private photo/video storage, Android Keystore-protected key and system biometric/device-credential authentication | Samsung | Pending; recovery, copy/move and threat model must be approved |
+| CAND-007 | Private Vault: authenticated encryption for media/metadata in app-private internal storage, Android Keystore-protected key and system biometric/device-credential unlock | Samsung | Pending; hardware level, API compatibility, streaming crypto, recovery export, backup/D2D exclusion, key invalidation and original-preservation policy open |
 | CAND-008 | Built-in Recently Deleted: local trash, restore, expiry visibility and separately protected permanent delete for photos/videos | Gallery apps | Pending; use MediaStore system trash where supported, researched app-local fallback only after platform/retention approval |
 | CAND-009 | Move, copy, rename, share and delete | Gallery apps | Pending |
 | CAND-010 | Full-screen viewer, zoom and media details | Gallery apps | Pending |
@@ -82,6 +82,16 @@ CAND-008 now covers accidental-deletion protection, local offline recovery and a
 - Keep only minimal hidden-item metadata in app-private local storage, excluded from cloud backup; no database/dependency is approved. App uninstall can remove the hidden-state index while originals remain.
 - Hide state must be consistently filtered from all normal Leaf Gallery surfaces and be reconciled against current permissions/media identity. See [Hidden Album research](research/HIDDEN_ALBUM.md).
 - CAND-006 remains Pending; no app lock, permission, UI, storage dependency or implementation is approved.
+
+## Private Vault security discovery (2026-12-17)
+
+- **CAND-007:** Expanded security research for app-private encrypted media, encrypted metadata/thumbnails, Android Keystore key protection, system BiometricPrompt/device-credential fallback, key invalidation and recovery.
+- AndroidX BiometricPrompt authenticator combinations differ: DEVICE_CREDENTIAL-only and BIOMETRIC_STRONG + DEVICE_CREDENTIAL are unsupported on API 28–29; API 30+ supports the newer combinations documented by Android.
+- Android Keystore key protection varies by device (software/TEE/StrongBox); StrongBox is optional, slower and not guaranteed. Biometric enrollment or secure-lock-screen changes can invalidate authentication-bound keys.
+- Android Auto Backup and device-to-device transfer require explicit exclusions. android:allowBackup="false" alone may not stop device transfer on some Android 12+ devices/OEMs.
+- Large video needs authenticated streaming encryption and bounded-memory/random-access tests. Google Tink Streaming AEAD is a research candidate only; no dependency is approved.
+- Keep original media unchanged by default. Optional passphrase-encrypted export/import is a possible local recovery route; no key-loss bypass or automatic cloud backup exists.
+- See [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md). CAND-007 remains Pending; no manifest, dependency, key, UI, code or recovery policy is approved.
 
 ## Required approval filter
 
