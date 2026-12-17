@@ -59,7 +59,7 @@ Android platform APIs such as MediaStore, ContentResolver, system permission UI,
 
 These requests are captured in [FEATURE_BACKLOG.md](FEATURE_BACKLOG.md). Exact controls, quality tiers, model/runtime, model delivery, storage costs and device support are not yet approved. No implementation begins solely from this request.
 
-### Pending gallery organisation candidates
+### Pending local media feature candidates
 
 - **CAND-001 — Timeline:** combined photo/video date timeline; valid capture date first, added date fallback, with explicit timezone/missing-date behaviour still to be decided.
 - **CAND-002 — Albums/Folders:** folder-aware albums and provider buckets, with volume/path collision protection and counts limited to media currently accessible to the app.
