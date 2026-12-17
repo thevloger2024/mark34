@@ -141,3 +141,14 @@ Append significant decisions with date, rationale, source and status.
 - Sources: https://developer.android.com/reference/android/content/ContentResolver ; https://developer.android.com/reference/android/provider/MediaStore.MediaColumns ; https://developer.android.com/develop/ui/views/search/appsearch ; https://developer.android.com/training/data-storage/shared/media
 - Status: Research only. CAND-004 remains Pending; no UI, permission, dependency, index, database or app code approved.
 - Research document: [Offline Local Search](research/LOCAL_SEARCH.md).
+
+## D-025 — Duplicate and similar media detection research
+- 2026-12-17 — CAND-005 separates exact byte-level duplicates from perceptual near-duplicate suggestions.
+- Exact candidate: prefilter by equal byte size, then stream content URIs through platform SHA-256 MessageDigest; optionally compare streams byte-for-byte after matching digests for strict confirmation.
+- Photo similarity candidate: small orientation-normalized thumbnails, pHash/dHash and Hamming distance. Thresholds must be calibrated against labelled fixtures; perceptual similarity is not proof of duplicate content.
+- Exact video copies can use file SHA-256. Video frame similarity via scaled MediaMetadataRetriever samples is expensive/device-dependent and should be deferred unless target-device measurement proves it practical.
+- Scanning should be user-initiated and cancellable. Never auto-delete, move or overwrite media; any later removal follows separately approved file-action/trash workflows.
+- No third-party hashing library, OpenCV, AppSearch/database, native code or model is approved. No AI API/remote lookup is permitted.
+- Sources: https://developer.android.com/reference/java/security/MessageDigest ; https://developer.android.com/reference/android/content/ContentResolver ; https://developer.android.com/reference/android/media/MediaMetadataRetriever ; https://www.mdpi.com/2079-9292/15/7/1493
+- Status: Research only; CAND-005 remains Pending. No scan UI, permission, cache store, dependency or app code approved.
+- Research document: [Duplicate Detection](research/DUPLICATE_DETECTION.md).
