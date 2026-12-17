@@ -102,3 +102,13 @@ Append significant decisions with date, rationale, source and status.
 - Exact threat model, import/copy/move policy, recovery/export, backup exclusion, lock timeout, key invalidation and uninstall-loss warning remain open.
 - Sources: https://developer.android.com/privacy-and-security/keystore ; https://developer.android.com/privacy-and-security/security-best-practices ; https://developer.android.com/reference/androidx/biometric/BiometricPrompt
 - Status: Research only; CAND-006 and CAND-007 remain Pending. No code or dependency added.
+
+
+## D-021 — Recently Deleted and permanent-delete protection research
+- 2026-12-17 — CAND-008 was selected as the next requirements-discovery area.
+- Android 11+ MediaStore supports user-confirmed trash/restore via createTrashRequest and separate permanent deletion via createDeleteRequest. Normal queries exclude trashed items by default; MATCH_ONLY can query the trash.
+- DATE_EXPIRES is provider-controlled; Android documents typical trash expiry around 30 days. Leaf Gallery must read the actual expiry and not hard-code a guarantee.
+- Pre-API 30 app-managed fallback would require a verified local copy before any original deletion and can consume extra storage / be lost on uninstall. Failure must leave the source untouched.
+- Do not request MANAGE_MEDIA merely to bypass system confirmation prompts; no broad all-files permission.
+- Sources: https://developer.android.com/reference/android/provider/MediaStore ; https://developer.android.com/reference/android/provider/MediaStore.MediaColumns ; https://developer.android.com/training/data-storage/shared/media
+- Status: Research only; retention policy, source scope and supported Android fallback remain open. No code or permission added.
