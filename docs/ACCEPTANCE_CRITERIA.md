@@ -139,7 +139,24 @@ All checks are planned, not completed. Exact search entry point, matching modes,
 
 All rows are planned tests, not completed results. First-release choice (exact duplicates only vs near-duplicate photos), video frame analysis, cache policy, scan scope and review UX remain open in [Duplicate Detection research](research/DUPLICATE_DETECTION.md).
 
-## 13. Release evidence checklist
+## 14. Hidden Album candidate verification (CAND-006; Pending)
+
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| Visibility-only hide | Hide/unhide changes only Leaf Gallery's local marker; source bytes, file name, directory, EXIF and MediaStore flags remain unchanged. | Compare original hash/metadata and MediaStore state before/after hide and unhide. | NOT RUN |
+| Ordinary surfaces | Hidden items are omitted from every approved normal surface (timeline, albums/counts, search, favourites, duplicate results, memories/categories/widgets) and appear in the Hidden Album view only. | Seed hidden and visible media; compare each screen/filter/result against the approved hidden-state set. | NOT RUN |
+| No global scanner side effects | The feature does not create/delete `.nomedia` or misuse IS_PENDING/IS_TRASHED/IS_FAVORITE to hide items. | Source and file-system review; inspect MediaStore flags and directory contents before/after. | NOT RUN |
+| Honest security disclosure | UI/help explains originals remain shared and may be visible to other galleries, file managers or apps with media permission; no encryption/PIN/biometric promise is made. | Copy review, test another gallery/file manager and verify the disclosed limitation. | NOT RUN |
+| Hidden index privacy | Minimal hidden metadata stays app-private and is excluded from cloud backup; no media copy, thumbnail cache or full path is stored unnecessarily. | Inspect storage location, backup rules and app data; validate backup exclusion. | NOT RUN |
+| Uninstall/reinstall | App uninstall removes the local hidden-state marker/index but leaves shared original media intact; reinstall does not falsely claim restored hidden state. | Hide sample media, uninstall/reinstall, compare original and verify behaviour/disclosure. | NOT RUN |
+| Current permission scope | Hidden Album only displays currently accessible items; partial/revoked access cannot reveal cached title, thumbnail or content. | Full/partial/denied/revoked access tests and current MediaStore comparison. | NOT RUN |
+| Media identity reconciliation | Moved/renamed/reindexed/deleted/volume-removed items cannot cause a marker to hide an unrelated file. | Move/rename/recreate same IDs where testable; simulate stale records and compare secondary metadata fingerprints. | NOT RUN |
+| Failed marker write | Storage/I/O failure does not change original media and does not report successful hiding. | Inject write failure, low-storage and corrupt-index scenarios. | NOT RUN |
+| Offline operation | Hide, unhide and view Hidden Album work without network; no Internet/AI/network integration is added. | Airplane-mode run; inspect merged manifest, dependencies and runtime traffic. | NOT RUN |
+
+All rows are planned tests, not completed results. Navigation visibility, batch hide/unhide, Undo timing, stale-marker cleanup and optional access confirmation remain open in [Hidden Album research](research/HIDDEN_ALBUM.md).
+
+## 15. Release evidence checklist
 
 - [ ] Supported Android/device matrix.
 - [ ] Clean-install permission tests.
@@ -154,6 +171,6 @@ All rows are planned tests, not completed results. First-release choice (exact d
 - [ ] APK/AAB hash and measured sizes.
 - [ ] Physical-device installation and smoke-test.
 
-## 14. Current execution status
+## 16. Current execution status
 
 No Android source tree or release artifact exists in the inspected repository. Therefore every runtime/build criterion is **NOT RUN**, not PASS. This is a verification plan, not proof that the app has already passed.
