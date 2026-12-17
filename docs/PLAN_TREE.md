@@ -14,7 +14,8 @@ MARK 34 — LEAF GALLERY
 │   │   ├── On-device image/video tools
 │   │   ├── Private Vault threat model, key recovery and app-private storage
 │   │   ├── Recently Deleted, MediaStore trash/restore and permanent-delete protection
-│   │   └── Timeline, albums/folders, favourites and sorting
+│   │   ├── Timeline, albums/folders, favourites and sorting
+│   │   └── Offline local metadata search (CAND-004)
 │   ├── P1.6 Prioritize P0/P1/P2/out-of-scope
 │   ├── P1.7 Obtain first-release approval
 │   └── Testability deliverables
