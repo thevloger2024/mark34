@@ -55,6 +55,7 @@ Android platform APIs such as MediaStore, ContentResolver, system permission UI,
 - Built-in background removal, preferably offline.
 - Both connected and disconnected operating conditions; exact online-only capabilities remain to be defined.
 - User-requested Private Vault / hidden media / biometric lock is captured as a Pending feature candidate; secure storage design and recovery policy are still under research.
+- Recently Deleted / restore / permanent-delete protection is a Pending feature candidate; system trash expiry and older-Android fallback are under research.
 
 These requests are captured in [FEATURE_BACKLOG.md](FEATURE_BACKLOG.md). Exact controls, quality tiers, model/runtime, model delivery, storage costs and device support are not yet approved. No implementation begins solely from this request.
 
@@ -62,7 +63,7 @@ These requests are captured in [FEATURE_BACKLOG.md](FEATURE_BACKLOG.md). Exact c
 
 Handle Android 14+ selected/partial photo-video access. Re-check permission state when the app resumes and refresh media. Do not assume full access from a previous permission result.
 
-See [Android media access research](research/ANDROID_MEDIA_ACCESS.md), [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md) and [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md).
+See [Android media access research](research/ANDROID_MEDIA_ACCESS.md), [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md), [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md) and [Recently Deleted/Trash research](research/RECENTLY_DELETED_AND_TRASH.md).
 
 ## 8. UI design direction
 
