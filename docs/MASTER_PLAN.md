@@ -45,6 +45,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Research built-in offline video editing options, codec/trim risks and dependency evaluation.
 - [x] Record Liquid Glass UI direction and research Android blur fallbacks/performance.
 - [x] Research private vault storage, Keystore, biometric authentication and recovery risks.
+- [x] Extend CAND-007 research for authenticated encryption, authenticator API compatibility, hardware security levels, streaming large files, backup/D2D exclusion and recovery-export risks (remains Pending).
 - [x] Research Recently Deleted, MediaStore trash/restore, expiry metadata and older-Android fallback risks.
 - [x] Research timeline/date fields, folder/album grouping, provider sorting and local favourites feasibility (CAND-001/002/003; all remain Pending).
 - [x] Research offline metadata search fields, safe ContentResolver query patterns, AppSearch trade-offs and search privacy (CAND-004 remains Pending).
