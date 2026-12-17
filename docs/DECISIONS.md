@@ -122,3 +122,4 @@ Append significant decisions with date, rationale, source and status.
 - Favourites are proposed as local app-only markers with no original-file mutation or cloud sync. Candidate sort orders and deterministic tie-breaks are documented in the research file.
 - Sources: https://developer.android.com/reference/android/provider/MediaStore.MediaColumns ; https://developer.android.com/reference/android/provider/MediaStore ; https://developer.android.com/training/data-storage/shared/media ; https://developer.android.com/reference/android/content/ContentResolver ; https://developer.android.com/about/versions/14/changes/partial-photo-video-access
 - Status: Research only. CAND-001/002/003 remain Pending; no UI, default, permission, dependency, database or code approved.
+- Research document: [Albums, Timeline and Sorting](research/ALBUMS_TIMELINE_SORTING.md).
