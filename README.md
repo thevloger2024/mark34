@@ -27,7 +27,8 @@ A lightweight, privacy-first Android gallery for browsing and managing photos/vi
 10. Support both online and offline use; core gallery and every approved local feature must remain usable offline.
 11. Built-in photo enhancement and background removal are user-requested; prefer on-device/offline processing and never use an AI API.
 12. Liquid Glass-inspired native Android UI is the confirmed visual direction, with accessible blur fallbacks.
-13. Private Vault / hidden media / biometric lock is the next security research candidate; exact behaviour remains pending approval.
+13. Private Vault / hidden media / biometric lock is a pending research candidate.
+14. Recently Deleted / Restore / Permanent Delete Protection is a pending feature candidate; retention and older-Android fallback need review.
 
 The exact online-only features are still to be defined. Online connectivity does not authorize AI APIs, cloud processing, media uploads, accounts or backup. On-device models require licence, device, RAM, performance and size checks before selection.
 
@@ -66,6 +67,7 @@ The exact online-only features are still to be defined. Online connectivity does
 - [On-device image tools research](docs/research/ON_DEVICE_IMAGE_TOOLS.md)
 - [Built-in offline video tools research](docs/research/VIDEO_EDITING_TOOLS.md)
 - [Private Vault security research](docs/research/PRIVATE_VAULT_SECURITY.md)
+- [Recently Deleted and Trash research](docs/research/RECENTLY_DELETED_AND_TRASH.md)
 - [Liquid Glass UI design system](docs/decisions/UI_DESIGN_SYSTEM.md)
 
 ## Current status
