@@ -17,7 +17,8 @@ MARK 34 — LEAF GALLERY
 │   │   ├── Timeline, albums/folders, favourites and sorting
 │   │   ├── Offline local metadata search (CAND-004)
 │   │   ├── Duplicate/similar media detection (CAND-005)
-│   │   └── Hidden Album visibility and privacy boundary (CAND-006)
+│   │   ├── Hidden Album visibility and privacy boundary (CAND-006)
+│   │   └── File actions: MediaStore/SAF ownership, consent, copy/move/share/delete (CAND-009)
 │   ├── P1.6 Prioritize P0/P1/P2/out-of-scope
 │   ├── P1.7 Obtain first-release approval
 │   └── Testability deliverables
