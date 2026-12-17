@@ -97,6 +97,7 @@ Topics are resolved incrementally, not through a compulsory questionnaire.
 - [ ] Exact online functions and any approved network permission documented.
 - [ ] Background-removal and enhancement behaviour, model/package size, delivery, device support and offline tests approved.
 - [ ] Private Vault threat model, authentication fallback, key recovery, backup/uninstall data-loss warning and source-media handling approved.
+- [ ] Recently Deleted source scope, retention/expiry display, older-Android fallback, restore and permanent-delete confirmation approved.
 - [ ] Recently Deleted retention, Android 11+ system trash behaviour, older-Android fallback, restore and permanent-delete confirmation policy approved.
 - [ ] Liquid Glass screens pass contrast, accessibility, blur-fallback and performance review in Phase 2.
 - [ ] P0/P1/P2/out-of-scope approved.
