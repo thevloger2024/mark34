@@ -15,5 +15,7 @@ Create only the minimal native Leaf Gallery foundation in the existing AI Studio
 - Avoid unnecessary libraries, assets, fonts and bundled ML models.
 - Preserve package identity, signing, generated Gradle files and user data.
 - Implement only approved shell/screens and required empty/loading/error states.
+- Follow the approved Liquid Glass design direction and Phase 2 design system: translucent surfaces, restrained/adaptive blur, contrast-safe overlays and a no-blur fallback.
+- Do not implement Private Vault, hidden media or biometric flows unless their exact CAND scope, threat model, recovery rules and P0 approval are present in the current requirements.
 
 Report changed files, dependencies and reasons, manifest permissions, AI API/network audit, actual build/tests, measured APK size if produced and limitations. Do not claim release readiness.
