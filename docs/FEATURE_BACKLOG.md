@@ -11,7 +11,7 @@
 | CAND-005 | Similar/duplicate media detection | Google Photos, Apple Photos | Pending |
 | CAND-006 | In-app hidden album: hide selected items from Leaf Gallery's normal views; hiding alone is not encryption/security | Samsung, Apple, Xiaomi | Pending; visibility-only behaviour must be clearly labelled |
 | CAND-007 | Private Vault: encrypted app-private photo/video storage, Android Keystore-protected key and system biometric/device-credential authentication | Samsung | Pending; recovery, copy/move and threat model must be approved |
-| CAND-008 | Recently deleted / recycle bin | Gallery apps | Pending |
+| CAND-008 | Built-in Recently Deleted: local trash, restore, expiry visibility and separately protected permanent delete for photos/videos | Gallery apps | Pending; use MediaStore system trash where supported, researched app-local fallback only after platform/retention approval |
 | CAND-009 | Move, copy, rename, share and delete | Gallery apps | Pending |
 | CAND-010 | Full-screen viewer, zoom and media details | Gallery apps | Pending |
 | CAND-011 | Video player controls and playback speed | Gallery apps | Pending |
@@ -41,6 +41,10 @@ CAND-013 remains Pending. Android Media3 Transformer documents local trim, crop,
 
 - **UI-001 — Liquid Glass:** user-confirmed visual direction; translucent glass-like surfaces, controlled blur, layered depth and accessible fallback. Detailed tokens and screens remain Phase 2 work. See [UI Design System Direction](decisions/UI_DESIGN_SYSTEM.md).
 - **CAND-006/CAND-007 — Hidden album and Private Vault:** private media options have entered discovery. A hidden album is only an in-app visibility feature; a secure vault must use encrypted app-private storage and an Android Keystore-protected key with system authentication. They remain Pending until exact behaviour and recovery are approved. See [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md).
+
+## Recently Deleted feature discovery (2026-12-17)
+
+CAND-008 now covers accidental-deletion protection, local offline recovery and a clearly separate permanent-delete flow. Android 11+ MediaStore has system trash/restore and permanent-delete confirmation requests. Typical system trash expiry is around 30 days, but Leaf Gallery must read the item's actual DATE_EXPIRES rather than assume an exact fixed period. Android versions below API 30 need a separately evaluated app-managed copy/verify/delete fallback; app uninstall and storage cost risks must be visible. No fallback auto-purge period or broad storage permission is approved. See [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md).
 
 ## Required approval filter
 
