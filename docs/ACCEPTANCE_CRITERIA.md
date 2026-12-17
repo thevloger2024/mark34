@@ -86,7 +86,22 @@ For image enhancement, separate basic local adjustments from model-based low-lig
 
 For any optional model download, verify explicit user action, exact file size, checksum, licence, interrupted-download recovery, low-storage handling and offline use after download. These checks are NOT RUN until an exact feature/model is approved and implemented.
 
-## 10. Release evidence checklist
+## 10. Timeline, Albums and Sorting candidates (CAND-001/CAND-002/CAND-003; Pending)
+
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| Current permission scope | Timeline, album counts, covers and favourites show only media currently accessible, including selected/partial access; revocation/reselection is reflected after resume. | Grant full/partial/deny; change in Settings; resume and compare with MediaStore query results. | NOT RUN |
+| Timeline date precedence | Valid DATE_TAKEN is used as capture time; missing/invalid DATE_TAKEN falls back to DATE_ADDED with seconds/milliseconds handled correctly; DATE_MODIFIED is not mislabelled as capture date. | Seed files with known EXIF/capture/add/modified dates; include zero/null and differing timestamps; compare displayed order and labels. | NOT RUN |
+| Timeline grouping | Photo and video records share one normalised model and appear in correct local-day/month groups without changing original metadata. | Mix photos/videos across date boundaries, timezone changes and missing EXIF offsets; inspect grouping and source metadata. | NOT RUN |
+| Folder/album identity | Same display names under different paths or volumes remain separate; counts and cover items match visible accessible content. | Seed duplicate Camera/Download names under distinct paths and volumes; test partial access and removed media. | NOT RUN |
+| Scoped-storage collection choice | Other apps' visible photos/videos are queried via their appropriate MediaStore collections, not assumed available from MediaStore.Files. | Inspect query URIs, selected collections and results under scoped storage. | NOT RUN |
+| Favourites | Mark/unmark persists locally after restart, does not modify original media and never synchronises/uploads. Stale/moved/inaccessible records do not attach to another file. | Restart app, compare original file hash/metadata, disable network, move/delete/revoke media and reconcile. | NOT RUN |
+| Sort choices | Approved sort orders work in both directions with consistent units, locale-aware names and deterministic tie-breaks. | Test equal dates/names/sizes, mixed media types, locale changes and repeated refreshes. | NOT RUN |
+| Performance | Large media sets paginate/load thumbnails without main-thread query/decoding stalls or excessive bitmap memory. | Large seeded library, profiler/frame trace, low-memory device and slow/removable storage checks. | NOT RUN |
+
+All rows above are planned tests, not completed results. Product decisions (home view, exact groupings, folder hierarchy, virtual albums, sort defaults and per-view preferences) remain open in [research](research/ALBUMS_TIMELINE_SORTING.md).
+
+## 11. Release evidence checklist
 
 - [ ] Supported Android/device matrix.
 - [ ] Clean-install permission tests.
