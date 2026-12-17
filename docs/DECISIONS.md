@@ -112,3 +112,13 @@ Append significant decisions with date, rationale, source and status.
 - Do not request MANAGE_MEDIA merely to bypass system confirmation prompts; no broad all-files permission.
 - Sources: https://developer.android.com/reference/android/provider/MediaStore ; https://developer.android.com/reference/android/provider/MediaStore.MediaColumns ; https://developer.android.com/training/data-storage/shared/media
 - Status: Research only; retention policy, source scope and supported Android fallback remain open. No code or permission added.
+
+
+## D-022 — Timeline, albums, folders and sorting research
+- 2026-12-17 — CAND-001, CAND-002 and CAND-003 selected for requirements discovery.
+- Use the MediaStore Images and Video collections for a full gallery; do not rely on MediaStore.Files for other apps' media under scoped storage.
+- DATE_TAKEN is milliseconds, DATE_ADDED and DATE_MODIFIED are seconds. Prefer valid capture time for the capture timeline, use added time only as fallback, and keep modified time distinct.
+- For API 29+, RELATIVE_PATH plus storage-volume identity is the proposed real-folder key; BUCKET_DISPLAY_NAME is only a presentation cluster and is not unique by itself. Counts must be limited to currently accessible media.
+- Favourites are proposed as local app-only markers with no original-file mutation or cloud sync. Candidate sort orders and deterministic tie-breaks are documented in the research file.
+- Sources: https://developer.android.com/reference/android/provider/MediaStore.MediaColumns ; https://developer.android.com/reference/android/provider/MediaStore ; https://developer.android.com/training/data-storage/shared/media ; https://developer.android.com/reference/android/content/ContentResolver ; https://developer.android.com/about/versions/14/changes/partial-photo-video-access
+- Status: Research only. CAND-001/002/003 remain Pending; no UI, default, permission, dependency, database or code approved.
