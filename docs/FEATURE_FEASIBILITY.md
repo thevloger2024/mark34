@@ -13,7 +13,7 @@
 | Albums/folders | RELATIVE_PATH + volume identity on API 29+; provider bucket metadata as a first-level cluster and version-aware fallback | No | Low–medium | Good candidate; display-name collisions and partial-access counts need care |
 | Full-screen image viewer | Android image decoding and Compose UI | No | Low–medium | Good candidate |
 | Video playback | Android platform media APIs; Media3 is an optional library alternative | No | Medium | Compare compatibility and size before selection |
-| Search by filename/date/type | MediaStore metadata and local filtering | No | Low | Local, non-AI search |
+| Offline metadata search | MediaStore Images/Video metadata; parameterized ContentResolver queries plus bounded local matching | No | Low–medium | Direct queries likely sufficient; avoid an extra index until benchmarks justify it. See [local search research](research/LOCAL_SEARCH.md). |
 | Favorites | App-local persistent marker keyed to media-provider identity; reconcile inaccessible/moved/deleted items | No | Low–medium | Good candidate; exact store and stale-record policy deferred to architecture |
 | Photo details/metadata | MediaStore columns; EXIF where user permits | No | Low | Local, permission-scoped |
 | Rename/move/copy/delete | MediaStore and Storage Access Framework/system consent flows | No | Medium | Must design failure and confirmation paths |
@@ -40,6 +40,16 @@ For API 29+, RELATIVE_PATH is useful for folder organisation but is not a filesy
 Structured ContentResolver sort arguments support ordered columns and tie-break columns. A combined image/video timeline should normalise timestamp units and use a deterministic comparator. Favourites can be an app-local marker without modifying the underlying media; no Room/DataStore dependency is approved during research. See [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md).
 
 For cache freshness, use `MediaStore.getVersion()` at process startup to detect substantial index changes and trigger a full reconciliation. A `ContentObserver` may signal that a relevant collection changed; coalesce its callbacks and re-query with the current permission state. On devices exposing R Extensions 1+ generation APIs, generation-based incremental sync is an optional optimization after verifying the MediaStore version. Do not require extension APIs for the minimum supported device. Access to another app's `MediaStore.Downloads` item requires a user-mediated SAF flow; a normal gallery media permission does not imply universal Downloads access.
+
+## Offline local search feasibility
+
+CAND-004 is feasible with existing MediaStore metadata: DISPLAY_NAME/TITLE, MIME_TYPE, DATE_TAKEN, DATE_ADDED, DATE_MODIFIED, SIZE, WIDTH, HEIGHT, DURATION and the approved folder identity. Search Images and Video collections separately and merge normalized result models under the current permission scope.
+
+Use an explicit projection and parameterized selection arguments; never concatenate user input into a SQL clause. Run queries off the main thread, cancel stale searches and paginate. Do not decode full-resolution images for metadata matching. Avoid logging query text or filenames and do not persist search history by default.
+
+A separate index is not justified for the initial candidate. Android AppSearch offers local full-text indexing, but introduces index lifecycle and sync requirements; if a measured need emerges, evaluate LocalStorage only as a separate architecture decision. Do not use AppSearch PlatformStorage/PlayServicesStorage for private gallery metadata without a separate privacy review. No AppSearch, Room or other database dependency is approved in Phase 1.
+
+OCR, faces/people, object/scene labels, semantic search, GPS and audio transcripts are outside CAND-004. They require separate model/permission/size/privacy research; no hosted AI API is allowed. See [Offline Local Search research](research/LOCAL_SEARCH.md).
 
 ## Recently Deleted / recycle-bin feasibility
 
