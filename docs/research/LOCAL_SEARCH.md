@@ -59,6 +59,7 @@ Potential matching modes (prefix, contains, exact) and whether query tokens must
 - Paginate/bound results and load thumbnails lazily. Do not decode full-resolution media for metadata search.
 - If provider-side partial-name search or sorting differs across OEMs, apply a normalized local comparison to the bounded result set and test it on real devices. Keep the query semantics consistent across image and video collections.
 - Re-check current access before displaying cached matches. MediaStore version, observer and optional generation refresh rules from the Albums/Timeline research apply; a cached search index must never reveal media after permission revocation or selected-media reselection.
+- If CAND-006 Hidden Album is approved, apply its local visibility filter to search results too; hidden items must not leak into ordinary search suggestions or results. The dedicated Hidden Album view may use a separately scoped query.
 
 ## 5. Do we need AppSearch or a database?
 
