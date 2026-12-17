@@ -128,3 +128,17 @@ Follow [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md) and
 9. Never promise recovery if the Keystore key or user-held export passphrase is lost. No account/server reset, cloud backup or remote recovery.
 10. No crypto/biometric/database/streaming dependency, manifest change, permission, key format, model or app source code is approved before Phase 1 sign-off and Phase 3 architecture review.
 11. CAND-007 remains Pending until threat model, minSdk, authenticator matrix, hardware fallback, key lifecycle, backup/D2D policy, recovery export, original handling and acceptance tests are approved.
+
+## P. File-operation safety (CAND-009)
+1. CAND-009 is research-only and remains Pending until exact action/media/destination scope and acceptance criteria are approved.
+2. Operate only on currently accessible media or user-granted SAF URIs. Revalidate permission, provider identity and item state immediately before mutation; never trust stale rows or cached URI alone.
+3. Use MediaStore for shared gallery photos/videos and SAF for user-selected/provider-managed documents. Never build raw filesystem paths from RELATIVE_PATH or request broad all-files access for ordinary gallery actions.
+4. For media not owned by Leaf Gallery, use the required Android user-consent path. Check API level and ownership; do not assume read permission authorizes write/delete.
+5. Copy must preserve the source, stream with bounded memory, prevent silent overwrite and never publish a partial destination. A failed copy may clean up only its own incomplete destination when safe.
+6. Move and rename must use supported MediaStore/SAF operations. Check provider capability flags; never turn an unsupported Move into silent copy+delete. Any proposed fallback needs separate user approval, integrity verification and source-deletion consent.
+7. Share only after explicit user action via Sharesheet with content:// URI and temporary read grant. Never use file://, raw paths, broad URI grants or automatic uploads. Hidden Album/Private Vault stay excluded from ordinary sharing unless separately approved.
+8. Delete must clearly separate CAND-008 trash/restore from permanent deletion. Use OS/provider consent, honor cancellation, re-query before reporting success and never auto-empty trash.
+9. Batch operations must report per-item outcomes. Handle stale permission, collisions, low storage, cancellation, process death, volume removal and provider failure without data loss.
+10. Do not add MANAGE_MEDIA, MANAGE_EXTERNAL_STORAGE, new manifest provider/permission, dependency, database or app code solely for CAND-009 during Phase 1. No feature is approved by this research.
+
+See [File Operations research](research/FILE_OPERATIONS.md). CAND-009 remains Pending; implementation requires Phase 1 scope approval and Phase 3 architecture review.
