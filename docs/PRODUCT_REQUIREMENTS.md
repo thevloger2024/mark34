@@ -64,8 +64,9 @@ These requests are captured in [FEATURE_BACKLOG.md](FEATURE_BACKLOG.md). Exact c
 - **CAND-001 — Timeline:** combined photo/video date timeline; valid capture date first, added date fallback, with explicit timezone/missing-date behaviour still to be decided.
 - **CAND-002 — Albums/Folders:** folder-aware albums and provider buckets, with volume/path collision protection and counts limited to media currently accessible to the app.
 - **CAND-003 — Favourites/Sorting:** app-local favourites plus user-selectable sort orders; exact choices, defaults and persistence remain open.
+- **CAND-004 — Offline Local Search:** search permitted local photo/video metadata such as filename/title, type, date, folder, size, dimensions and duration. Search history, exact match semantics and filter set remain open; no OCR/face/object/semantic/GPS/transcript search is implied.
 
-These candidates have not been approved for the first release. No database/library, permission, UI or implementation decision follows from their appearance here. See [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md).
+These candidates have not been approved for the first release. No database/library, permission, UI or implementation decision follows from their appearance here. See [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md) and [Offline Local Search research](research/LOCAL_SEARCH.md).
 
 ## 7. Android media access
 
