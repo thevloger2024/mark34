@@ -12,7 +12,7 @@
 | CAND-006 | In-app Hidden Album: app-local per-item visibility markers exclude selected media from all normal Leaf Gallery surfaces without changing originals | Gallery apps | Pending; clear non-security disclosure, identity/reconciliation, backup exclusion, batch/undo and stale-item policy open |
 | CAND-007 | Private Vault: authenticated encryption for media/metadata in app-private internal storage, Android Keystore-protected key and system biometric/device-credential unlock | Samsung | Pending; hardware level, API compatibility, streaming crypto, recovery export, backup/D2D exclusion, key invalidation and original-preservation policy open |
 | CAND-008 | Built-in Recently Deleted: local trash, restore, expiry visibility and separately protected permanent delete for photos/videos | Gallery apps | Pending; use MediaStore system trash where supported, researched app-local fallback only after platform/retention approval |
-| CAND-009 | Move, copy, rename, share and delete | Gallery apps | Pending |
+| CAND-009 | Move, copy, rename, share and delete for accessible local photos/videos | Gallery apps | Pending; ownership-aware MediaStore consent, SAF provider capabilities, safe copy/move fallback, content-URI sharing and CAND-008 delete boundary researched |
 | CAND-010 | Full-screen viewer, zoom and media details | Gallery apps | Pending |
 | CAND-011 | Video player controls and playback speed | Gallery apps | Pending |
 | CAND-012 | Photo editor: crop, rotate, light, colour and filters | Google, Apple, vivo | Pending |
@@ -92,6 +92,15 @@ CAND-008 now covers accidental-deletion protection, local offline recovery and a
 - Large video needs authenticated streaming encryption and bounded-memory/random-access tests. Google Tink Streaming AEAD is a research candidate only; no dependency is approved.
 - Keep original media unchanged by default. Optional passphrase-encrypted export/import is a possible local recovery route; no key-loss bypass or automatic cloud backup exists.
 - See [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md). CAND-007 remains Pending; no manifest, dependency, key, UI, code or recovery policy is approved.
+
+## File operations discovery (2026-12-17)
+
+- **CAND-009:** Research covers Rename, Move, Copy, Share and Delete for currently accessible local photos/videos. Use MediaStore for gallery media and SAF for user-selected/provider-managed locations; never assume provider support without checking capability flags.
+- Rename/move of media owned by other apps may require Android user consent. Prefer MediaStore metadata update for supported same-volume moves; use SAF provider-native move/rename only when supported. Do not silently turn unsupported Move into copy+delete.
+- Copy must preserve the source, stream with bounded memory, avoid overwrite and publish no partial destination. MediaStore IS_PENDING is only a write-staging mechanism; it is not a hiding flag.
+- Share only from an explicit user action using content:// URIs and temporary read grants through the system Sharesheet. Never use file:// URIs or silently upload media. Hidden Album and Private Vault items are excluded by default.
+- Delete must distinguish CAND-008 trash/Recently Deleted from permanent deletion, use the appropriate Android user/system consent, and never claim success before provider re-query.
+- No new manifest permission, dependency, FileProvider, SAF grant, database or app code is approved. See [File Operations research](research/FILE_OPERATIONS.md). CAND-009 remains Pending.
 
 ## Required approval filter
 
