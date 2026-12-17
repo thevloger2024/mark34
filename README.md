@@ -27,7 +27,7 @@ A lightweight, privacy-first Android gallery for browsing and managing photos/vi
 10. Support both online and offline use; core gallery and every approved local feature must remain usable offline.
 11. Built-in photo enhancement and background removal are user-requested; prefer on-device/offline processing and never use an AI API.
 12. Liquid Glass-inspired native Android UI is the confirmed visual direction, with accessible blur fallbacks.
-13. Private Vault / hidden media / biometric lock is a pending research candidate.
+13. Private Vault (CAND-007) is a pending encrypted-storage candidate using Android Keystore and system authentication; key recovery, API compatibility, backup/device-transfer exclusion and uninstall data-loss risks remain under research. It is separate from the visibility-only Hidden Album.
 14. Recently Deleted / Restore / Permanent Delete Protection is a pending feature candidate; retention and older-Android fallback need review.
 15. Timeline, Albums/Folders, Favourites and Sorting are researched candidates (CAND-001/002/003); exact UI and defaults remain Pending.
 16. Offline metadata search (CAND-004) is researched; exact searchable fields, filters, match behaviour and history policy remain Pending.
