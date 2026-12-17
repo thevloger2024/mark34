@@ -8,13 +8,13 @@
 
 | Candidate | Possible local implementation | External AI API needed? | Likely size/complexity | Phase 1 view |
 |---|---|---:|---|---|
-| Photo/video listing | Android MediaStore + ContentResolver | No | Low | Core gallery foundation |
-| Timeline/date sorting | MediaStore metadata and local sorting | No | Low | Good early candidate |
-| Albums/folders | MediaStore bucket/path metadata | No | Low–medium | Good candidate |
+| Photo/video listing | Android MediaStore Images + Video collections through ContentResolver; merge normalised local results | No | Low–medium | Core gallery foundation; under scoped storage do not rely on MediaStore.Files for other apps' media |
+| Timeline/date sorting | DATE_TAKEN (ms), DATE_ADDED (s), DATE_MODIFIED (s), structured ContentResolver sort args and a normalised local comparator | No | Low–medium | Good candidate; timestamp units, missing dates, merged image/video order and timezone edge cases need tests |
+| Albums/folders | RELATIVE_PATH + volume identity on API 29+; provider bucket metadata as a first-level cluster and version-aware fallback | No | Low–medium | Good candidate; display-name collisions and partial-access counts need care |
 | Full-screen image viewer | Android image decoding and Compose UI | No | Low–medium | Good candidate |
 | Video playback | Android platform media APIs; Media3 is an optional library alternative | No | Medium | Compare compatibility and size before selection |
 | Search by filename/date/type | MediaStore metadata and local filtering | No | Low | Local, non-AI search |
-| Favorites | Small local preferences or local database, depending on scale | No | Low–medium | Choose simplest persistence after scope |
+| Favorites | App-local persistent marker keyed to media-provider identity; reconcile inaccessible/moved/deleted items | No | Low–medium | Good candidate; exact store and stale-record policy deferred to architecture |
 | Photo details/metadata | MediaStore columns; EXIF where user permits | No | Low | Local, permission-scoped |
 | Rename/move/copy/delete | MediaStore and Storage Access Framework/system consent flows | No | Medium | Must design failure and confirmation paths |
 | Recently Deleted / restore | Android 11+ MediaStore createTrashRequest + IS_TRASHED query/restore; pre-API 30 candidate app-private copy/verify/delete/restore flow | No | Medium–high; old-device fallback duplicates storage and may be lost on uninstall | Android system trash expiry is typically around 30 days; use DATE_EXPIRES rather than hard-coded retention. Permanent deletion has a separate system confirmation request. Do not request MANAGE_MEDIA just to bypass prompts. See [trash research](research/RECENTLY_DELETED_AND_TRASH.md). |
@@ -30,6 +30,14 @@
 | In-app hidden album | App-local visibility index / filtering | No | Low–medium | Not secure storage; original media may remain visible to other apps |
 | Private Vault | Encrypted media in internal app-specific storage; Android Keystore key; BiometricPrompt/device-credential fallback | No | Medium–high | Correct key recovery/invalidation, plaintext cache prevention, uninstall/data-loss warning and source-copy/move policy are mandatory. See [vault research](research/PRIVATE_VAULT_SECURITY.md) |
 | Home-screen widget | Android AppWidget/Glance (if library justified) | No | Low–medium | Candidate only |
+
+## Timeline, albums, folders and sorting feasibility
+
+Android's MediaStore supplies capture, added and modified timestamps, relative directory metadata, bucket metadata and volume-aware collection access. DATE_TAKEN is milliseconds; DATE_ADDED and DATE_MODIFIED are seconds. Keep those units explicit. A valid capture timestamp should be preferred for a capture timeline; added time is a fallback, while modified time should remain a separately labelled concept.
+
+For API 29+, RELATIVE_PATH is useful for folder organisation but is not a filesystem path. Pair it with volume identity so same-named folders on separate volumes do not merge. BUCKET_DISPLAY_NAME is a useful first-level cluster, not a unique key. Under scoped storage, MediaStore.Files is not a shortcut to query all other apps' media; use the Images and Video collections with the correct permission state. Android 14+ selected-media permissions mean all timeline/album results and counts must be based on currently accessible items.
+
+Structured ContentResolver sort arguments support ordered columns and tie-break columns. A combined image/video timeline should normalise timestamp units and use a deterministic comparator. Favourites can be an app-local marker without modifying the underlying media; no Room/DataStore dependency is approved during research. See [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md).
 
 ## Recently Deleted / recycle-bin feasibility
 
