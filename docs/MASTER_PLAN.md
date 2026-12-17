@@ -3,7 +3,7 @@
 **Product:** Leaf Gallery (locked) | **ID:** MARK 34  
 **Platform:** Native Android | **Build environment:** Google AI Studio  
 **Stack:** Kotlin + Jetpack Compose  
-**Runtime:** Local/offline; no AI API of any provider.
+**Runtime:** Dual online/offline direction; core gallery and approved local tools operate offline; no AI API of any provider.
 
 ## 1. Goal
 
@@ -20,7 +20,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - Exact online-only functions remain open; they must be named non-AI features and separately approved.
 - On-device ML requires model/device/size/licence assessment; no model is selected yet.
 - Liquid Glass-inspired UI is the user-confirmed visual direction, with accessible low-cost fallbacks.
-- Private Vault / Hidden Photos / biometric lock is the next research candidate; encrypted local storage and recovery risks must be resolved before approval.
+- Private Vault / Hidden Photos / biometric lock and Recently Deleted / Restore / Permanent Delete Protection are requirements-discovery candidates; encryption/recovery and trash expiry/platform fallback risks must be resolved before approval.
 - Minimize dependencies/assets; keep package size small.
 - Kotlin + Compose in AI Studio; no Rust/NDK in the first release.
 - MARK 34 remains isolated from every other MARK project.
@@ -45,10 +45,12 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Research built-in offline video editing options, codec/trim risks and dependency evaluation.
 - [x] Record Liquid Glass UI direction and research Android blur fallbacks/performance.
 - [x] Research private vault storage, Keystore, biometric authentication and recovery risks.
+- [x] Research Recently Deleted, MediaStore trash/restore, expiry metadata and older-Android fallback risks.
 - [ ] Capture remaining user ideas and define exact online-only functions.
 - [ ] Define enhancement operations, background-removal quality and model/package size/delivery.
 - [ ] Define exact behaviours and acceptance criteria for each approved first-release feature.
 - [ ] Resolve media types/actions and permission edge cases.
+- [ ] Decide Recently Deleted source scope, system expiry display, old-Android fallback, retention and permanent-delete confirmation.
 - [ ] Prioritize P0/P1/P2.
 - [ ] Obtain first-release approval.
 
@@ -101,6 +103,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md)
 - [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md)
 - [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md)
+- [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md)
 - [Liquid Glass UI design system](decisions/UI_DESIGN_SYSTEM.md)
 - [AI Studio prompts](../prompts/README.md)
 - [Technology assessment](decisions/TECH_STACK.md)
