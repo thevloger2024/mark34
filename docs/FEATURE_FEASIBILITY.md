@@ -13,7 +13,7 @@
 | Albums/folders | RELATIVE_PATH + volume identity on API 29+; provider bucket metadata as a first-level cluster and version-aware fallback | No | Low–medium | Good candidate; display-name collisions and partial-access counts need care |
 | Full-screen image viewer | Android image decoding and Compose UI | No | Low–medium | Good candidate |
 | Video playback | Android platform media APIs; Media3 is an optional library alternative | No | Medium | Compare compatibility and size before selection |
-| Offline metadata search | MediaStore Images/Video metadata; parameterized ContentResolver queries plus bounded local matching | No | Low–medium | Direct queries likely sufficient; avoid an extra index until benchmarks justify it. See [local search research](research/LOCAL_SEARCH.md). |
+| Offline metadata search | MediaStore Images/Video metadata; parameterized ContentResolver queries plus bounded local matching | No | Low–medium | Direct queries likely sufficient; avoid an extra index until benchmarks justify it. See [local search research](research/LOCAL_SEARCH.md). |\n| Duplicate detection | Equal-size prefilter + streaming SHA-256 for exact byte copies; optional pHash/dHash on bounded image thumbnails | No | Exact hashing low–medium I/O; perceptual scan medium CPU/I/O; video frames high | Platform MessageDigest and ContentResolver APIs suffice; threshold, cache and video scope require target-device tests. See [duplicate research](research/DUPLICATE_DETECTION.md). |
 | Favorites | App-local persistent marker keyed to media-provider identity; reconcile inaccessible/moved/deleted items | No | Low–medium | Good candidate; exact store and stale-record policy deferred to architecture |
 | Photo details/metadata | MediaStore columns; EXIF where user permits | No | Low | Local, permission-scoped |
 | Rename/move/copy/delete | MediaStore and Storage Access Framework/system consent flows | No | Medium | Must design failure and confirmation paths |
@@ -40,6 +40,18 @@ For API 29+, RELATIVE_PATH is useful for folder organisation but is not a filesy
 Structured ContentResolver sort arguments support ordered columns and tie-break columns. A combined image/video timeline should normalise timestamp units and use a deterministic comparator. Favourites can be an app-local marker without modifying the underlying media; no Room/DataStore dependency is approved during research. See [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md).
 
 For cache freshness, use `MediaStore.getVersion()` at process startup to detect substantial index changes and trigger a full reconciliation. A `ContentObserver` may signal that a relevant collection changed; coalesce its callbacks and re-query with the current permission state. On devices exposing R Extensions 1+ generation APIs, generation-based incremental sync is an optional optimization after verifying the MediaStore version. Do not require extension APIs for the minimum supported device. Access to another app's `MediaStore.Downloads` item requires a user-mediated SAF flow; a normal gallery media permission does not imply universal Downloads access.
+
+## Duplicate and similar media feasibility
+
+CAND-005 separates byte-identical duplicates from visually near-duplicate images. For exact copies, group items by equal byte size first, then stream accessible content URIs through platform `java.security.MessageDigest` SHA-256. This avoids loading large media files into RAM. A same-size match is not enough; use the digest and optionally byte-stream confirmation before labelling a pair as byte-identical.
+
+For photo near-duplicates, a small local pHash (DCT) or dHash can operate on bounded, orientation-normalized thumbnails. Compare bit signatures by Hamming distance; do not choose a universal threshold without labelled handset fixtures and precision/recall measurements. Perceptual hashes are fast but can miss heavy crop/rotation or confuse different burst frames and images with similar composition.
+
+Android `ContentResolver.loadThumbnail` is the modern cancellable thumbnail API on API 29+; downsampled fallback is required for older supported versions. Bitmap decoding must be bounded. Video near-duplicate analysis could sample scaled frames using `MediaMetadataRetriever`, but this is costly and codec/OEM-dependent. Initial recommendation: exact video-file hashes only; defer video frame similarity.
+
+Do not run a constant background scan. Prefer user-initiated, cancellable work with progress and limited concurrency. A persistent hash cache is a separate architecture decision; it must be app-private, clearable, permission-aware and invalidated when media changes. Hashes and scan results are sensitive local metadata.
+
+No auto-delete, bulk-clean or original-file mutation is permitted. Any future removal must use the separately approved file-action/trash flow. No hashing library, OpenCV, AppSearch, database, native code or ML model is approved in Phase 1. See [Duplicate Detection research](research/DUPLICATE_DETECTION.md).
 
 ## Offline local search feasibility
 
