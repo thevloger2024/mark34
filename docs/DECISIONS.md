@@ -85,3 +85,20 @@ Append significant decisions with date, rationale, source and status.
 - Speed-change export, split/join and multi-track music mixing remain unverified in this research.
 - Sources: https://developer.android.com/media/implement/editing-app ; https://developer.android.com/media/media3/transformer/transformations ; https://developer.android.com/reference/androidx/media3/transformer/Transformer
 - Status: Research only. CAND-013 remains Pending; no dependency or code added.
+
+
+## D-019 — Liquid Glass-inspired UI direction
+- 2026-12-17 — User explicitly selected a Liquid Glass-inspired look for Leaf Gallery.
+- Use translucent layered surfaces, subtle frosted-glass blur, thin highlights/borders, depth and restrained motion.
+- Accessibility, contrast and smooth performance take precedence over maximum blur. Provide a translucent gradient/tint fallback when blur is unsupported, disabled or too expensive.
+- Detailed tokens, screen layouts and interaction design are deferred to Phase 2.
+- Sources: https://developer.android.com/develop/ui/compose/graphics/blur/overview ; https://source.android.com/docs/core/display/window-blurs
+- Status: Visual direction confirmed; implementation not started.
+
+## D-020 — Private Vault and hidden-media research
+- 2026-12-17 — Private Vault / Hidden Photos / biometric lock selected as the next requirements-discovery area.
+- Distinguish an in-app hidden album from a secure encrypted vault. A hidden album alone must not be described as secure storage.
+- Research direction: app-private internal storage, authenticated encryption, Android Keystore-protected key and system BiometricPrompt/device-credential fallback.
+- Exact threat model, import/copy/move policy, recovery/export, backup exclusion, lock timeout, key invalidation and uninstall-loss warning remain open.
+- Sources: https://developer.android.com/privacy-and-security/keystore ; https://developer.android.com/privacy-and-security/security-best-practices ; https://developer.android.com/reference/androidx/biometric/BiometricPrompt
+- Status: Research only; CAND-006 and CAND-007 remain Pending. No code or dependency added.
