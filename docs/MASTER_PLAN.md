@@ -51,6 +51,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Research offline metadata search fields, safe ContentResolver query patterns, AppSearch trade-offs and search privacy (CAND-004 remains Pending).
 - [x] Research exact duplicate hashing, photo perceptual hashes, safe review behaviour and video-similarity trade-offs (CAND-005 remains Pending).
 - [x] Research app-local Hidden Album visibility markers, .nomedia/MediaStore-flag risks, backup exclusion and Private Vault distinction (CAND-006 remains Pending).
+- [x] Research CAND-009 MediaStore ownership/consent, SAF provider capabilities, safe copy/move/rename, content-URI sharing and trash/permanent-delete boundaries (CAND-009 remains Pending).
 - [ ] Capture remaining user ideas and define exact online-only functions.
 - [ ] Define enhancement operations, background-removal quality and model/package size/delivery.
 - [ ] Define exact behaviours and acceptance criteria for each approved first-release feature.
@@ -113,6 +114,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [Offline Local Search research](research/LOCAL_SEARCH.md)
 - [Duplicate Detection research](research/DUPLICATE_DETECTION.md)
 - [Hidden Album research](research/HIDDEN_ALBUM.md)
+- [File Operations research](research/FILE_OPERATIONS.md)
 - [Liquid Glass UI design system](decisions/UI_DESIGN_SYSTEM.md)
 - [AI Studio prompts](../prompts/README.md)
 - [Technology assessment](decisions/TECH_STACK.md)
