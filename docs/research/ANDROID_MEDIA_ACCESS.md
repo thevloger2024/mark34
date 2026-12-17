@@ -35,7 +35,9 @@ Do not assume a grant means full access. Users may grant partial access, change 
 
 ## 4. Local media query approach
 
-Use Android `MediaStore` via `ContentResolver` for shared photos/videos. Query off the main thread, return only columns needed for the UI, paginate large libraries and load thumbnails efficiently. Android documents that images/screenshots typically map to Images collections and videos to Video collections. Download files may require Storage Access Framework for access to files created by other apps. EXIF location may require a separate permission and explicit consent.
+Use Android `MediaStore` via `ContentResolver` for shared photos/videos. Query off the main thread, return only columns needed for the UI, paginate large libraries and load thumbnails efficiently. Android documents that images/screenshots typically map to Images collections and videos to Video collections. Accessing another app's item in `MediaStore.Downloads` requires a user-mediated Storage Access Framework flow; ordinary image/video permissions do not automatically grant access to every download. EXIF location may require a separate permission and explicit consent.
+
+For cache reliability, compare `MediaStore.getVersion()` at process startup and fully reconcile cached media when the version changes. A `ContentObserver` can signal collection changes so Leaf Gallery schedules a debounced, fresh query. On runtimes exposing R Extensions 1+ generation APIs, `getGeneration()` and generation columns may support incremental updates after the version check; treat that as an optional optimization, not a compatibility requirement. Never use cached entries to bypass current permission/partial-access checks.
 
 ### Timeline and folder organisation notes
 
