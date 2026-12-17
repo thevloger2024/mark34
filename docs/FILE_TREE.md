@@ -21,10 +21,12 @@ mark34/
 │   ├── PROJECT_RULES.md
 │   ├── PROMPT_TREE.md
 │   ├── decisions/TECH_STACK.md
+│   ├── decisions/UI_DESIGN_SYSTEM.md
 │   └── research/
 │       ├── ANDROID_MEDIA_ACCESS.md
 │       ├── ON_DEVICE_IMAGE_TOOLS.md
-│       └── VIDEO_EDITING_TOOLS.md
+│       ├── VIDEO_EDITING_TOOLS.md
+│       └── PRIVATE_VAULT_SECURITY.md
 └── prompts/
     ├── README.md
     ├── 00_MASTER_CONTEXT.md
