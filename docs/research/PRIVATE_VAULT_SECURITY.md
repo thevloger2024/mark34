@@ -9,7 +9,7 @@ A hidden album and a secure vault are not the same thing:
 - **In-app hidden album:** hides selected items from the normal Leaf Gallery timeline or albums, but may not protect the original files from file managers or other gallery apps. It must never be advertised as encryption or secure storage.
 - **Private Vault:** stores a separate protected copy inside Leaf Gallery's app-private storage, encrypted with a key protected by Android Keystore and released only after the selected authentication policy succeeds.
 
-A .nomedia marker or an app-only visibility filter alone is not sufficient security for a private vault.
+A `.nomedia` marker or an app-only visibility filter alone is not sufficient security for a private vault. For CAND-006's exact in-app visibility-only behaviour, see [Hidden Album research](HIDDEN_ALBUM.md); do not confuse it with this encrypted CAND-007 design. Android's `.nomedia` marker has directory-wide media-scanner effects and is not a per-item secure-hiding control.
 
 ## 2. Recommended local security architecture to evaluate
 
