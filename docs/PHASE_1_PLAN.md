@@ -80,7 +80,7 @@ The baseline is drafted in [Acceptance Criteria & Verification Matrix](ACCEPTANC
 
 ## 6. Open discovery topics
 
-Media types/folders; photos-videos navigation; timeline/albums/sorting; search; file actions; photo/video editing (including exact video editor controls); Private Vault and hidden-album separation; vault authentication/recovery/threat model; exact online-only features; Liquid Glass screen design; background-removal quality/model size; enhancement operations/model size; model delivery; Android support matrix; Play distribution and permission declaration; measured APK size target.
+Media types/folders; photos-videos navigation; timeline/albums/sorting; search; file actions; photo/video editing (including exact video editor controls); Private Vault and hidden-album separation; vault authentication/recovery/threat model; Recently Deleted source scope, retention and permanent-delete protection; exact online-only features; Liquid Glass screen design; background-removal quality/model size; enhancement operations/model size; model delivery; Android support matrix; Play distribution and permission declaration; measured APK size target.
 
 Topics are resolved incrementally, not through a compulsory questionnaire.
 
@@ -97,6 +97,7 @@ Topics are resolved incrementally, not through a compulsory questionnaire.
 - [ ] Exact online functions and any approved network permission documented.
 - [ ] Background-removal and enhancement behaviour, model/package size, delivery, device support and offline tests approved.
 - [ ] Private Vault threat model, authentication fallback, key recovery, backup/uninstall data-loss warning and source-media handling approved.
+- [ ] Recently Deleted retention, Android 11+ system trash behaviour, older-Android fallback, restore and permanent-delete confirmation policy approved.
 - [ ] Liquid Glass screens pass contrast, accessibility, blur-fallback and performance review in Phase 2.
 - [ ] P0/P1/P2/out-of-scope approved.
 - [ ] Open risks and compatibility decisions visible.
@@ -117,6 +118,7 @@ After sign-off, Phase 2 designs navigation, screens, user flows, wireframes, acc
 - [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md)
 - [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md)
 - [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md)
+- [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md)
 - [Liquid Glass UI design system](decisions/UI_DESIGN_SYSTEM.md)
 - [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
 - [Google AI Studio prompts](../prompts/README.md)
