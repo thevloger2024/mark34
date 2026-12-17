@@ -1,3 +1,14 @@
+## 2026-12-17 — MediaStore refresh reliability and Downloads access research
+
+- **Actor:** ChatGPT (GitHub-connected documentation workflow).
+- **Repository:** thevloger2024/mark34, branch main.
+- **Research extension:** strengthened the existing Albums/Timeline/Sorting research with startup `MediaStore.getVersion()` reconciliation, optional R Extensions 1+ generation-based incremental sync, debounced ContentObserver refresh signals and the SAF boundary for another app's Downloads items.
+- **Updated:** `docs/research/ALBUMS_TIMELINE_SORTING.md`, `docs/research/ANDROID_MEDIA_ACCESS.md`, `docs/FEATURE_FEASIBILITY.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/DECISIONS.md` (D-023) and this changelog.
+- **Safeguards:** generation APIs are optional; a version change triggers full reconciliation; notifications are not treated as complete change records; current permission scope remains authoritative; third-party Downloads access is not assumed.
+- **Implementation scope:** Documentation/research only. No Android source, manifest, permissions, Gradle, dependencies, database, signing, deployment or workflow changed.
+- **Build/lint/tests:** NOT RUN — no Android application source/build exists. All new runtime checks remain NOT RUN.
+- **Status:** Additional platform-reliability research recorded; CAND-001/002/003 remain Pending and no first-release decisions were approved.
+
 ## 2026-12-17 — Timeline, Albums/Folders, Favourites and Sorting research
 
 - **Actor:** ChatGPT (GitHub-connected documentation workflow).
