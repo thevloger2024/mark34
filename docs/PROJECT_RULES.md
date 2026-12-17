@@ -103,3 +103,14 @@ Phase 1 = requirements only; Phase 2 = UX; Phase 3 = architecture; Phase 4 = imp
 8. Do not surface inaccessible, hidden, vault or Recently Deleted media by default. No hash, filename, URI, thumbnail or scan result may be logged or sent to any network.
 9. Do not add OpenCV, a hash library, AppSearch, Room/database, native code or ML model without measured need and explicit architecture/size/privacy approval.
 10. CAND-005 remains Pending until exact-vs-similar scope, video handling, cache, scan UX and false-positive tolerance are approved.
+
+## N. Hidden Album visibility and privacy
+1. CAND-006 is an app-local visibility filter only. Never describe it as encryption, a secure vault, PIN protection or biometric protection.
+2. Hidden originals stay in shared storage unchanged. Other gallery apps, file managers, USB/MTP access and apps with media permission may still see them.
+3. Hide/unhide must not move, copy, rename, modify, trash or delete original media or alter EXIF/MediaStore flags.
+4. Do not use `.nomedia` as a per-item toggle; it affects the containing directory and subdirectories for the Android media scanner. Do not misuse IS_PENDING or IS_TRASHED for hiding.
+5. If approved, filter hidden items out of every ordinary app surface, including timeline, albums/counts, search, favourites, duplicate review, memories, categories and widgets. Show content only in the dedicated Hidden Album flow inside the app.
+6. Use minimal app-private local state, with explicit exclusion from cloud backup. No backup/sync service or database/library is approved in Phase 1. Document that uninstall may remove hidden markers while shared originals remain.
+7. Validate media identity and current permissions before applying a marker. A stale ID/URI must never hide an unrelated item; inaccessible content and cached thumbnails must not be exposed.
+8. A failed hide/unhide metadata write must not be reported as success and must leave source media untouched.
+9. CAND-006 remains Pending. Any optional PIN/biometric lock is a separate security decision; real encrypted storage belongs to CAND-007.
