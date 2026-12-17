@@ -26,7 +26,28 @@ All hosted/remote AI APIs are prohibited, including Gemini, OpenAI, Anthropic Cl
 
 Dual online/offline operation is now a confirmed product direction, but exact online-only features remain open. Do not add INTERNET permission or a network client until a specific non-AI online feature or user-initiated model-pack delivery is documented and approved. No AI endpoint, remote inference, image/video/thumbnail/metadata upload, cloud backup, login, analytics, ads or telemetry is allowed. Static code search alone is insufficient: inspect merged manifest, dependency graph, binary and runtime network traffic.
 
-## 4. Permission scenario matrix
+## 4. Liquid Glass UI verification (UI-001; design direction confirmed)
+
+- Verify translucent glass surfaces, layered depth, restrained blur and fine edge highlights across approved screens.
+- Verify a translucent tint/gradient fallback when blur is unsupported, disabled or too costly; the UI must remain visually coherent without blur.
+- Measure scrolling/frame pacing, memory, battery and thermal impact on the target handset and a lower-capability device.
+- Verify contrast over light/dark photos, text scaling, touch targets, focus/pressed/selected/error states and reduced-motion/reduced-effects behaviour.
+- Confirm no control depends only on blur, glow or colour to communicate its state.
+- Status: NOT RUN until Phase 2 design review and real-device tests.
+
+## 5. Private Vault candidate verification (CAND-006/CAND-007; Pending)
+
+- A visibility-only hidden album must not be labelled encrypted or secure.
+- Verify vault media bytes, sensitive metadata and thumbnails are encrypted or protected; no plaintext copies remain in ordinary cache, external storage, logs, notifications or the normal media index.
+- Verify key material is held by Android Keystore and key use is gated by the selected system biometric/device-credential policy.
+- Test no hardware, no enrollment, unsupported authenticator, cancel, failed attempts, lockout, device credential fallback, app process death and re-authentication after background timeout.
+- Test failed/interrupted import, low storage, corruption, integrity/read-back, key invalidation after biometric changes and the documented recovery path.
+- Preserve the original media unless the user explicitly approves removal after a verified vault copy. Do not silently delete the original.
+- Verify backup exclusion, uninstall/reinstall warning, device migration/recovery expectations and explicit encrypted export policy.
+- Confirm offline operation and zero network transfer.
+- Status: NOT RUN; exact threat model and recovery policy must be approved before implementation.
+
+## 6. Permission scenario matrix
 
 | Scenario | Expected result |
 |---|---|
@@ -38,13 +59,13 @@ Dual online/offline operation is now a confirmed product direction, but exact on
 | Item becomes unavailable | Remove stale item or show clear unavailable state. |
 | Empty library | Clear empty state; no crash. |
 
-## 5. Video editor candidate verification (CAND-013; Pending)
+## 7. Video editor candidate verification (CAND-013; Pending)
 
 For any approved local video editor, run every edit/export with network disabled. Compare editor preview with the exported file. Test trim boundaries, crop/rotation metadata, resize/resolution, text/image overlays, filters, audio removal/processing, format conversion, progress, cancellation, failures, low storage, low memory, process interruption, battery/thermal load and codec/HDR support. Verify output on more than one player and confirm the original source file remains unchanged.
 
 Do not rely on MP4 edit-list trimming as secure deletion of excluded frames: test whether other players honour the edit list or expose pre-roll content. Speed-change export, split/join and multi-track music mix are NOT assumed supported until validated. All checks remain NOT RUN until a specific editor scope is approved and implementation exists.
 
-## 6. Requested image-tool verification (not yet approved for implementation)
+## 8. Requested image-tool verification (not yet approved for implementation)
 
 For background removal, test small and high-quality model candidates on the target handset; inspect hair/fur/fine edges, transparent subjects, multiple objects, complex backgrounds, latency, cold load, peak RAM, GPU fallback, cancellation, thermal behaviour and saved alpha output. Verify processing in airplane mode after any approved model asset is present locally.
 
@@ -52,7 +73,7 @@ For image enhancement, separate basic local adjustments from model-based low-lig
 
 For any optional model download, verify explicit user action, exact file size, checksum, licence, interrupted-download recovery, low-storage handling and offline use after download. These checks are NOT RUN until an exact feature/model is approved and implemented.
 
-## 7. Release evidence checklist
+## 9. Release evidence checklist
 
 - [ ] Supported Android/device matrix.
 - [ ] Clean-install permission tests.
@@ -67,6 +88,6 @@ For any optional model download, verify explicit user action, exact file size, c
 - [ ] APK/AAB hash and measured sizes.
 - [ ] Physical-device installation and smoke-test.
 
-## 8. Current execution status
+## 10. Current execution status
 
 No Android source tree or release artifact exists in the inspected repository. Therefore every runtime/build criterion is **NOT RUN**, not PASS. This is a verification plan, not proof that the app has already passed.
