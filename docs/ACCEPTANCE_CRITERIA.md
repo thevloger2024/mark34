@@ -165,6 +165,24 @@ All rows are planned tests, not completed results. First-release choice (exact d
 
 All rows are planned tests, not completed results. Navigation visibility, batch hide/unhide, Undo timing, stale-marker cleanup and optional access confirmation remain open in [Hidden Album research](research/HIDDEN_ALBUM.md).
 
+## 14. File operations candidate verification (CAND-009; Pending)
+
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| Current access and ownership | Operations act only on currently accessible media; own and other-app-owned items follow the correct version-specific consent flow. | Test Leaf Gallery-created and Camera/WhatsApp-created items across full, selected/partial, denied and revoked access. | NOT RUN |
+| Rename integrity | Rename changes only the intended name; file bytes remain unchanged, extension policy is consistent, collisions never overwrite and returned/new URIs are refreshed. | Compare hashes before/after; test Unicode, invalid characters, extension, duplicate names and SAF providers returning a new URI. | NOT RUN |
+| Move safety | Native MediaStore/SAF move is used only when supported and authorized; an unsupported move never silently deletes the source. | Test same-volume folders, removable/cross-volume destinations, provider flags, API 29/30+ consent and simulated failure. | NOT RUN |
+| Copy integrity | Copy is streamed with bounded memory; source remains unchanged; no incomplete destination is published; collisions do not overwrite. | Copy small/large photos and long videos; compare source/destination hashes where byte-exact; cancel, kill process, fill storage and disconnect destination. | NOT RUN |
+| Copy publication and cleanup | MediaStore destination remains pending until complete; failed writes remove only the partial destination created by Leaf Gallery when safe. | Inspect IS_PENDING and visible gallery state throughout success, cancellation, failure and process interruption. | NOT RUN |
+| SAF capabilities and grants | Copy/move/rename/delete are offered only when provider flags support them; revoked grants and unsupported providers fail safely. | Test documents providers with each capability combination, expired/revoked tree grants, null URI returns and provider disconnect. | NOT RUN |
+| Sharing privacy | Share uses content:// URI, correct MIME and temporary read grant; no file:// path or unrelated media is exposed. | Test single/multiple Sharesheet handoff, ClipData grants, chooser cancel, recipient read, app-private FileProvider scope and URI lifetime. | NOT RUN |
+| User-directed external handoff | Nothing is shared until user selects Share and chooses a target; Leaf Gallery itself performs no automatic upload/network request. | Inspect intents, source/dependencies/manifest and runtime traffic; exercise with network disabled. | NOT RUN |
+| Trash vs permanent delete | UI distinguishes CAND-008 trash from permanent delete; system consent denial/cancel preserves source; no auto-empty. | Test Android 11+ createTrashRequest/createDeleteRequest and supported older-API/SAF paths; verify provider state after each result. | NOT RUN |
+| Batch and partial failure | Multi-item actions show per-item results; one denied/unavailable item does not cause false all-success status. | Batch mixed-owned, stale, unsupported and valid items; deny prompt and disconnect destination partway. | NOT RUN |
+| Hidden/vault exclusion | Hidden Album and Private Vault media do not enter ordinary bulk selection/share destinations by default. | Seed hidden/vault/visible content and inspect picker, search, duplicate, share and bulk-operation selection. | NOT RUN |
+| Offline/no broad permission | Core operations run offline; no new network permission/client, AI API, MANAGE_MEDIA or MANAGE_EXTERNAL_STORAGE is added by convenience. | Inspect merged manifest and dependency graph; disable network; capture runtime traffic and audit permission requests. | NOT RUN |
+
+All checks are planned, not completed. Destination scope, batch UX, name collisions, metadata preservation, move fallback, share privacy and Delete/CAND-008 relationship remain open in [File Operations research](research/FILE_OPERATIONS.md).
 ## 15. Release evidence checklist
 
 - [ ] Supported Android/device matrix.
