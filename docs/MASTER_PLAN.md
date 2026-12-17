@@ -48,6 +48,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Research Recently Deleted, MediaStore trash/restore, expiry metadata and older-Android fallback risks.
 - [x] Research timeline/date fields, folder/album grouping, provider sorting and local favourites feasibility (CAND-001/002/003; all remain Pending).
 - [x] Research offline metadata search fields, safe ContentResolver query patterns, AppSearch trade-offs and search privacy (CAND-004 remains Pending).
+- [x] Research exact duplicate hashing, photo perceptual hashes, safe review behaviour and video-similarity trade-offs (CAND-005 remains Pending).
 - [ ] Capture remaining user ideas and define exact online-only functions.
 - [ ] Define enhancement operations, background-removal quality and model/package size/delivery.
 - [ ] Define exact behaviours and acceptance criteria for each approved first-release feature.
@@ -108,6 +109,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md)
 - [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md)
 - [Offline Local Search research](research/LOCAL_SEARCH.md)
+- [Duplicate Detection research](research/DUPLICATE_DETECTION.md)
 - [Liquid Glass UI design system](decisions/UI_DESIGN_SYSTEM.md)
 - [AI Studio prompts](../prompts/README.md)
 - [Technology assessment](decisions/TECH_STACK.md)
