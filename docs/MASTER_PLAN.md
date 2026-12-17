@@ -46,6 +46,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Record Liquid Glass UI direction and research Android blur fallbacks/performance.
 - [x] Research private vault storage, Keystore, biometric authentication and recovery risks.
 - [x] Research Recently Deleted, MediaStore trash/restore, expiry metadata and older-Android fallback risks.
+- [x] Research timeline/date fields, folder/album grouping, provider sorting and local favourites feasibility (CAND-001/002/003; all remain Pending).
 - [ ] Capture remaining user ideas and define exact online-only functions.
 - [ ] Define enhancement operations, background-removal quality and model/package size/delivery.
 - [ ] Define exact behaviours and acceptance criteria for each approved first-release feature.
@@ -104,6 +105,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md)
 - [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md)
 - [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md)
+- [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md)
 - [Liquid Glass UI design system](decisions/UI_DESIGN_SYSTEM.md)
 - [AI Studio prompts](../prompts/README.md)
 - [Technology assessment](decisions/TECH_STACK.md)
