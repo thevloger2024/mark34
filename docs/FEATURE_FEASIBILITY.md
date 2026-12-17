@@ -17,7 +17,7 @@
 | Favorites | Small local preferences or local database, depending on scale | No | Low–medium | Choose simplest persistence after scope |
 | Photo details/metadata | MediaStore columns; EXIF where user permits | No | Low | Local, permission-scoped |
 | Rename/move/copy/delete | MediaStore and Storage Access Framework/system consent flows | No | Medium | Must design failure and confirmation paths |
-| Recently deleted/restore | MediaStore trash APIs where supported; otherwise a clearly defined app-managed trash design | No | Medium–high | Must not promise universal restore |
+| Recently Deleted / restore | Android 11+ MediaStore createTrashRequest + IS_TRASHED query/restore; pre-API 30 candidate app-private copy/verify/delete/restore flow | No | Medium–high; old-device fallback duplicates storage and may be lost on uninstall | Android system trash expiry is typically around 30 days; use DATE_EXPIRES rather than hard-coded retention. Permanent deletion has a separate system confirmation request. Do not request MANAGE_MEDIA just to bypass prompts. See [trash research](research/RECENTLY_DELETED_AND_TRASH.md). |
 | Basic photo editing | Kotlin/Android bitmap, Canvas and image-processing operations | No | Medium | Keep non-destructive and test memory use |
 | Video trim/edit/export | AndroidX Media3 Transformer; platform MediaCodec/MediaMuxer alternative | No, for local media and local export | Medium–high; codec/device compatibility and dependency size must be tested | Official docs cover trim, crop, rotate, resize, overlays/effects, audio processing and format conversion. Speed-change export and multi-clip/audio workflows need separate validation. See [video tools research](research/VIDEO_EDITING_TOOLS.md). |
 | Collage/slideshow | Local Compose/Canvas rendering | No | Low–medium | Possible without AI |
@@ -30,6 +30,12 @@
 | In-app hidden album | App-local visibility index / filtering | No | Low–medium | Not secure storage; original media may remain visible to other apps |
 | Private Vault | Encrypted media in internal app-specific storage; Android Keystore key; BiometricPrompt/device-credential fallback | No | Medium–high | Correct key recovery/invalidation, plaintext cache prevention, uninstall/data-loss warning and source-copy/move policy are mandatory. See [vault research](research/PRIVATE_VAULT_SECURITY.md) |
 | Home-screen widget | Android AppWidget/Glance (if library justified) | No | Low–medium | Candidate only |
+
+## Recently Deleted / recycle-bin feasibility
+
+Android 11+ supports a user-confirmed MediaStore trash state. Leaf Gallery can request trash and restore through createTrashRequest; trashed items are excluded from ordinary MediaStore queries by default and can be queried using MATCH_ONLY. A separate createDeleteRequest asks the system to permanently delete selected items. System DATE_EXPIRES is typically about 30 days but is provider-controlled and must be read per item. Do not use MANAGE_MEDIA to bypass confirmation prompts for this ordinary gallery use case.
+
+Below Android 11, no equivalent system trash request exists in this researched MediaStore API. An app-managed fallback would need to copy to app-private storage, verify the copy, then obtain permission before deleting the original; it increases storage and can be lost when the app is uninstalled. If any step fails, leave the source untouched. Non-MediaStore documents require a user-mediated SAF flow. See [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md).
 
 ## Liquid Glass UI feasibility
 
