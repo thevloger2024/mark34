@@ -26,7 +26,8 @@ mark34/
 │       ├── ANDROID_MEDIA_ACCESS.md
 │       ├── ON_DEVICE_IMAGE_TOOLS.md
 │       ├── VIDEO_EDITING_TOOLS.md
-│       └── PRIVATE_VAULT_SECURITY.md
+│       ├── PRIVATE_VAULT_SECURITY.md
+│       └── RECENTLY_DELETED_AND_TRASH.md
 └── prompts/
     ├── README.md
     ├── 00_MASTER_CONTEXT.md
