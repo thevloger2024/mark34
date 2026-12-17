@@ -7,7 +7,7 @@
 | CAND-001 | Combined photo/video timeline with capture-date grouping, day/month navigation and photo/video filters | Google Photos, Apple Photos | Pending; date precedence and timezone handling researched, UI/default grouping not approved |
 | CAND-002 | Real folder albums plus carefully distinguished provider buckets; album counts, covers and folder browsing | Samsung, vivo, Xiaomi, POCO | Pending; duplicate folder names, volume identity, hierarchy and virtual-album scope open |
 | CAND-003 | Local Favourites and configurable sort orders for timeline/albums/favourites | Gallery apps | Pending; local persistence, sort menu/defaults and per-view preference policy open |
-| CAND-004 | Search by name, date, file type and metadata | Google Photos, Apple Photos | Pending |
+| CAND-004 | Offline metadata search: filename/title, photo/video type, capture/added/modified date, folder, size, dimensions/resolution and video duration | Gallery apps | Pending; query semantics, filters, history policy and large-library performance open |
 | CAND-005 | Similar/duplicate media detection | Google Photos, Apple Photos | Pending |
 | CAND-006 | In-app hidden album: hide selected items from Leaf Gallery's normal views; hiding alone is not encryption/security | Samsung, Apple, Xiaomi | Pending; visibility-only behaviour must be clearly labelled |
 | CAND-007 | Private Vault: encrypted app-private photo/video storage, Android Keystore-protected key and system biometric/device-credential authentication | Samsung | Pending; recovery, copy/move and threat model must be approved |
@@ -55,6 +55,15 @@ CAND-008 now covers accidental-deletion protection, local offline recovery and a
 - **CAND-003:** Favourites are app-local markers, never media mutations or cloud sync. Candidate sort orders include capture date, added date, name, size and modified date in both directions; manual drag order is not part of this research.
 - The exact home view, folder hierarchy, virtual albums, sort list/default, per-view persistence, removable-storage and minimum-Android decisions remain open.
 - See [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md). No code, manifest permission, dependency or database was added. All three candidates remain Pending.
+
+## Offline Local Search discovery (2026-12-17)
+
+- **CAND-004:** Proposed on-device metadata search using only currently accessible MediaStore image/video records. Candidate fields: filename/title, MIME type, capture/added/modified dates, approved folder identity, file size, dimensions/resolution and video duration.
+- Use parameterized ContentResolver queries; never concatenate user-entered query text into SQL. Query off the UI thread, cancel obsolete queries, use explicit projections and paginate results.
+- Initial recommendation is no separate search database or index: direct MediaStore metadata search is simpler and avoids duplicate sensitive filenames/paths. AppSearch LocalStorage may be evaluated only if real-device benchmarks later show a need; it is not approved or added.
+- Search history is not persisted by default. Search terms and filenames must never be logged, uploaded or sent to telemetry.
+- OCR, faces/people, object recognition, semantic search, GPS, audio transcription and duplicate/similarity search are outside CAND-004 and require separate research/approval. No AI API of any provider is allowed.
+- See [Offline Local Search research](research/LOCAL_SEARCH.md). CAND-004 remains Pending; no permission, UI, database, dependency or app code was added.
 
 ## Required approval filter
 
