@@ -27,8 +27,17 @@
 | Simple background removal | On-device segmentation model + local alpha-mask/compositing | No, if inference stays on device | Researched candidates range from ~4.36 MiB (U²-Netp) to ~168 MiB (ORMBG) | User-requested; test quality and performance on target device before selection. See [image-tools research](research/ON_DEVICE_IMAGE_TOOLS.md). |
 | Photo enhancement | Local bitmap/Canvas controls; optional on-device low-light/upscale/denoise models | No, if inference stays on device | Basic controls low–medium; ML size/RAM/performance varies | User-requested; define separate enhancement tasks and evaluate models/device fit. See [image-tools research](research/ON_DEVICE_IMAGE_TOOLS.md). |
 | Object removal / generative fill | On-device model and local inference pipeline | No remote API, if truly local | Potentially very high | Separate from background cutout; do not promise until model/device/size test |
-| Private vault | App-private storage plus Android Keystore-backed encryption and a recovery design | No | Medium–high | Security design and duplicate storage cost required |
+| In-app hidden album | App-local visibility index / filtering | No | Low–medium | Not secure storage; original media may remain visible to other apps |
+| Private Vault | Encrypted media in internal app-specific storage; Android Keystore key; BiometricPrompt/device-credential fallback | No | Medium–high | Correct key recovery/invalidation, plaintext cache prevention, uninstall/data-loss warning and source-copy/move policy are mandatory. See [vault research](research/PRIVATE_VAULT_SECURITY.md) |
 | Home-screen widget | Android AppWidget/Glance (if library justified) | No | Low–medium | Candidate only |
+
+## Liquid Glass UI feasibility
+
+A Liquid Glass-inspired UI is feasible with native Jetpack Compose drawing and platform blur. Compose surface blur and Android cross-window/background blur are different effects; cross-window blur is expensive and is not available on every device. Use it sparingly and always provide a readable translucent tint/gradient fallback. Do not add a heavy UI blur library without a documented need. Test scrolling, frame pacing, readability, battery and reduced-effects mode on the target device. See [UI Design System Direction](decisions/UI_DESIGN_SYSTEM.md).
+
+## Private Vault feasibility
+
+Android internal app-specific storage is sandboxed and documented as encrypted on Android 10+; Android Keystore can protect non-exportable keys and require user authentication. System BiometricPrompt provides the authentication UI, and BiometricManager can check whether an allowed authenticator is available. However, biometric enrollment/key invalidation, device credential fallback, uninstall data loss, backup exclusion, recovery, plaintext thumbnails/cache and whether to delete the original all need explicit design. A hidden album alone is not a secure vault. See [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md).
 
 ## Video editor feasibility
 
