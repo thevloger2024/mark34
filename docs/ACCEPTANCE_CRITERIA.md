@@ -165,7 +165,7 @@ All rows are planned tests, not completed results. First-release choice (exact d
 
 All rows are planned tests, not completed results. Navigation visibility, batch hide/unhide, Undo timing, stale-marker cleanup and optional access confirmation remain open in [Hidden Album research](research/HIDDEN_ALBUM.md).
 
-## 14. File operations candidate verification (CAND-009; Pending)
+## 15. File operations candidate verification (CAND-009; Pending)
 
 | Candidate check | Required observable behaviour | Verification method | Status |
 |---|---|---|---|
@@ -183,7 +183,7 @@ All rows are planned tests, not completed results. Navigation visibility, batch 
 | Offline/no broad permission | Core operations run offline; no new network permission/client, AI API, MANAGE_MEDIA or MANAGE_EXTERNAL_STORAGE is added by convenience. | Inspect merged manifest and dependency graph; disable network; capture runtime traffic and audit permission requests. | NOT RUN |
 
 All checks are planned, not completed. Destination scope, batch UX, name collisions, metadata preservation, move fallback, share privacy and Delete/CAND-008 relationship remain open in [File Operations research](research/FILE_OPERATIONS.md).
-## 15. Release evidence checklist
+## 16. Release evidence checklist
 
 - [ ] Supported Android/device matrix.
 - [ ] Clean-install permission tests.
@@ -198,6 +198,6 @@ All checks are planned, not completed. Destination scope, batch UX, name collisi
 - [ ] APK/AAB hash and measured sizes.
 - [ ] Physical-device installation and smoke-test.
 
-## 16. Current execution status
+## 17. Current execution status
 
 No Android source tree or release artifact exists in the inspected repository. Therefore every runtime/build criterion is **NOT RUN**, not PASS. This is a verification plan, not proof that the app has already passed.
