@@ -2,6 +2,19 @@
 
 All dates use ISO format; latest entry first.
 
+## 2026-12-17 — Recently Deleted and permanent-delete protection research
+
+- **Actor:** ChatGPT (GitHub-connected documentation workflow).
+- **Repository:** thevloger2024/mark34, branch main.
+- **Feature captured:** CAND-008 — Recently Deleted / Recycle Bin / Restore / Permanent Delete Protection remains Pending.
+- **Research added:** docs/research/RECENTLY_DELETED_AND_TRASH.md covering Android 11+ MediaStore trash/restore/delete confirmation, QUERY_ARG_MATCH_TRASHED, DATE_EXPIRES, typical 30-day system expiry, and a cautious pre-API-30 app-managed fallback.
+- **Updated:** feature backlog, feasibility, product requirements, decisions, master plan, Phase 1 plan, plan tree, project rules, acceptance criteria, file tree, README, Liquid Glass UI guide, AI Studio master context, privacy audit prompt and this changelog.
+- **Safety rules recorded:** permanent deletion is separate from trash; use system confirmation; read actual expiry; never auto-empty on low storage; verify app-managed fallback copy before original deletion; preserve original when copy/permission/storage fails.
+- **Important open questions:** Android minimum version, whether to display only Leaf Gallery deletions or all visible system-trash entries, old-device retention policy and uninstall/data-loss behaviour.
+- **Implementation scope:** Documentation/research only. No Android source, manifest, permissions, Gradle, dependencies, signing, deployments or workflows changed.
+- **Build/lint/tests:** NOT RUN — no Android application source/build exists. CAND-008 remains Pending.
+- **Status:** Preliminary platform research complete; detailed behaviour and first-release approval remain open.
+
 ## 2026-12-17 — Liquid Glass UI direction and Private Vault research
 
 - **Actor:** ChatGPT (GitHub-connected documentation workflow).
