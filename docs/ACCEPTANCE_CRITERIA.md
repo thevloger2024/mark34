@@ -121,7 +121,25 @@ All rows above are planned tests, not completed results. Product decisions (home
 
 All checks are planned, not completed. Exact search entry point, matching modes, filter list, search-history policy and performance target remain open in [Offline Local Search research](research/LOCAL_SEARCH.md).
 
-## 12. Release evidence checklist
+## 12. Duplicate and similar media candidate verification (CAND-005; Pending)
+
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| Exact photo/video copies | Different filenames with identical bytes are grouped; same filename/size with different bytes is not enough to claim a duplicate. | Seed identical byte copies and collision cases with different contents; compare SHA-256 and optional stream equality. | NOT RUN |
+| Streaming and bounded memory | Whole-file hash uses streaming SHA-256, never loads entire large media into memory; streams/descriptors close on success/failure/cancel. | Hash large test videos; inspect allocation/profile and resource closure; cancel mid-stream. | NOT RUN |
+| Candidate prefilter | Equal byte size is used only as a cheap exact-hash candidate filter; unequal-size items are not incorrectly declared byte duplicates and may remain eligible for visual comparison. | Seed equal/unequal-size media fixtures and verify the exact and visual pipelines independently. | NOT RUN |
+| Photo perceptual similarity | Resized/recompressed/minor-adjustment copies can be suggested, while unrelated similar scenes/burst frames do not exceed accepted false-positive limits. | Label a target-device test set; calculate precision/recall across threshold settings; include crop/rotation/EXIF/burst fixtures. | NOT RUN |
+| Confidence labels | Exact SHA-256 matches and perceptual near-matches are shown as different categories; visual matches are never labelled confirmed exact duplicates. | UI/content review and test fixtures with known exact and near-duplicate pairs. | NOT RUN |
+| Video duplicate scope | Exact video byte copies work; any frame-based similarity is separately opt-in/feature-gated, cancellable and labelled possible similarity. | Seed copies, remuxed/transcoded files, trimmed clips, shared intro frames, short clips and varied codecs. | NOT RUN |
+| Current permission scope | Scan results include only currently accessible permitted items; permission revocation/reselection removes inaccessible media from prior results/cache. | Full/partial/denied/revoked access; compare visible scan results to MediaStore. | NOT RUN |
+| Scan control/performance | Scan is user-initiated, cancellable, progress-reporting and does not block UI or create unacceptable battery/thermal/memory impact. | Large seeded library, cancel/pause tests, Android profiler/frame trace and target/lower-capability device testing. | NOT RUN |
+| Media integrity / no deletion | Scan and review never edit, move, overwrite or delete originals; unreadable/changed/ejected media are skipped safely. | Compare original hashes/metadata before and after scans; revoke permission/eject storage mid-scan. | NOT RUN |
+| Privacy / offline operation | Hashes, filenames, URIs and results never leave the device or appear in logs; no network, AI API or unapproved permission/dependency. | Airplane-mode test; inspect source, merged manifest, dependency graph, logs and runtime traffic. | NOT RUN |
+| Cache safety | Any approved cache is app-private, clearable and invalidated on content/volume/permission changes; no database is added without Phase 3 approval. | Change media, permissions and mounted volumes; restart and compare cached results with a fresh scan. | NOT RUN |
+
+All rows are planned tests, not completed results. First-release choice (exact duplicates only vs near-duplicate photos), video frame analysis, cache policy, scan scope and review UX remain open in [Duplicate Detection research](research/DUPLICATE_DETECTION.md).
+
+## 13. Release evidence checklist
 
 - [ ] Supported Android/device matrix.
 - [ ] Clean-install permission tests.
@@ -136,6 +154,6 @@ All checks are planned, not completed. Exact search entry point, matching modes,
 - [ ] APK/AAB hash and measured sizes.
 - [ ] Physical-device installation and smoke-test.
 
-## 13. Current execution status
+## 14. Current execution status
 
 No Android source tree or release artifact exists in the inspected repository. Therefore every runtime/build criterion is **NOT RUN**, not PASS. This is a verification plan, not proof that the app has already passed.
