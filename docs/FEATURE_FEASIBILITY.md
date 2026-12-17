@@ -96,3 +96,78 @@ Large videos require bounded-memory authenticated streaming and random-access pl
 Auto Backup includes app data unless excluded. For Android 12+ targets, cloud backup and device-transfer rules are separate; android:allowBackup="false" alone may not prevent OEM device transfers. Exclude vault ciphertext, wrapped keys, keyset/manifest, thumbnails and temporary/export files from cloud backup and device transfer. A device-bound Keystore key should not be assumed migratable.
 
 No server-based recovery exists. Optional SAF export with user-held passphrase-encryption could provide device migration, but lost passphrase means lost recovery. The default should preserve the source original; optional source removal is a separate, user-confirmed action after cryptographic validation. Never claim forensic secure erase. See [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md).
+## Video editor feasibility
+
+Android Jetpack Media3 Transformer can edit local media and export locally. Documented operations include timestamp trimming, scaling/resizing, rotation, crop, text/image overlays, effects/filters, audio removal/processing and format conversion. The official guide currently illustrates Media3 1.11.1, but dependency adoption and size must be measured in the real build.
+
+Do not assume every phone codec/HDR path is supported. HDR editing depends on Android version and encoder capability. Some trim optimizations have compatibility constraints; MP4 edit-list trim can hide rather than fully remove unwanted frames in some players, so privacy-safe export must be verified. Speed-change export, split/join and replacement music/multi-track mixing need separate research.
+
+No video editor dependency is approved or added during Phase 1. See [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md).
+
+## 2. Online + offline operating direction
+
+The user has confirmed that Leaf Gallery should support both connected and disconnected use. Core browsing and every approved local tool must work offline. The exact online-only functions remain open. A future non-AI online function or user-initiated model-pack delivery may be considered only after its purpose, host, permissions, size, privacy and offline-after-download behaviour are documented and approved. This does not allow AI APIs, remote AI inference, media uploads, cloud backup, login or a general backend.
+
+No network client, INTERNET permission or model downloader is added during Phase 1.
+
+## 3. What "built in" means
+
+A feature is considered built-in when the user operates it from Leaf Gallery and the approved feature runs on the phone. It must not require:
+- an API key or AI API from any provider;
+- remote AI inference or cloud image processing;
+- account, subscription, website or server;
+- automatic media upload;
+- another mandatory gallery or editor app.
+
+Android OS facilities (MediaStore, ContentResolver, Photo Picker, system permission dialogs, Keystore, biometric prompt and Sharesheet) are allowed where they are the correct platform capability. These are not hosted AI APIs.
+
+## 4. Important AI limitation
+
+"No AI API" does not mean every AI feature can be delivered for free with no size cost. If a future feature uses local machine learning:
+- the model file may be large;
+- inference consumes RAM, CPU/GPU and battery;
+- devices may not support the same acceleration;
+- model licences and security updates need review;
+- a model delivered by Google Play services still has device/service availability considerations.
+
+Android currently documents LiteRT as an on-device model runtime. Its Google Play services runtime can avoid bundling the runtime/accelerator components in the APK, but the model itself still has a size/storage cost. This is a possible architecture option, not an approval or requirement.
+
+Reference: https://developer.android.com/ai/custom
+
+## 5. Media permission and Play distribution risk
+
+A normal gallery that manages and maintains all user photos/videos may need broad image/video access to fulfil its core function. Google Play restricts `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO`: apps targeting Android 13+ must use system pickers when those suffice, and apps that still need broad access must submit a Play Console declaration explaining why the photo picker is insufficient.
+
+Therefore:
+- Decide whether Leaf Gallery is a full device gallery or only a user-selected media viewer.
+- If it is a full gallery, document why persistent/broad access is core functionality.
+- Avoid `MANAGE_EXTERNAL_STORAGE`; it is not needed for normal photo/video gallery access.
+- If Play distribution is planned, prepare the media-permission declaration and privacy disclosures.
+
+References:
+- https://support.google.com/googleplay/android-developer/answer/16935362
+- https://developer.android.com/about/versions/14/changes/partial-photo-video-access
+
+## 6. Android permission facts to carry into Phase 3
+
+- Android 12L and lower: legacy `READ_EXTERNAL_STORAGE` where needed.
+- Android 13: separate `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO`.
+- Android 14+: selected/partial access; a custom gallery should handle `READ_MEDIA_VISUAL_USER_SELECTED` when using its own permission-controlled gallery interface.
+- Re-check permissions when the app resumes; a previous grant may no longer represent current access.
+- Use MediaStore/ContentResolver for the shared media library and query off the main thread.
+- Photo Picker is appropriate for user-selected access; it is not identical to a full gallery's persistent all-media experience.
+
+## 7. Decision still needed
+
+The user has confirmed local photos/videos should be displayed, but the exact first-release boundaries remain to be collected:
+- whether the app is a full device gallery or a user-curated selected-media gallery;
+- supported Android versions;
+- included media types and folders;
+- actions (edit/move/delete/restore/share);
+- exact background-removal quality tier and acceptable model/package size;
+- which enhancement operations are required (basic adjustments, low-light, denoise, deblur, upscale, etc.);
+- how model files may be delivered (bundled or user-initiated download) and acceptable local storage cost;
+- exact online-only functions, if any, beyond the online/offline operating direction;
+- supported Android versions and physical-device benchmark results.
+
+Keep all candidates Pending until the user approves them.
