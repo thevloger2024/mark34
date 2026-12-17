@@ -49,6 +49,7 @@ AI Studio may use its own model to generate code during development. This does n
 - UI implementation must follow docs/decisions/UI_DESIGN_SYSTEM.md, including blur fallback and accessibility requirements.
 - Any approved vault must follow docs/research/PRIVATE_VAULT_SECURITY.md; never treat a hidden folder as encryption.
 - Timeline/albums/favourites/sorting are discovery candidates only; follow docs/research/ALBUMS_TIMELINE_SORTING.md and do not implement before the user approves their exact scope.
+- Offline metadata search (CAND-004) is a discovery candidate only; follow docs/research/LOCAL_SEARCH.md. Search only currently accessible MediaStore metadata, use parameterized selectionArgs, never log/upload query text or filenames, do not persist history by default, and do not add AppSearch/Room/a database without architecture approval. OCR, face/person, object, semantic, GPS and transcript search are out of scope unless separately approved.
 
 ## Scope/workflow
 - Implement only features the user explicitly approved and MARK 34 docs record.
