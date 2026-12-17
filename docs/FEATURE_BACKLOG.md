@@ -8,7 +8,7 @@
 | CAND-002 | Real folder albums plus carefully distinguished provider buckets; album counts, covers and folder browsing | Samsung, vivo, Xiaomi, POCO | Pending; duplicate folder names, volume identity, hierarchy and virtual-album scope open |
 | CAND-003 | Local Favourites and configurable sort orders for timeline/albums/favourites | Gallery apps | Pending; local persistence, sort menu/defaults and per-view preference policy open |
 | CAND-004 | Offline metadata search: filename/title, photo/video type, capture/added/modified date, folder, size, dimensions/resolution and video duration | Gallery apps | Pending; query semantics, filters, history policy and large-library performance open |
-| CAND-005 | Similar/duplicate media detection | Google Photos, Apple Photos | Pending |
+| CAND-005 | Local duplicate and near-duplicate detection for photos/videos: exact SHA-256 plus optional perceptual-hash review | Gallery apps | Pending; exact-vs-visual confidence, video frame scope, scan cache, false-positive threshold and review-only UX open |
 | CAND-006 | In-app hidden album: hide selected items from Leaf Gallery's normal views; hiding alone is not encryption/security | Samsung, Apple, Xiaomi | Pending; visibility-only behaviour must be clearly labelled |
 | CAND-007 | Private Vault: encrypted app-private photo/video storage, Android Keystore-protected key and system biometric/device-credential authentication | Samsung | Pending; recovery, copy/move and threat model must be approved |
 | CAND-008 | Built-in Recently Deleted: local trash, restore, expiry visibility and separately protected permanent delete for photos/videos | Gallery apps | Pending; use MediaStore system trash where supported, researched app-local fallback only after platform/retention approval |
@@ -64,6 +64,15 @@ CAND-008 now covers accidental-deletion protection, local offline recovery and a
 - Search history is not persisted by default. Search terms and filenames must never be logged, uploaded or sent to telemetry.
 - OCR, faces/people, object recognition, semantic search, GPS, audio transcription and duplicate/similarity search are outside CAND-004 and require separate research/approval. No AI API of any provider is allowed.
 - See [Offline Local Search research](research/LOCAL_SEARCH.md). CAND-004 remains Pending; no permission, UI, database, dependency or app code was added.
+
+## Duplicate and Similar Media discovery (2026-12-17)
+
+- **CAND-005:** Proposed local exact-file duplicate detection using streaming SHA-256 after cheap equal-size grouping; possible near-duplicate photo review using pHash/dHash and Hamming distance.
+- Exact byte-level match and visual similarity must be separate result types with different confidence labels. Perceptual similarity is not proof that two photos are duplicates; calibrate thresholds using labelled examples.
+- Exact video file copies can use SHA-256. Video frame-similarity analysis is expensive and codec/device-dependent, so defer it as a separately enabled future extension unless target-device testing proves it practical.
+- Scanning should be user-initiated, cancellable and local. Never auto-delete/move/overwrite media; any later deletion follows separately approved CAND-008/CAND-009 workflows.
+- No AI API, third-party hash library, model, database, OpenCV or native code is approved. See [Duplicate Detection research](research/DUPLICATE_DETECTION.md).
+- CAND-005 remains Pending; scan scope, cache and UI are not approved.
 
 ## Required approval filter
 
