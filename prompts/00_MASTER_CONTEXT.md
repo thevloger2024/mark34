@@ -27,7 +27,9 @@ A lightweight Android gallery that browses and manages photos/videos already sto
 12. Keep size minimal: few dependencies, assets, fonts and native binaries.
 13. User-approved visual direction is a Liquid Glass-inspired native Android UI: translucent layered surfaces, subtle blur, accessible contrast and a performant tint/gradient fallback.
 14. Private Vault / hidden media / biometric lock is a research candidate only. Do not implement until the threat model, encryption, key recovery, authentication fallback and file lifecycle are explicitly approved.
-15. No Rust, C, C++, JNI or NDK in the AI Studio first-release project.
+15. Recently Deleted / Restore / Permanent Delete Protection is a research candidate only. Use MediaStore user-confirmed trash/delete operations where supported; never treat one tap as authorization for permanent deletion. Read actual trash expiry and do not promise exactly 30 days.
+16. On Android versions without system trash, any app-managed fallback must copy and verify the entire original before asking to delete it; on any failure preserve the original. Do not automatically purge the bin or request broad storage permissions.
+17. No Rust, C, C++, JNI or NDK in the AI Studio first-release project.
 
 ## AI Studio distinction
 AI Studio may use its own model to generate code during development. This does not authorize the finished app to call any AI API or send personal media to any AI provider.
