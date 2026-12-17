@@ -91,6 +91,7 @@ A possible future visual-similarity experiment:
 - Let the user dismiss/ignore a group. Review and deletion are separate actions.
 - Do not add a one-tap “clean all” or auto-delete option. If deletion is approved in a later feature, route through the approved confirmation/trash/restore design.
 - Exclude inaccessible items, Recently Deleted items and Private Vault items from the ordinary scan by default. Any inclusion must be an explicit, separately approved scope choice.
+- If CAND-006 Hidden Album is approved, exclude hidden items from ordinary duplicate/similarity scans and review groups. Only a separately and clearly scoped Hidden Album action could include them.
 - No originals are modified during scan or review.
 
 ## 7. Privacy, permission and data integrity
