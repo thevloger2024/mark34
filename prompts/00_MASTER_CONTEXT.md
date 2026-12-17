@@ -50,6 +50,7 @@ AI Studio may use its own model to generate code during development. This does n
 - Any approved vault must follow docs/research/PRIVATE_VAULT_SECURITY.md; never treat a hidden folder as encryption.
 - Timeline/albums/favourites/sorting are discovery candidates only; follow docs/research/ALBUMS_TIMELINE_SORTING.md and do not implement before the user approves their exact scope.
 - Offline metadata search (CAND-004) is a discovery candidate only; follow docs/research/LOCAL_SEARCH.md. Search only currently accessible MediaStore metadata, use parameterized selectionArgs, never log/upload query text or filenames, do not persist history by default, and do not add AppSearch/Room/a database without architecture approval. OCR, face/person, object, semantic, GPS and transcript search are out of scope unless separately approved.
+- Duplicate/similar media detection (CAND-005) is a research candidate only; follow docs/research/DUPLICATE_DETECTION.md. Separate exact streaming SHA-256 file matches from pHash/dHash visual-similarity suggestions; user-initiated/cancellable scans only; no auto-delete/move/overwrite; never expose inaccessible/private/vault/trashed media; no hash/log/network lookup, OpenCV, database, native or ML dependency without approval.
 
 ## Scope/workflow
 - Implement only features the user explicitly approved and MARK 34 docs record.
