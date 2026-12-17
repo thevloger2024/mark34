@@ -1,3 +1,15 @@
+## 2026-12-17 — Offline local metadata search research
+
+- **Actor:** ChatGPT (GitHub-connected documentation workflow).
+- **Repository:** thevloger2024/mark34, branch main.
+- **Candidate:** CAND-004 — Offline metadata search; remains Pending, not approved for first release.
+- **Research added:** `docs/research/LOCAL_SEARCH.md` covering filename/title, MIME type, dates, folder metadata, size, dimensions and video duration; parameterized ContentResolver queries; cancellation/pagination; permission-scoped results; privacy boundaries; AppSearch trade-offs and verification cases.
+- **Updated:** feature backlog, product requirements, feasibility, acceptance criteria, master plan, Phase 1 plan, plan tree, file tree, README, project rules, decisions (D-024), AI Studio master context and this changelog.
+- **Safeguards:** no AI API or hosted search; no raw user input in SQL; no search history by default; no query/filename logging; no unapproved OCR, face/object/semantic/GPS/transcript search; no search database/dependency without measured need and Phase 3 approval.
+- **Implementation scope:** Documentation/research only. No Android source, manifest, permissions, Gradle, dependencies, database/index, signing, deployment or workflow changed.
+- **Build/lint/tests:** NOT RUN — no Android application source/build exists. All CAND-004 runtime checks remain NOT RUN.
+- **Status:** Preliminary technical research complete; search entry point, exact field/filter list, matching modes, history policy and performance target remain open.
+
 ## 2026-12-17 — MediaStore refresh reliability and Downloads access research
 
 - **Actor:** ChatGPT (GitHub-connected documentation workflow).
