@@ -1,7 +1,7 @@
 # MARK 34 — Leaf Gallery Product Requirements
 
 **Status:** Confirmed baseline and local/offline constraints  
-**Updated:** 2026-12-15
+**Updated:** 2026-12-17
 
 ## 1. Product summary
 
@@ -22,6 +22,7 @@ Leaf Gallery is a native Android gallery for displaying/managing the user's loca
 | FR-009 | Approved features are built in and work locally/offline. | No required remote service, subscription or companion app for core approved features. |
 | FR-010 | Support both online and offline operating conditions. | Core gallery and every approved local feature work with network disabled; connected mode only runs specifically approved non-AI online functions; no photo/video upload or remote AI. |
 | NFR-001 | Minimum practical app size. | Dependencies/assets/model sizes reviewed; real release size recorded. |
+| UI-001 | Liquid Glass-inspired native Android visual system. | Translucent glass surfaces, readable contrast, smooth restrained motion and blur fallback are defined and verified across target devices. |
 
 Detailed, testable criteria and evidence requirements are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
 
@@ -53,6 +54,7 @@ Android platform APIs such as MediaStore, ContentResolver, system permission UI,
 - Built-in photo enhancement, preferably offline.
 - Built-in background removal, preferably offline.
 - Both connected and disconnected operating conditions; exact online-only capabilities remain to be defined.
+- User-requested Private Vault / hidden media / biometric lock is captured as a Pending feature candidate; secure storage design and recovery policy are still under research.
 
 These requests are captured in [FEATURE_BACKLOG.md](FEATURE_BACKLOG.md). Exact controls, quality tiers, model/runtime, model delivery, storage costs and device support are not yet approved. No implementation begins solely from this request.
 
@@ -60,8 +62,12 @@ These requests are captured in [FEATURE_BACKLOG.md](FEATURE_BACKLOG.md). Exact c
 
 Handle Android 14+ selected/partial photo-video access. Re-check permission state when the app resumes and refresh media. Do not assume full access from a previous permission result.
 
-See [Android media access research](research/ANDROID_MEDIA_ACCESS.md) and [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md).
+See [Android media access research](research/ANDROID_MEDIA_ACCESS.md), [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md) and [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md).
 
-## 8. Change control
+## 8. UI design direction
+
+UI-001 is the confirmed user visual direction: Liquid Glass-inspired native Android UI. Use translucent layered surfaces, restrained blur/highlights, fine borders, subtle depth and short smooth transitions. Maintain contrast and readable controls. Blur must be adaptive and performance-aware, with a translucent-gradient fallback when unsupported or too expensive. Detailed tokens and screens belong in Phase 2. See [UI Design System Direction](decisions/UI_DESIGN_SYSTEM.md).
+
+## 9. Change control
 
 For every approved feature assign a stable FR ID, exact behaviour and acceptance criteria; update this file, backlog, decisions and changelog.
