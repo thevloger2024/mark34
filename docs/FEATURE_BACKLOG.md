@@ -37,6 +37,8 @@ See [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md) for mode
 
 CAND-013 remains Pending. Android Media3 Transformer documents local trim, crop, rotate, scale, overlays/effects, audio processing, format conversion and export. Speed-change export, split/join and multi-track music mixing require additional verification. See [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md).
 
+CAND-008 — Recently Deleted is now under technical research. Android 11+ MediaStore can move media to trash and restore it with system confirmation; permanent deletion uses a distinct system request. The provider's expiry is typically around 30 days but must be read from DATE_EXPIRES. Older Android fallback may need a verified app-private copy, additional storage and an uninstall-loss warning. Exact behaviour and retention remain Pending. See [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md).
+
 ## Newly captured UI and privacy direction (2026-12-17)
 
 - **UI-001 — Liquid Glass:** user-confirmed visual direction; translucent glass-like surfaces, controlled blur, layered depth and accessible fallback. Detailed tokens and screens remain Phase 2 work. See [UI Design System Direction](decisions/UI_DESIGN_SYSTEM.md).
