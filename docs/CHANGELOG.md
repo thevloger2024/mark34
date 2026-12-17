@@ -1,3 +1,15 @@
+## 2026-12-17 — Private Vault cryptography, authentication and recovery research
+
+- **Actor:** ChatGPT (GitHub-connected documentation workflow).
+- **Repository:** thevloger2024/mark34, branch main.
+- **Candidate:** CAND-007 — Private Vault; remains Pending and is not approved for first release.
+- **Expanded research:** `docs/research/PRIVATE_VAULT_SECURITY.md` now covers authenticated encryption for media/metadata/thumbnails, Android Keystore and device security levels, biometric/device-credential API compatibility, key invalidation, streaming AEAD for large videos, atomic import, original preservation, session/screenshot leakage, cloud+D2D backup exclusion, uninstall/device-loss risks and optional passphrase-encrypted SAF recovery export.
+- **Updated:** feature backlog, product requirements, feature feasibility, acceptance criteria, master plan, Phase 1 plan, decisions (D-027), project rules, README, AI Studio master context and this changelog.
+- **Key safeguards:** Hidden Album remains separate; no raw credentials/templates or hard-coded keys; no silent key regeneration; no plaintext cache; no backup/device transfer of vault data; no source deletion before integrity verification and explicit consent; no automatic cloud recovery.
+- **Implementation scope:** Documentation/research only. No Android source, manifest, permissions, Gradle, crypto/biometric dependency, database, keys, signing, deployment or workflow changed.
+- **Build/lint/tests:** NOT RUN — no Android application source/build exists. All CAND-007 runtime/security checks remain NOT RUN.
+- **Status:** Expanded technical research complete; threat model, minSdk, authenticator policy, hardware fallback, streaming implementation, recovery export and original-media policy remain open.
+
 ## 2026-12-17 — Hidden Album visibility and privacy research
 
 - **Actor:** ChatGPT (GitHub-connected documentation workflow).
