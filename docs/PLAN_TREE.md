@@ -13,7 +13,8 @@ MARK 34 — LEAF GALLERY
 │   ├── P1.5 Assess local feasibility, privacy, dependencies and size
 │   │   ├── On-device image/video tools
 │   │   ├── Private Vault threat model, key recovery and app-private storage
-│   │   └── Recently Deleted, MediaStore trash/restore and permanent-delete protection
+│   │   ├── Recently Deleted, MediaStore trash/restore and permanent-delete protection
+│   │   └── Timeline, albums/folders, favourites and sorting
 │   ├── P1.6 Prioritize P0/P1/P2/out-of-scope
 │   ├── P1.7 Obtain first-release approval
 │   └── Testability deliverables
