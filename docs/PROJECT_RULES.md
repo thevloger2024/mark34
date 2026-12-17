@@ -38,6 +38,8 @@
 5. Review each dependency's licence, binary footprint, transitive dependencies and network behaviour.
 6. Do not bundle or download a large ML model without explicit model/size/storage approval.
 7. If Private Vault is approved, hiding alone is not security: use encrypted app-private storage and Android Keystore-protected keys with system authentication. Protect metadata/thumbnails/cache, define recovery and uninstall data-loss warnings, and never silently delete the original.
+8. Recently Deleted must distinguish trash/restore from permanent deletion. Use system MediaStore trash/delete confirmation where supported; do not request MANAGE_MEDIA only to bypass prompts. Read actual DATE_EXPIRES; do not promise a universal 30-day period.
+9. For an app-managed older-Android trash fallback, copy and verify the full file before any original deletion. If copy, integrity check, storage or user authorization fails, preserve the original. No automatic low-storage purge or unapproved retention expiry.
 
 ## F. Technology and size
 1. Use Kotlin + Jetpack Compose for Google AI Studio Android.
