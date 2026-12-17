@@ -62,3 +62,13 @@ AI Studio may use its own model to generate code during development. This does n
 - Never claim checks passed unless actually run.
 
 Acknowledge these constraints and wait for an approved task. Do not build the app yet.
+
+## File-operation constraints — CAND-009 (research only)
+- Follow docs/research/FILE_OPERATIONS.md. CAND-009 is Pending; do not implement until user approval and Phase 3 architecture review.
+- Use MediaStore for currently accessible shared photos/videos; use SAF only for user-selected/provider-managed documents. Re-check access and media ownership before each mutation.
+- For other-app-owned media, follow the correct Android version's system user-consent flow. Do not assume a read grant authorizes write/delete.
+- Inspect SAF Document flags before copy/move/rename/delete. Never silently convert unsupported Move into copy+delete.
+- Copy must preserve source, stream with bounded memory, avoid overwrite and publish no partial output; use MediaStore IS_PENDING only as new-file write staging.
+- Share via system Sharesheet using content:// URIs and temporary read grants. Never use file:// URIs or raw filesystem paths; no automatic upload.
+- Delete must distinguish CAND-008 trash/restore from permanent deletion and honor system/provider consent. Do not request MANAGE_MEDIA or MANAGE_EXTERNAL_STORAGE to bypass prompts.
+- Exclude Hidden Album and Private Vault content from ordinary bulk actions/sharing by default. No new permissions, provider, dependency, database, manifest change or Android code is approved during Phase 1.
