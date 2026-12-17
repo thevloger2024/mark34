@@ -152,3 +152,13 @@ Append significant decisions with date, rationale, source and status.
 - Sources: https://developer.android.com/reference/java/security/MessageDigest ; https://developer.android.com/reference/android/content/ContentResolver ; https://developer.android.com/reference/android/media/MediaMetadataRetriever ; https://www.mdpi.com/2079-9292/15/7/1493
 - Status: Research only; CAND-005 remains Pending. No scan UI, permission, cache store, dependency or app code approved.
 - Research document: [Duplicate Detection](research/DUPLICATE_DETECTION.md).
+
+## D-026 — Hidden Album visibility-only research
+- 2026-12-17 — CAND-006 is defined as an app-local visibility marker, not a secure storage function. Hidden media remains in shared storage and may still be visible to other galleries, file managers and apps with media permission.
+- Proposed behaviour: exclude hidden items from all normal Leaf Gallery surfaces and show currently accessible hidden items only in a dedicated Hidden Album view. Hide/unhide does not modify original bytes, names, path, EXIF or MediaStore state.
+- Do not use `.nomedia` as a per-item toggle: Android's media scanner ignore marker applies to the containing directory and subdirectories. Do not misuse IS_PENDING (unfinished insertion) or IS_TRASHED (Recently Deleted expiry/restore) for hiding.
+- Store only minimal per-item visibility metadata locally, app-private and excluded from cloud backup. Exact persistence and identity/reconciliation design are Phase 3 decisions. App uninstall may remove markers while shared originals remain unchanged.
+- Clearly disclose that Hidden Album is not encryption, PIN/biometric protection or Private Vault. CAND-007 remains the separate encrypted-vault candidate.
+- Sources: https://developer.android.com/reference/android/provider/MediaStore#MEDIA_IGNORE_FILENAME ; https://developer.android.com/reference/android/provider/MediaStore.MediaColumns#IS_PENDING ; https://developer.android.com/reference/android/provider/MediaStore.MediaColumns#IS_TRASHED ; https://developer.android.com/training/data-storage/app-specific ; https://developer.android.com/identity/data/autobackup
+- Status: Research only. CAND-006 remains Pending; no UI, lock, permission, persistence library, manifest change or app code approved.
+- Research document: [Hidden Album](research/HIDDEN_ALBUM.md).
