@@ -14,6 +14,8 @@ Explore a privacy-first, offline way to identify:
 
 The scanner must only inspect media the user has permitted Leaf Gallery to access. It must work without a network connection and must never call an AI API, upload media, create a cloud index, or send hashes/metadata elsewhere.
 
+**No AI API from any provider is permitted.** The proposed pHash/dHash techniques are deterministic signal-processing algorithms, not hosted AI. This research does not approve any model or remote service.
+
 **Detection is not deletion.** The scanner may group candidates for review, but it must never automatically delete, move, overwrite or edit an original. Any later user-approved removal must use the separately approved file-action / Recently Deleted flow, with clear confirmation and recovery rules.
 
 ## 2. Three different confidence levels
