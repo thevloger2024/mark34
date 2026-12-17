@@ -27,7 +27,7 @@
 | Simple background removal | On-device segmentation model + local alpha-mask/compositing | No, if inference stays on device | Researched candidates range from ~4.36 MiB (U²-Netp) to ~168 MiB (ORMBG) | User-requested; test quality and performance on target device before selection. See [image-tools research](research/ON_DEVICE_IMAGE_TOOLS.md). |
 | Photo enhancement | Local bitmap/Canvas controls; optional on-device low-light/upscale/denoise models | No, if inference stays on device | Basic controls low–medium; ML size/RAM/performance varies | User-requested; define separate enhancement tasks and evaluate models/device fit. See [image-tools research](research/ON_DEVICE_IMAGE_TOOLS.md). |
 | Object removal / generative fill | On-device model and local inference pipeline | No remote API, if truly local | Potentially very high | Separate from background cutout; do not promise until model/device/size test |
-| In-app hidden album | App-local visibility index / filtering | No | Low–medium | Not secure storage; original media may remain visible to other apps |
+| In-app Hidden Album | Per-item app-local visibility marker filtered from normal gallery surfaces | No | Low | No source mutation or extra media permission; use internal no-backup metadata and revalidate media identity. Not secure storage; other apps still see originals. See [Hidden Album research](research/HIDDEN_ALBUM.md). |
 | Private Vault | Encrypted media in internal app-specific storage; Android Keystore key; BiometricPrompt/device-credential fallback | No | Medium–high | Correct key recovery/invalidation, plaintext cache prevention, uninstall/data-loss warning and source-copy/move policy are mandatory. See [vault research](research/PRIVATE_VAULT_SECURITY.md) |
 | Home-screen widget | Android AppWidget/Glance (if library justified) | No | Low–medium | Candidate only |
 
@@ -72,6 +72,16 @@ Below Android 11, no equivalent system trash request exists in this researched M
 ## Liquid Glass UI feasibility
 
 A Liquid Glass-inspired UI is feasible with native Jetpack Compose drawing and platform blur. Compose surface blur and Android cross-window/background blur are different effects; cross-window blur is expensive and is not available on every device. Use it sparingly and always provide a readable translucent tint/gradient fallback. Do not add a heavy UI blur library without a documented need. Test scrolling, frame pacing, readability, battery and reduced-effects mode on the target device. See [UI Design System Direction](decisions/UI_DESIGN_SYSTEM.md).
+
+## Hidden Album feasibility
+
+CAND-006 is a low-complexity, local visibility-filter candidate. Store minimal per-item hidden markers in app-private local metadata and apply the filter consistently to every normal gallery surface. Keep the item in a separate Hidden Album view. No shared-media bytes, filename, EXIF or folder location need to be changed.
+
+Do not use `.nomedia` as a per-item hide flag: Android defines it as a directory-level media-scanner ignore marker, affecting the folder and subfolders outside Leaf Gallery. Do not use MediaStore IS_PENDING (unfinished insertion) or IS_TRASHED (Recently Deleted state) as visibility flags. IS_FAVORITE is also not an app-private hide field.
+
+Use internal app-private storage with explicit no-backup treatment for the hidden-state index, because the project forbids cloud backup. App-specific data is removed on uninstall; the shared original remains, so reinstall may restore normal visibility. Media identity must be validated (collection + volume + row/URI plus metadata fingerprint); stale or changed IDs must never hide another item. No Room/DataStore/library is approved in Phase 1.
+
+The UI must disclose that the source stays in shared storage and may remain visible to other gallery apps/file managers or apps with media permission. Hidden Album is not PIN/biometric protected and is not a Private Vault. See [Hidden Album research](research/HIDDEN_ALBUM.md).
 
 ## Private Vault feasibility
 
