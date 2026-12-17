@@ -2,6 +2,19 @@
 
 All dates use ISO format; latest entry first.
 
+## 2026-12-17 — Liquid Glass UI direction and Private Vault research
+
+- **Actor:** ChatGPT (GitHub-connected documentation workflow).
+- **Repository:** thevloger2024/mark34, branch main.
+- **User-confirmed UI direction:** Liquid Glass-inspired native Android design with translucent surfaces, controlled blur, layered depth, readable contrast and performance-aware fallback.
+- **Next discovery area:** Private Vault / hidden photos / biometric lock. CAND-006 and CAND-007 remain Pending; a hidden album alone is not encryption or secure storage.
+- **Research added:** docs/decisions/UI_DESIGN_SYSTEM.md and docs/research/PRIVATE_VAULT_SECURITY.md.
+- **Updated:** README, product requirements, feature backlog, feasibility matrix, decisions, master plan, Phase 1 plan, plan tree, project rules, file tree, acceptance criteria, AI Studio master context, Android baseline prompt and this changelog.
+- **Important risks recorded:** Android blur support/performance varies; secure vault needs app-private encrypted storage, Android Keystore, system authentication, key recovery, backup/uninstall handling and explicit source-media deletion consent.
+- **Implementation scope:** Documentation/research only. No Android source, manifest, Gradle, dependencies, signing, deployments or workflows changed.
+- **Build/lint/tests:** NOT RUN — no Android application source/build exists. UI and vault verification criteria remain NOT RUN.
+- **Status:** Liquid Glass visual direction confirmed. Private Vault research prepared; exact feature behaviour and first-release approval remain open.
+
 ## 2026-12-15 — Built-in offline video editor research
 
 - **Actor:** ChatGPT (GitHub-connected documentation workflow).
