@@ -31,7 +31,8 @@ mark34/
 │       ├── ALBUMS_TIMELINE_SORTING.md
 │       ├── LOCAL_SEARCH.md
 │       ├── DUPLICATE_DETECTION.md
-│       └── HIDDEN_ALBUM.md
+│       ├── HIDDEN_ALBUM.md
+│       └── FILE_OPERATIONS.md
 └── prompts/
     ├── README.md
     ├── 00_MASTER_CONTEXT.md
