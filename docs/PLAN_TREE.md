@@ -11,6 +11,8 @@ MARK 34 — LEAF GALLERY
 │   ├── P1.3 Define behaviour and edge cases
 │   ├── P1.4 Define Android media permission/access model
 │   ├── P1.5 Assess local feasibility, privacy, dependencies and size
+│   │   ├── On-device image/video tools
+│   │   └── Private Vault threat model, key recovery and app-private storage
 │   ├── P1.6 Prioritize P0/P1/P2/out-of-scope
 │   ├── P1.7 Obtain first-release approval
 │   └── Testability deliverables
@@ -18,6 +20,7 @@ MARK 34 — LEAF GALLERY
 │
 ├── PHASE 2 — Product & UX Design [AFTER PHASE 1]
 │   ├── Navigation/screen inventory
+│   ├── Liquid Glass visual system, blur fallback and accessibility
 │   ├── User journeys/wireframes
 │   └── Permission/empty/loading/error states
 │
