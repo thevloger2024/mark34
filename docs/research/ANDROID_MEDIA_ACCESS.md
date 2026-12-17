@@ -1,6 +1,6 @@
 # Android Media Access — Research Notes
 
-**Research checked:** 2026-12-15  
+**Research checked:** 2026-12-17  
 **Sources:** Official Android Developers and Google Play policy documentation.
 
 ## 1. Gallery access options
@@ -36,6 +36,12 @@ Do not assume a grant means full access. Users may grant partial access, change 
 ## 4. Local media query approach
 
 Use Android `MediaStore` via `ContentResolver` for shared photos/videos. Query off the main thread, return only columns needed for the UI, paginate large libraries and load thumbnails efficiently. Android documents that images/screenshots typically map to Images collections and videos to Video collections. Download files may require Storage Access Framework for access to files created by other apps. EXIF location may require a separate permission and explicit consent.
+
+### Timeline and folder organisation notes
+
+For a mixed photo/video gallery, query the appropriate Images and Video collections rather than assuming `MediaStore.Files` exposes other apps' media under scoped storage. On API 29+, `RELATIVE_PATH` is useful only as an organisational directory label; pair it with volume identity and never construct a raw filesystem path from it. Bucket display names are useful for clustering but may collide. Timeline and album data must refresh when full/selected media permissions change and must represent only currently accessible items.
+
+See [Albums, Timeline and Sorting research](ALBUMS_TIMELINE_SORTING.md) for date units, folder identity, sorting, favourites and planned verification.
 
 ## 5. Google Play policy
 
