@@ -37,6 +37,7 @@
 4. No mandatory third-party companion app, paid service or remote AI endpoint.
 5. Review each dependency's licence, binary footprint, transitive dependencies and network behaviour.
 6. Do not bundle or download a large ML model without explicit model/size/storage approval.
+7. If Private Vault is approved, hiding alone is not security: use encrypted app-private storage and Android Keystore-protected keys with system authentication. Protect metadata/thumbnails/cache, define recovery and uninstall data-loss warnings, and never silently delete the original.
 
 ## F. Technology and size
 1. Use Kotlin + Jetpack Compose for Google AI Studio Android.
@@ -60,3 +61,11 @@
 
 ## I. Phase gates
 Phase 1 = requirements only; Phase 2 = UX; Phase 3 = architecture; Phase 4 = implementation. Do not skip gates. AI Studio prompts must state permitted scope, prohibited integrations, testing and reporting requirements.
+
+
+## J. Liquid Glass UI direction
+1. Use the user-approved Liquid Glass-inspired visual language: translucent layered surfaces, restrained blur, fine highlights/borders, subtle depth and smooth restrained motion.
+2. Preserve text/icon contrast, font scaling, touch usability and accessible state indication.
+3. Blur must be adaptive and performance-aware, with a translucent gradient/tint fallback on unsupported, disabled or low-performance devices.
+4. Do not add heavy UI/blur dependencies without size, licence and performance review.
+5. Detailed tokens and screens are approved in Phase 2; no UI runtime performance may be claimed before device testing.
