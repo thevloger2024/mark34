@@ -131,3 +131,13 @@ Append significant decisions with date, rationale, source and status.
 - Another app's `MediaStore.Downloads` item requires user-mediated SAF access; a normal photo/video permission is not a universal Downloads grant.
 - Sources: https://developer.android.com/training/data-storage/shared/media ; https://developer.android.com/reference/android/provider/MediaStore ; https://developer.android.com/reference/android/content/ContentResolver
 - Status: Research only. No cache implementation, SAF permission, new dependency, manifest change or first-release approval.
+
+## D-024 — Offline metadata search research
+- 2026-12-17 — CAND-004 is researched as an offline, metadata-only search over currently accessible MediaStore Images and Video records.
+- Candidate fields include DISPLAY_NAME/TITLE, MIME_TYPE, date fields, SIZE, WIDTH/HEIGHT, DURATION and the approved CAND-002 folder identity. No GPS, OCR, faces/people, objects/scenes, semantic labels or audio transcript search is included.
+- Use explicit projections and parameterized ContentResolver selection arguments. Never concatenate user-provided text into SQL; run off the main thread, cancel obsolete queries and paginate results.
+- Initial recommendation: do not add a duplicate search index/database for basic metadata search. AppSearch LocalStorage can be evaluated only if later device benchmarks justify it; no AppSearch/Room dependency is approved now.
+- Search history is not persisted by default; query text and filenames must not be logged or transmitted.
+- Sources: https://developer.android.com/reference/android/content/ContentResolver ; https://developer.android.com/reference/android/provider/MediaStore.MediaColumns ; https://developer.android.com/develop/ui/views/search/appsearch ; https://developer.android.com/training/data-storage/shared/media
+- Status: Research only. CAND-004 remains Pending; no UI, permission, dependency, index, database or app code approved.
+- Research document: [Offline Local Search](research/LOCAL_SEARCH.md).
