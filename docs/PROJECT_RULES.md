@@ -116,6 +116,7 @@ Phase 1 = requirements only; Phase 2 = UX; Phase 3 = architecture; Phase 4 = imp
 9. CAND-006 remains Pending. Any optional PIN/biometric lock is a separate security decision; real encrypted storage belongs to CAND-007.
 
 ## O. Private Vault security and recovery
+Follow [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md) and keep CAND-007 Pending until explicit user sign-off.
 1. CAND-007 is separate from CAND-006 Hidden Album. A visibility marker or hidden folder is not a secure vault.
 2. If approved, encrypt media bytes and all sensitive metadata, manifests, thumbnails and previews with authenticated encryption. Do not rely on Android filesystem encryption alone.
 3. Use Android Keystore-protected non-exportable keys and system BiometricPrompt/device-credential authentication. Never store PINs, patterns, passwords or biometric templates; never hard-code keys.
