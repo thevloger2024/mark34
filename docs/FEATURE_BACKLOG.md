@@ -9,7 +9,7 @@
 | CAND-003 | Local Favourites and configurable sort orders for timeline/albums/favourites | Gallery apps | Pending; local persistence, sort menu/defaults and per-view preference policy open |
 | CAND-004 | Offline metadata search: filename/title, photo/video type, capture/added/modified date, folder, size, dimensions/resolution and video duration | Gallery apps | Pending; query semantics, filters, history policy and large-library performance open |
 | CAND-005 | Local duplicate and near-duplicate detection for photos/videos: exact SHA-256 plus optional perceptual-hash review | Gallery apps | Pending; exact-vs-visual confidence, video frame scope, scan cache, false-positive threshold and review-only UX open |
-| CAND-006 | In-app hidden album: hide selected items from Leaf Gallery's normal views; hiding alone is not encryption/security | Samsung, Apple, Xiaomi | Pending; visibility-only behaviour must be clearly labelled |
+| CAND-006 | In-app Hidden Album: app-local per-item visibility markers exclude selected media from all normal Leaf Gallery surfaces without changing originals | Gallery apps | Pending; clear non-security disclosure, identity/reconciliation, backup exclusion, batch/undo and stale-item policy open |
 | CAND-007 | Private Vault: encrypted app-private photo/video storage, Android Keystore-protected key and system biometric/device-credential authentication | Samsung | Pending; recovery, copy/move and threat model must be approved |
 | CAND-008 | Built-in Recently Deleted: local trash, restore, expiry visibility and separately protected permanent delete for photos/videos | Gallery apps | Pending; use MediaStore system trash where supported, researched app-local fallback only after platform/retention approval |
 | CAND-009 | Move, copy, rename, share and delete | Gallery apps | Pending |
@@ -73,6 +73,15 @@ CAND-008 now covers accidental-deletion protection, local offline recovery and a
 - Scanning should be user-initiated, cancellable and local. Never auto-delete/move/overwrite media; any later deletion follows separately approved CAND-008/CAND-009 workflows.
 - No AI API, third-party hash library, model, database, OpenCV or native code is approved. See [Duplicate Detection research](research/DUPLICATE_DETECTION.md).
 - CAND-005 remains Pending; scan scope, cache and UI are not approved.
+
+## Hidden Album discovery (2026-12-17)
+
+- **CAND-006:** Proposed app-local visibility-only markers. Hidden items leave ordinary Leaf Gallery timeline/albums/search/favourites/duplicates/memories/categories/widgets and appear in a separate Hidden Album view.
+- Originals remain in shared storage and unchanged. This is not encryption, password/biometric protection or a secure vault; other gallery apps, file managers and apps with media access may still see the media.
+- Do not use `.nomedia` for per-item hiding because Android's marker affects the containing directory and subdirectories for the media scanner. Do not misuse MediaStore IS_PENDING or IS_TRASHED as hide flags.
+- Keep only minimal hidden-item metadata in app-private local storage, excluded from cloud backup; no database/dependency is approved. App uninstall can remove the hidden-state index while originals remain.
+- Hide state must be consistently filtered from all normal Leaf Gallery surfaces and be reconciled against current permissions/media identity. See [Hidden Album research](research/HIDDEN_ALBUM.md).
+- CAND-006 remains Pending; no app lock, permission, UI, storage dependency or implementation is approved.
 
 ## Required approval filter
 
