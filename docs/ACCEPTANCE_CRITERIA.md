@@ -47,7 +47,20 @@ Dual online/offline operation is now a confirmed product direction, but exact on
 - Confirm offline operation and zero network transfer.
 - Status: NOT RUN; exact threat model and recovery policy must be approved before implementation.
 
-## 6. Permission scenario matrix
+## 6. Recently Deleted candidate verification (CAND-008; Pending)
+
+- On Android 11+, verify trash uses the MediaStore user confirmation request; cancellation/denial leaves the item in its prior state.
+- Verify the ordinary gallery query excludes trashed media and Recently Deleted uses the correct MATCH_ONLY query and only the intended items.
+- Verify Restore reverses the trash state and the item returns to the expected folder/location where supported.
+- Read actual DATE_EXPIRES per item and display it honestly; never hard-code an exact 30-day guarantee. Test missing/expired/unavailable items.
+- Verify permanent deletion is clearly separate from trash/restore, requires an in-app irreversible-action confirmation, and then uses the Android system delete confirmation for shared media.
+- Verify Empty Bin is a distinct user-confirmed action, never an automatic low-storage operation.
+- On pre-API 30 fallback, verify the app-private copy is completely written and checksum/read-back validated before any original deletion request. On failure, low storage or declined permission, preserve the original.
+- Test duplicate filenames, source moved externally, storage removal, permissions revoked, process death, restore conflict and app uninstall/data-loss disclosure.
+- Confirm all flows work offline with zero media upload.
+- Status: NOT RUN; exact retention policy, Android support range and fallback approval remain open.
+
+## 7. Permission scenario matrix
 
 | Scenario | Expected result |
 |---|---|
@@ -59,13 +72,13 @@ Dual online/offline operation is now a confirmed product direction, but exact on
 | Item becomes unavailable | Remove stale item or show clear unavailable state. |
 | Empty library | Clear empty state; no crash. |
 
-## 7. Video editor candidate verification (CAND-013; Pending)
+## 8. Video editor candidate verification (CAND-013; Pending)
 
 For any approved local video editor, run every edit/export with network disabled. Compare editor preview with the exported file. Test trim boundaries, crop/rotation metadata, resize/resolution, text/image overlays, filters, audio removal/processing, format conversion, progress, cancellation, failures, low storage, low memory, process interruption, battery/thermal load and codec/HDR support. Verify output on more than one player and confirm the original source file remains unchanged.
 
 Do not rely on MP4 edit-list trimming as secure deletion of excluded frames: test whether other players honour the edit list or expose pre-roll content. Speed-change export, split/join and multi-track music mix are NOT assumed supported until validated. All checks remain NOT RUN until a specific editor scope is approved and implementation exists.
 
-## 8. Requested image-tool verification (not yet approved for implementation)
+## 9. Requested image-tool verification (not yet approved for implementation)
 
 For background removal, test small and high-quality model candidates on the target handset; inspect hair/fur/fine edges, transparent subjects, multiple objects, complex backgrounds, latency, cold load, peak RAM, GPU fallback, cancellation, thermal behaviour and saved alpha output. Verify processing in airplane mode after any approved model asset is present locally.
 
@@ -73,7 +86,7 @@ For image enhancement, separate basic local adjustments from model-based low-lig
 
 For any optional model download, verify explicit user action, exact file size, checksum, licence, interrupted-download recovery, low-storage handling and offline use after download. These checks are NOT RUN until an exact feature/model is approved and implemented.
 
-## 9. Release evidence checklist
+## 10. Release evidence checklist
 
 - [ ] Supported Android/device matrix.
 - [ ] Clean-install permission tests.
@@ -88,6 +101,6 @@ For any optional model download, verify explicit user action, exact file size, c
 - [ ] APK/AAB hash and measured sizes.
 - [ ] Physical-device installation and smoke-test.
 
-## 10. Current execution status
+## 11. Current execution status
 
 No Android source tree or release artifact exists in the inspected repository. Therefore every runtime/build criterion is **NOT RUN**, not PASS. This is a verification plan, not proof that the app has already passed.
