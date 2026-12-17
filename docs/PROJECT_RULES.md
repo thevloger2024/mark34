@@ -114,3 +114,16 @@ Phase 1 = requirements only; Phase 2 = UX; Phase 3 = architecture; Phase 4 = imp
 7. Validate media identity and current permissions before applying a marker. A stale ID/URI must never hide an unrelated item; inaccessible content and cached thumbnails must not be exposed.
 8. A failed hide/unhide metadata write must not be reported as success and must leave source media untouched.
 9. CAND-006 remains Pending. Any optional PIN/biometric lock is a separate security decision; real encrypted storage belongs to CAND-007.
+
+## O. Private Vault security and recovery
+1. CAND-007 is separate from CAND-006 Hidden Album. A visibility marker or hidden folder is not a secure vault.
+2. If approved, encrypt media bytes and all sensitive metadata, manifests, thumbnails and previews with authenticated encryption. Do not rely on Android filesystem encryption alone.
+3. Use Android Keystore-protected non-exportable keys and system BiometricPrompt/device-credential authentication. Never store PINs, patterns, passwords or biometric templates; never hard-code keys.
+4. Test API 28/29 and API 30+ authenticator combinations. Do not assume StrongBox/hardware-backed Keystore exists on every device; inspect actual security level and do not silently downgrade the security claim.
+5. Key invalidation, biometric enrollment, secure-lock-screen changes, app uninstall/data clear and device migration must fail closed. Never create a new key and show an empty vault while old ciphertext remains.
+6. Use authenticated streaming for large files; never load entire videos into RAM or invent a custom chunk/nonce format without security review. No plaintext cache/temp/thumbnail/log/notification leaks.
+7. Vault files, metadata, keysets and temporary exports must be excluded from both cloud backup and device-to-device transfer unless a separately approved, user-held encrypted recovery export is selected. allowBackup=false alone is not sufficient evidence on every OEM.
+8. Preserve original shared media by default. Any future source removal requires explicit confirmation after authenticated integrity/read-back verification and approved system deletion flow; never claim forensic secure overwrite.
+9. Never promise recovery if the Keystore key or user-held export passphrase is lost. No account/server reset, cloud backup or remote recovery.
+10. No crypto/biometric/database/streaming dependency, manifest change, permission, key format, model or app source code is approved before Phase 1 sign-off and Phase 3 architecture review.
+11. CAND-007 remains Pending until threat model, minSdk, authenticator matrix, hardware fallback, key lifecycle, backup/D2D policy, recovery export, original handling and acceptance tests are approved.
