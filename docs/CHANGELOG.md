@@ -1,3 +1,15 @@
+## 2026-12-17 — Timeline, Albums/Folders, Favourites and Sorting research
+
+- **Actor:** ChatGPT (GitHub-connected documentation workflow).
+- **Repository:** thevloger2024/mark34, branch main.
+- **Feature discovery:** CAND-001 (timeline), CAND-002 (albums/folders) and CAND-003 (favourites/sorting) remain Pending; research is not first-release approval.
+- **Research added:** docs/research/ALBUMS_TIMELINE_SORTING.md covering MediaStore Images/Video query strategy, DATE_TAKEN vs DATE_ADDED/DATE_MODIFIED units, RELATIVE_PATH + volume-aware folder grouping, selected/partial-access handling, structured sorting, local favourites and acceptance checklist.
+- **Updated:** feature backlog, feasibility, product requirements, acceptance criteria, master plan, Phase 1 plan, decisions (D-022), file tree, plan tree, project rules, README, Android media access notes, AI Studio master context and this changelog.
+- **Key safeguards:** do not depend on MediaStore.Files for other apps' full media library under scoped storage; never use folder display name as the unique folder key; never construct raw filesystem paths from RELATIVE_PATH; display only currently accessible media; favourite markers do not modify originals or sync to a server.
+- **Implementation scope:** Documentation/research only. No Android source, manifest, permission, Gradle, dependency, database, signing, deployment or workflow changed.
+- **Build/lint/tests:** NOT RUN — no Android application source/build exists. CAND-001/002/003 remain Pending.
+- **Status:** Preliminary technical discovery complete; home view, grouping, sort defaults, folder hierarchy, favourite persistence and first-release approval remain open.
+
 # MARK 34 — Change Log
 
 All dates use ISO format; latest entry first.
