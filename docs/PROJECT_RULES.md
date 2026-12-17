@@ -81,3 +81,13 @@ Phase 1 = requirements only; Phase 2 = UX; Phase 3 = architecture; Phase 4 = imp
 5. Favourites are app-local metadata only and must never alter, relocate or upload the original media. Reconcile stale/moved/inaccessible items safely.
 6. Keep sorting deterministic when values tie; query and thumbnail work must not block the UI. No new database/dependency until architecture review.
 7. CAND-001, CAND-002 and CAND-003 remain Pending until the user approves exact behaviour and acceptance criteria.
+
+## L. Offline local search privacy
+1. CAND-004 is metadata-only unless the user separately approves another search modality; search must work offline.
+2. Query only media currently accessible through the active MediaStore permission state. Never let a cached index reveal media after selected/partial permission changes or revocation.
+3. Use explicit projections and parameterized ContentResolver selection arguments. Never concatenate user-entered search text into SQL.
+4. Run search off the main thread, cancel stale queries, paginate results and avoid decoding full-resolution media for metadata matching.
+5. Never log or transmit search text, filenames, folder paths or media metadata. Do not persist search history by default.
+6. Do not add AppSearch, Room, SQLite or another index/database without measured need and an approved Phase 3 architecture decision. If AppSearch is evaluated for private gallery metadata, review storage/visibility and prefer app-specific LocalStorage.
+7. OCR, object/person/face/semantic search, GPS search and audio transcription are outside CAND-004 and require separate permission/model/privacy/size review. No AI API from any provider is ever permitted.
+8. CAND-004 remains Pending until exact fields, matching behaviour, filters, history policy and acceptance criteria are approved.
