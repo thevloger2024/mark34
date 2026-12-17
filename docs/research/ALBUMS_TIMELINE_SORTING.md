@@ -18,6 +18,8 @@ All data remains on the phone. The feature must not use an account, cloud index,
 - Query only columns needed for each screen: row ID, display name, MIME type, size, capture/add/modified timestamps, dimensions, duration where relevant, and folder/bucket metadata where available. Use the resulting content URI to open media.
 - Never build a filesystem path by concatenating `RELATIVE_PATH`; Android says this column is for organisational display/grouping. Use `ContentResolver` URI/file-descriptor APIs to read media.
 - Re-check access and query the current visible collection on app resume. With Android 14+ selected-media access, a user's permission may cover only some photos/videos and may change in Settings. A cached full-library list must not be treated as authoritative.
+- Treat cached MediaStore metadata as a performance aid, never as the source of truth for visible access. At process startup, compare the stored MediaStore `getVersion()` with the current version; if it changed, perform a full rescan/reconciliation. Android documents that ordinary app-side inserts do not necessarily change this version.
+- Where the runtime exposes MediaStore generation APIs (R Extensions 1+), `getGeneration()` plus `GENERATION_ADDED` / `GENERATION_MODIFIED` can support incremental change detection. Check version first; if the version changed, assume generation values reset and full-sync. This is an optional optimization, not a minimum-SDK requirement.
 
 ## 3. Timeline and date grouping — CAND-001
 
@@ -53,6 +55,7 @@ Two related but different groupings should be kept clear:
 - Album counts, thumbnails and contents must be computed only from currently accessible media. A partial-permission state must not imply that the album's count is the entire device count.
 - Keep virtual collections such as Favourites separate from actual folders. Do not create or move folders just to make virtual albums.
 - The MediaStore index may not represent empty folders. Folder browsing should be based on visible indexed media unless a separately approved SAF workflow is introduced.
+- Do not promise that a normal photo/video permission exposes every file in `Downloads`. Accessing another app's item in `MediaStore.Downloads` requires the user-mediated Storage Access Framework flow; include Downloads as a curated album only if that separate document-access UX is approved.
 - Album cover selection (most recent item vs user-selected cover), folder hiding/exclusion, recursive subfolder rules and virtual albums beyond Favourites remain open.
 
 ## 5. Favourites and sorting — CAND-003
@@ -87,6 +90,8 @@ A proposed behaviour is to remember the last selected sort for each main view (T
 - Run MediaStore queries off the main/UI thread; close cursors promptly.
 - Project only needed metadata, paginate large libraries, and load thumbnails lazily rather than decoding every full-size image into memory.
 - Merge image/video results with the same normalised model and units before timeline grouping.
+- A `ContentObserver` on the relevant MediaStore collection URI can signal that the library may have changed; debounce/coalesce notifications and schedule a fresh permission-aware query rather than trusting a notification as a complete change record.
+- At process startup, use `MediaStore.getVersion()` to detect substantial index resets and trigger a full reconciliation when it differs from the last synced version. For supported R Extensions 1+ runtimes, generation values can optionally identify added/modified records after confirming the version is unchanged.
 - Refresh after permission changes, app resume, media move/rename/delete, volume attach/eject and relevant write/restore actions.
 - Do not persist a long-lived assumption that the user's media access is unchanged. Permission revocation or selected-media reselection must remove inaccessible items from visible results and album counts.
 - Test duplicate names across folders/volumes, missing dates, invalid dates, equal sort keys, large libraries, slow storage, removable storage and rapid media changes.
@@ -125,6 +130,9 @@ These remain questions for later approval; none is silently decided here:
 3. Access media files from shared storage — Images/Video collections, scoped storage and MediaStore.Files limitations: https://developer.android.com/training/data-storage/shared/media
 4. ContentResolver — structured sort columns and sort direction: https://developer.android.com/reference/android/content/ContentResolver
 5. Android 14 selected/partial photo and video access: https://developer.android.com/about/versions/14/changes/partial-photo-video-access
+6. MediaStore version and generation-based change detection: https://developer.android.com/training/data-storage/shared/media and https://developer.android.com/reference/android/provider/MediaStore
+7. ContentResolver ContentObserver registration: https://developer.android.com/reference/android/content/ContentResolver
+8. Accessing another app's Downloads items with SAF: https://developer.android.com/training/data-storage/shared/media
 
 ---
 **Conclusion:** Android provides a viable, offline, dependency-light foundation for all three candidates. CAND-001, CAND-002 and CAND-003 remain Pending. No first-release priority, UI layout, permission change, library, database or Android source code was approved or added by this research.
