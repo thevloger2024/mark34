@@ -25,7 +25,9 @@ A lightweight Android gallery that browses and manages photos/videos already sto
 10. User requested built-in image enhancement and background removal, preferably offline. Exact behaviour and model choice are pending.
 11. On-device ML requires licence, package size, RAM/CPU/GPU, battery, device compatibility and offline verification before selection.
 12. Keep size minimal: few dependencies, assets, fonts and native binaries.
-13. No Rust, C, C++, JNI or NDK in the AI Studio first-release project.
+13. User-approved visual direction is a Liquid Glass-inspired native Android UI: translucent layered surfaces, subtle blur, accessible contrast and a performant tint/gradient fallback.
+14. Private Vault / hidden media / biometric lock is a research candidate only. Do not implement until the threat model, encryption, key recovery, authentication fallback and file lifecycle are explicitly approved.
+15. No Rust, C, C++, JNI or NDK in the AI Studio first-release project.
 
 ## AI Studio distinction
 AI Studio may use its own model to generate code during development. This does not authorize the finished app to call any AI API or send personal media to any AI provider.
@@ -38,6 +40,8 @@ AI Studio may use its own model to generate code during development. This does n
 - Ask only permissions needed by approved features.
 - Do not request broad all-files access for a normal gallery.
 - Prefer OS/platform capabilities over third-party dependencies.
+- UI implementation must follow docs/decisions/UI_DESIGN_SYSTEM.md, including blur fallback and accessibility requirements.
+- Any approved vault must follow docs/research/PRIVATE_VAULT_SECURITY.md; never treat a hidden folder as encryption.
 
 ## Scope/workflow
 - Implement only features the user explicitly approved and MARK 34 docs record.
