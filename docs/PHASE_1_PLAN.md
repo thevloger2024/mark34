@@ -103,6 +103,7 @@ Topics are resolved incrementally, not through a compulsory questionnaire.
 - [ ] CAND-002 folder-vs-bucket model, nested folders, virtual albums and multi-volume collision handling approved.
 - [ ] CAND-003 favourite persistence/stale-item policy, sort choices/defaults and per-view preference behaviour approved.
 - [ ] CAND-004 metadata-search fields, matching/filter behaviour, history policy, permission scope and performance criteria approved.
+- [ ] CAND-005 exact-vs-visual scope, false-positive tolerance, video frame analysis, scan/cache lifecycle and review-only UX approved.
 - [ ] Liquid Glass screens pass contrast, accessibility, blur-fallback and performance review in Phase 2.
 - [ ] P0/P1/P2/out-of-scope approved.
 - [ ] Open risks and compatibility decisions visible.
