@@ -80,7 +80,7 @@ The baseline is drafted in [Acceptance Criteria & Verification Matrix](ACCEPTANC
 
 ## 6. Open discovery topics
 
-Timeline/albums/sorting research is documented but product decisions remain open: home view, day/month grouping, nested-folder hierarchy, virtual albums, sort choices/defaults and per-view persistence; search; file actions; photo/video editing (including exact video editor controls); Private Vault and hidden-album separation; vault authentication/recovery/threat model; Recently Deleted source scope, retention and permanent-delete protection; exact online-only features; Liquid Glass screen design; background-removal quality/model size; enhancement operations/model size; model delivery; Android support matrix; Play distribution and permission declaration; measured APK size target.
+Timeline/albums/sorting research is documented but product decisions remain open: home view, day/month grouping, nested-folder hierarchy, virtual albums, sort choices/defaults and per-view persistence. CAND-004 offline metadata search is now researched; its entry point, searchable fields/matching modes, filters, search-history policy and performance target remain open. See [Offline Local Search research](research/LOCAL_SEARCH.md). Other topics include file actions; photo/video editing (including exact video editor controls); Private Vault and hidden-album separation; vault authentication/recovery/threat model; Recently Deleted source scope, retention and permanent-delete protection; exact online-only features; Liquid Glass screen design; background-removal quality/model size; enhancement operations/model size; model delivery; Android support matrix; Play distribution and permission declaration; measured APK size target.
 
 Topics are resolved incrementally, not through a compulsory questionnaire.
 
@@ -102,6 +102,7 @@ Topics are resolved incrementally, not through a compulsory questionnaire.
 - [ ] CAND-001 timeline date precedence/grouping and missing-date/timezone behaviour approved.
 - [ ] CAND-002 folder-vs-bucket model, nested folders, virtual albums and multi-volume collision handling approved.
 - [ ] CAND-003 favourite persistence/stale-item policy, sort choices/defaults and per-view preference behaviour approved.
+- [ ] CAND-004 metadata-search fields, matching/filter behaviour, history policy, permission scope and performance criteria approved.
 - [ ] Liquid Glass screens pass contrast, accessibility, blur-fallback and performance review in Phase 2.
 - [ ] P0/P1/P2/out-of-scope approved.
 - [ ] Open risks and compatibility decisions visible.
@@ -124,6 +125,7 @@ After sign-off, Phase 2 designs navigation, screens, user flows, wireframes, acc
 - [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md)
 - [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md)
 - [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md)
+- [Offline Local Search research](research/LOCAL_SEARCH.md)
 - [Liquid Glass UI design system](decisions/UI_DESIGN_SYSTEM.md)
 - [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
 - [Google AI Studio prompts](../prompts/README.md)
