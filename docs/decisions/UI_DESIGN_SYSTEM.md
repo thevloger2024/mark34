@@ -46,7 +46,11 @@ This is a design direction, not a requirement to copy another platform's exact U
 - Verify fallback when Android/window blur is disabled or unsupported.
 - No runtime code or rendering performance is claimed as verified yet.
 
-## 5. Phase gate
+## 5. Destructive-action presentation
+
+Recently Deleted, Restore and Permanent Delete actions must be visually distinct. Use Liquid Glass surfaces for layout only; irreversible actions require readable high-contrast labels, clear item counts, explicit cannot-undo messaging and separate confirmation. Do not use blur, glow or translucency to obscure destructive-action meaning.
+
+## 6. Phase gate
 
 Liquid Glass visual direction is confirmed by the user. Detailed tokens (surface opacity, blur radius, corner radii, borders, elevation), navigation, screen layouts, motion durations and accessibility variants are designed and reviewed in Phase 2 before implementation.
 
