@@ -91,3 +91,8 @@ Google's Android announcement of 19 May 2026 describes ZIP download or direct Gi
 ## Repository identity audit
 
 GitHub returned the same repository ID (**1497761562**) for earlier `mark32` and later `mark34` lookups; the original README was `# mark32`. This repository is documented as MARK 34 / Leaf Gallery under the user's current instruction. Do not import MARK 32 code or requirements.
+
+
+## Mandatory contributor and change-control rules
+
+Before any work, read [MARK-UNIVERSAL-CHANGE-CONTROL.md](../MARK-UNIVERSAL-CHANGE-CONTROL.md), [AGENTS.md](../AGENTS.md), [PROJECT_SAFETY_RULES.md](../PROJECT_SAFETY_RULES.md), [Project Rules](PROJECT_RULES.md) and the [Master Plan](MASTER_PLAN.md). The single canonical append-only history for all MARK 34 changes is [docs/CHANGELOG.md](CHANGELOG.md). Related changes must be batched into one PR per coherent repository/work batch; reuse an open matching PR rather than creating PRs per file/tiny change.

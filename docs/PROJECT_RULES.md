@@ -142,3 +142,8 @@ Follow [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md) and
 10. Do not add MANAGE_MEDIA, MANAGE_EXTERNAL_STORAGE, new manifest provider/permission, dependency, database or app code solely for CAND-009 during Phase 1. No feature is approved by this research.
 
 See [File Operations research](research/FILE_OPERATIONS.md). CAND-009 remains Pending; implementation requires Phase 1 scope approval and Phase 3 architecture review.
+
+
+## Universal change-control adoption — 2026-12-19
+
+All MARK 34 contributors must follow root `MARK-UNIVERSAL-CHANGE-CONTROL.md`. The existing `docs/CHANGELOG.md` remains the single active append-only audit register for every requirement, plan, backlog, decision, source/UI, permission, test, configuration, release and deployment change. Each batch records requester/actor/IST time, reason, before/after behavior, affected page/feature, exact files, PASS/FAIL/NOT RUN checks, branch/commit/PR, deployment status, approvals, rollback and remaining risks. Related files, plan updates, tests and the log entry are grouped in one coherent PR; reuse a matching open PR. A PR cannot span separate repositories. Project-specific privacy, no-AI-API, offline, permission and release rules remain stricter and binding.
