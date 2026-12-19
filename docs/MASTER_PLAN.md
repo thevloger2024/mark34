@@ -122,3 +122,8 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 ## 5. Reporting
 
 Report changed files/commit, dependency/manifest changes, no-AI-API/network audit, build/lint/tests, measured size and limitations. Never state a planned task is complete.
+
+
+## 6. Universal change-control and consolidated PR rule — 2026-12-19
+
+Follow root `MARK-UNIVERSAL-CHANGE-CONTROL.md` for every MARK 34 requirement, plan/backlog/decision, source/UI, media permission, file operation, test, dependency, build, configuration, signing, release and deployment change. The existing `docs/CHANGELOG.md` remains the sole active append-only audit register. Each coherent batch records requester/actor/IST time, reason, before/after behavior, affected feature/screen, exact files, PASS/FAIL/NOT RUN checks, branch/commit/PR, deployment/artifact status, approval, rollback and remaining risks. Related implementation, plan, acceptance tests and log entry must be grouped in one PR; reuse a matching open PR. Do not open PRs per file or tiny fix. A single GitHub PR cannot span independent repositories. Preserve pending first-release approvals, offline/no-network-by-default, no AI API, no login/cloud backup/upload and native Android safety gates.

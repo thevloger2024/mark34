@@ -151,3 +151,21 @@ All dates use ISO format; latest entry first.
 - Recorded no AI API of any provider, no keys, no remote AI, no cloud backup/upload, local/offline features and minimum practical app size.
 - Prepared file tree, plan tree, prompt tree, feasibility matrix, technology assessment, Android media permission research and AI Studio prompt library.
 - Build/lint/tests NOT RUN because this was planning/research only.
+
+
+## MARK34-20261219-01 — 2026-12-19 22:17:56 IST — Adopt universal change-control and PR batching
+
+- **Requester / approval:** Project owner requested mandatory common change audit and PR batching across all MARK projects; policy-only approval.
+- **Actor:** ChatGPT (GPT-6), GitHub-connected documentation workflow.
+- **Status:** IMPLEMENTED on `docs/universal-change-control`; review/merge PENDING.
+- **Reason / plan / acceptance:** Track every plan, idea, feature, source, permission, test, configuration, build, release and deployment change in one complete audit register, and reduce PR repetition by grouping related work.
+- **Before → after / user-visible impact:** Leaf Gallery already had detailed product rules and `docs/CHANGELOG.md`. Root contributor and safety rules are now added and the existing project rules/readme/changelog/master plan refer to a universal mandatory schema. App behavior remains unchanged.
+- **Affected app / routes:** Documentation/governance only; no Android screen, media permission or file workflow changed.
+- **Exact files:** Added `MARK-UNIVERSAL-CHANGE-CONTROL.md`, `AGENTS.md`, `PROJECT_SAFETY_RULES.md`; modified `README.md`, `docs/PROJECT_RULES.md`, `docs/MASTER_PLAN.md` and this `docs/CHANGELOG.md`. Deleted: NONE.
+- **Protected-workflow impact:** No Kotlin/Compose source, manifest, permission, Gradle, dependency, media access, database, network, AI API, signing, APK/AAB or release workflow changed.
+- **Git:** Branch `docs/universal-change-control`; one consolidated governance commit; PR PENDING.
+- **Checks:** README, master plan, project rules and canonical changelog inspected — PASS. Gradle/lint/unit/UI/offline/permission/device tests NOT RUN (documentation-only; app/runtime changes not made).
+- **Deployment:** App/site impact NONE; Android build/release/deployment NOT RUN.
+- **Owner approval:** Owner approved the universal governance rule; no feature, permission, signing or release was approved.
+- **Rollback:** Revert the documentation-only batch; no app binary or user media changed.
+- **Remaining risks:** Review and merge the one consolidated MARK 34 policy PR. Continue to require owner approval for each pending Phase 1 feature.
