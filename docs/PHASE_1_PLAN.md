@@ -55,14 +55,20 @@ Record every idea in `FEATURE_BACKLOG.md` with a CAND ID and Pending status. Com
 For each feature record purpose, entry point, steps, controls, media scope, file changes, undo/recovery, failure states, permissions, offline feasibility, dependency/model size, privacy and acceptance criteria.
 
 ### P1.4 — Define Android media access
-Resolve full/selected/partial access, denial, reselection, revocation, resume, media types/folders and Android support range. For a full gallery, use MediaStore/ContentResolver with the proper permission model. For a selected-media-only experience, evaluate Android Photo Picker.
+Keep PH1-D01 (full gallery vs selected-only), PH1-D02 (minSdk/device matrix) and PH1-D12 (distribution) open until the product scope is clear. A full gallery uses MediaStore/ContentResolver with the Android-version-specific read permissions; a selected-only workflow should use Android Photo Picker and must not promise a persistent full-library inventory.
 
-**Google Play note:** `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO` are restricted permissions. A gallery app requesting broad access may need a Play Console declaration explaining why Photo Picker is insufficient. Do not use `MANAGE_EXTERNAL_STORAGE` for a normal gallery.
+The updated [Android media access research](research/ANDROID_MEDIA_ACCESS.md) records API 33 granular image/video permissions, API 34+ Selected Photos Access and `READ_MEDIA_VISUAL_USER_SELECTED`, Android 16 / API 36 app-owned-media deselection behaviour, lifecycle/reselection handling, SAF boundaries and Google Play photo/video permission policy. It also separates `minSdk`, `targetSdk` and `compileSdk`.
+
+**Google Play note checked 2026-12-26:** New apps and app updates submitted to Google Play must target Android 16 / API 36 or higher from 2026-08-31. This is a Play submission target-API rule, not the minimum Android version the app can support. Apps requesting `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO` for API 33+ must justify why Photo Picker is insufficient and complete the required Play declaration. Do not use `MANAGE_EXTERNAL_STORAGE` for a normal gallery. Re-check both policies before submission.
 
 ### P1.5 — Local feasibility and size
 Assess each candidate against [Feature Feasibility](FEATURE_FEASIBILITY.md). Identify platform APIs, libraries, licences, network behaviour, binary size, model size, RAM, CPU/GPU, battery and supported devices. Stop anything requiring an AI API.
 
 CAND-009 file actions have been researched in [File Operations](research/FILE_OPERATIONS.md): distinguish MediaStore-owned and other-app-owned items, require user consent where needed, check SAF provider capabilities, stream and preserve copies, never silently emulate unsupported Move with copy+delete, share through content URIs, and route trash/permanent deletion through CAND-008. Exact media/destination scope and UX remain open.
+
+Cross-cutting local gallery performance has now been researched in [Local Gallery Performance](research/LOCAL_GALLERY_PERFORMANCE.md): bounded/cancellable MediaStore queries, API-aware thumbnail loading, limited bitmap concurrency/cache invalidation, Compose stable keys and foreground-only Media3 player lifecycle. The document is a Phase 1 technical proposal; no image loader, paging/database dependency, Media3 module or background service is approved.
+
+CAND-012 conventional photo editing now has a separate [Photo Editing Pipeline](research/PHOTO_EDITING_PIPELINE.md) study. The platform-first route uses Bitmap/Canvas/Matrix/ColorMatrix with preview-sized decode, worker-thread export and new-copy MediaStore publication. It is explicitly separate from CAND-021 segmentation and CAND-022 model-based enhancement; the backlog wording overlap between CAND-012 and CAND-022 is recorded for later resolution. No API, image library, control, format or metadata policy is approved.
 
 ### P1.6 — Prioritize
 - P0: essential first release.
@@ -82,7 +88,7 @@ The baseline is drafted in [Acceptance Criteria & Verification Matrix](ACCEPTANC
 
 ## 6. Open discovery topics
 
-Timeline/albums/sorting research is documented but product decisions remain open: home view, day/month grouping, nested-folder hierarchy, virtual albums, sort choices/defaults and per-view persistence. CAND-004 offline metadata search is now researched; its entry point, searchable fields/matching modes, filters, search-history policy and performance target remain open. See [Offline Local Search research](research/LOCAL_SEARCH.md). CAND-005 duplicate detection is researched; exact-vs-visual scope, pHash threshold, video frame analysis, cache and review-only behaviour remain open. See [Duplicate Detection research](research/DUPLICATE_DETECTION.md). CAND-006 Hidden Album is researched as app-local visibility-only state; normal-surface filtering, stale-item reconciliation, backup exclusion and clear non-security disclosure remain to be approved. See [Hidden Album research](research/HIDDEN_ALBUM.md). Other topics include CAND-009 file-action decisions (photo/video-only versus general SAF documents, destination roots, collision and extension rules, copy verification, cross-volume move fallback, batch partial-success UX, share metadata/EXIF and hidden/vault sharing policy); photo/video editing (including exact video editor controls); Private Vault and hidden-album separation; CAND-007 crypto/key lifecycle, hardware level, API 28/29 vs 30+ biometric/device-credential compatibility, streaming encryption, backup/D2D exclusion, uninstall loss and recovery export; Recently Deleted source scope, retention and permanent-delete protection; exact online-only features; Liquid Glass screen design; background-removal quality/model size; enhancement operations/model size; model delivery; Android support matrix; Play distribution and permission declaration; measured APK size target.
+Timeline/albums/sorting research is documented but product decisions remain open: home view, day/month grouping, nested-folder hierarchy, virtual albums, sort choices/defaults and per-view persistence. CAND-004 offline metadata search is now researched; its entry point, searchable fields/matching modes, filters, search-history policy and performance target remain open. See [Offline Local Search research](research/LOCAL_SEARCH.md). CAND-005 duplicate detection is researched; exact-vs-visual scope, pHash threshold, video frame analysis, cache and review-only behaviour remain open. CAND-010 full-screen viewer and CAND-011 video player remain Pending; query, thumbnail, Compose and player lifecycle/performance risks are recorded in [Local Gallery Performance research](research/LOCAL_GALLERY_PERFORMANCE.md), while exact viewer controls, playback speed values and background behaviour remain open. CAND-012 manual photo editing is researched separately; control set, aspect ratios, output format, metadata and export behaviour remain open in [Photo Editing Pipeline](research/PHOTO_EDITING_PIPELINE.md). See [Duplicate Detection research](research/DUPLICATE_DETECTION.md). CAND-006 Hidden Album is researched as app-local visibility-only state; normal-surface filtering, stale-item reconciliation, backup exclusion and clear non-security disclosure remain to be approved. See [Hidden Album research](research/HIDDEN_ALBUM.md). Other topics include CAND-009 file-action decisions (photo/video-only versus general SAF documents, destination roots, collision and extension rules, copy verification, cross-volume move fallback, batch partial-success UX, share metadata/EXIF and hidden/vault sharing policy); photo/video editing (including exact video editor controls); Private Vault and hidden-album separation; CAND-007 crypto/key lifecycle, hardware level, API 28/29 vs 30+ biometric/device-credential compatibility, streaming encryption, backup/D2D exclusion, uninstall loss and recovery export; Recently Deleted source scope, retention and permanent-delete protection; exact online-only features; Liquid Glass screen design; background-removal quality/model size; enhancement operations/model size; model delivery; Android support matrix; Play distribution and permission declaration; measured APK size target.
 
 Topics are resolved incrementally, not through a compulsory questionnaire.
 
@@ -96,8 +102,12 @@ The consolidated [Phase 1 Gap Analysis and Proposed First-Release Baseline](PHAS
 - [ ] Confirmed requirements separated from candidates.
 - [ ] P0 features have exact behaviours and acceptance criteria.
 - [x] Draft verification criteria prepared for current confirmed baseline (execution NOT RUN).
+- [ ] Approve CAND-012 manual edit controls, crop/aspect rules, output formats, metadata policy and save-copy UX; resolve overlap with CAND-022.
 - [x] Consolidated Phase 1 gap analysis and proposed release staging prepared for owner review (not an approval).
-- [ ] Media access and permission edge cases defined for selected support range.
+- [x] Refresh Android 13–16 media permission, partial-access/reselection and current Google Play target-API research (documentation only).
+- [x] Research large-library query/paging, thumbnail/memory, Compose lazy-layout and local video-player lifecycle risks (documentation only; runtime checks NOT RUN).
+- [x] Research a non-destructive, platform-first offline photo-editing pipeline for CAND-012 (documentation only; exact controls and runtime checks remain Pending/NOT RUN).
+- [ ] Choose full-gallery vs selected-only access, minSdk/device matrix and distribution route; validate permission edge cases for that approved range.
 - [ ] Play permission strategy recorded if Play distribution is selected.
 - [ ] No-AI-API/no-cloud/offline constraints have measurable checks.
 - [ ] Local feasibility, dependencies and model/size impact documented.
@@ -137,6 +147,8 @@ After sign-off, Phase 2 designs navigation, screens, user flows, wireframes, acc
 - [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md)
 - [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md)
 - [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md)
+- [Local Gallery Performance research](research/LOCAL_GALLERY_PERFORMANCE.md)
+- [Photo Editing Pipeline research](research/PHOTO_EDITING_PIPELINE.md)
 - [Offline Local Search research](research/LOCAL_SEARCH.md)
 - [Duplicate Detection research](research/DUPLICATE_DETECTION.md)
 - [Hidden Album research](research/HIDDEN_ALBUM.md)
