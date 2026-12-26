@@ -196,3 +196,12 @@ Append significant decisions with date, rationale, source and status.
 - Proposed first scope: photos only; video support, filters, ordering, favourite policy, session persistence, batching, minSdk and staging priority remain open owner decisions.
 - No Android code, UI, permission, dependency, database, manifest or network integration is approved. CAND-023 remains Pending; this is not release approval.
 - Research: [Smart Delete swipe triage](research/SMART_DELETE.md); platform: https://developer.android.com/reference/android/provider/MediaStore and https://developer.android.com/training/data-storage/shared/media; interaction examples listed in the research note.
+
+
+## D-030 — Smart Delete owner decision brief (proposal register only)
+
+- 2026-12-26 — The Phase 1 planning continuation created [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md), which organises eleven open first-slice choices as SD-OD-01 through SD-OD-11.
+- Suggested defaults cover photos-only scope, current MediaStore permission scope, no initial filters, newest-first ordering, protected/favourite handling, local session resume, batch queue confirmation, no storage estimate, API 30+ system trash, no SAF-only documents and P2 staging.
+- These are recommendations for owner review, not selected product decisions. No owner acceptance is recorded by this entry. CAND-023 remains Pending; PH1-D13 remains open; Phase 1 remains In Progress.
+- No app source, UI, permission, manifest, dependency, database, background worker, network, AI API, signing, APK/AAB or release workflow is approved or changed.
+- Status: Proposal/documentation register only — owner decision required.
