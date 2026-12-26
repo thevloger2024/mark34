@@ -280,20 +280,41 @@ No Android source tree or release artifact exists in the inspected repository. T
 
 ## 18. Smart Delete candidate verification (CAND-023; Pending)
 
-| Candidate check | Required observable behaviour | Verification method | Status |
-|---|---|---|---|
-| Intentional entry | Smart Delete starts only after an explicit user action; no scheduled/automatic cleanup. | Navigation and background-run audit. | NOT RUN |
-| Eligible media and counts | Only currently accessible photos are shown; partial access is labelled honestly and progress totals match the eligible query. | Full/partial/denied/revoked permission matrix and MediaStore comparison. | NOT RUN |
-| Full-screen presentation | One photo at a time, correct aspect ratio, zoom/details where approved, clear progress and responsive image loading. | Large/small image fixtures, orientation, slow provider and performance tests. | NOT RUN |
-| Right = Keep / Skip | The source file and metadata remain unchanged; decision is recorded locally. | Hash and metadata before/after both swipe and button actions. | NOT RUN |
-| Left = Mark for review | The item is added to a review queue only. No MediaStore trash/delete or file mutation happens on the gesture. | Instrument provider calls; assert no mutation while triaging. | NOT RUN |
-| Undo and accessible controls | Undo reverses the previous decision; visible Keep/Mark buttons and TalkBack route work without gestures. | Gesture boundary, rapid input, TalkBack and touch-target tests. | NOT RUN |
-| Final review | Queue lists all selected items, allows inspect/unmark, displays accurate count and does not call OS deletion before explicit confirmation. | Queue state and provider interaction tests. | NOT RUN |
-| System-confirmed trash | API 30+ invokes the system trash consent only after final review; cancellation/denial preserves media and accurately reports outcome. | Approve/cancel/deny tests and MediaStore state verification. | NOT RUN |
-| Recently Deleted integration | Confirmed items appear in CAND-008 restore flow; actual provider expiry is read where available; no fixed 30-day promise. | Trash/restore tests and DATE_EXPIRES checks. | NOT RUN |
-| Permanent delete exclusion | Smart Delete never invokes permanent-delete request or silently purges items. | Source/API audit and provider instrumentation. | NOT RUN |
-| Unsupported Android fallback | Before API 30, no silent delete occurs; action is unavailable until a CAND-008 fallback is approved and verified. | Pre-API-30 device/emulator test and API-call audit. | NOT RUN |
-| Privacy and offline | No media upload, AI/API call, analytics, ads or telemetry; triage works offline. | Merged manifest/dependency/source review and network-disabled runtime capture. | NOT RUN |
-| Lifecycle and stale media | Permission revocation, media removal/move, process death and storage errors do not target a stale or different item. | Resume/process-death/volume removal/provider-failure tests. | NOT RUN |
+The stable acceptance IDs SD-01 through SD-14 below are the source-of-truth test IDs for CAND-023 and are mirrored by the concise list in [Smart Delete research](research/SMART_DELETE.md). These are planned tests only. All statuses remain NOT RUN.
 
-CAND-023 remains a Phase 1 research candidate. No Android implementation exists in the inspected repository; all runtime/build/device checks are NOT RUN. See [Smart Delete research](research/SMART_DELETE.md).
+| ID | Required observable behaviour | Verification method and required scenarios | Status |
+|---|---|---|---|
+| SD-01 | Smart Delete starts only after an intentional user action. It never launches on a timer, automatically or as a side effect of ordinary browsing. | Navigation audit; cold launch; app resume; notification/background/worker audit. Verify no scheduled cleanup entry point exists. | NOT RUN |
+| SD-02 | Each card shows one currently accessible photo only; the aspect ratio is preserved and the progress/total matches the current eligible query. Partial/selected access is described accurately and never presented as the full device library. | Compare rendered deck/count with MediaStore under full, selected/partial, denied, revoked, empty and mixed-media states. Verify videos and inaccessible URIs never inflate the photo count. | NOT RUN |
+| SD-03 | Right swipe and visible Keep control record Keep/Skip without altering original bytes, metadata, EXIF, location data or provider state. | SHA-256 and metadata comparison before/after gesture and button paths; verify no trash/write/move/rename API is called. Repeat after pause/resume. | NOT RUN |
+| SD-04 | Left swipe and visible Mark for review control only add a local queue decision. No original file or MediaStore state changes during triage. | Instrument MediaStore/provider/file calls during single, rapid, repeated and boundary swipes; assert zero trash/delete/move/rename mutations. | NOT RUN |
+| SD-05 | Undo reverses the most recent accepted decision and restores the intended card/deck state without duplicating or skipping an item. | Test Keep then Undo, Mark then Undo, consecutive Undo limits, rapid swipes, double taps, image-load delay and deck beginning/end. | NOT RUN |
+| SD-06 | The separate review queue lists all pending items, allows opening/inspection and unmarking, and accurately updates the count. No OS removal request is created merely by opening or editing the queue. | Compare queue identity/order/count against the recorded decisions; inspect and unmark each item; exit/reopen according to the owner-approved session policy; instrument OS request creation. | NOT RUN |
+| SD-07 | A distinct in-app confirmation occurs after queue review and before the Android system consent flow. It presents the exact eligible item count and a clear Recently Deleted action. | Test empty queue, one item, many items, user backs out, repeated taps and stale entries. Verify no system request is prepared/launched before the final in-app action. | NOT RUN |
+| SD-08 | On API 30+, eligible items are moved to system trash only through MediaStore.createTrashRequest and Android's user confirmation. Successful results are re-queried and reconciled with CAND-008. | API 30+ tests for valid/invalid/mixed-ownership items, system prompt approval, provider response and re-query; verify actual IS_TRASHED state and restore path. | NOT RUN |
+| SD-09 | Cancellation, denial, unavailable system UI, provider failure and partial outcomes never produce false success or remove unrelated media. | Cancel and deny system prompt; inject SecurityException, missing URI, provider failure and mixed valid/stale queue; compare per-item provider state and queue result. | NOT RUN |
+| SD-10 | Permission changes, selected/partial access changes, stale URIs, external move/delete and storage-volume removal never cause an unintended item to be targeted. | Android 14+ selected-photo reselection/revocation; revoke in Settings; resume app; externally move/delete one item; detach volume; verify every queue URI/identity immediately before commit and skip inaccessible items. | NOT RUN |
+| SD-11 | Hidden Album, Private Vault, inaccessible and already-trashed media are excluded from the ordinary Smart Delete deck and queue by default. | Seed visible, hidden, vault, inaccessible and trashed fixtures; compare deck and queue against eligibility filters; ensure cached thumbnails do not leak excluded items. | NOT RUN |
+| SD-12 | All triage and review actions work offline with no AI/API calls, uploads, analytics, ads, telemetry or network dependency. | Airplane-mode cold start and complete triage/queue flow; inspect merged manifest, dependencies, source/binary and runtime network capture. | NOT RUN |
+| SD-13 | Gestures have equivalent visible controls; TalkBack communicates item position/action/progress without exposing sensitive filenames by default; text scaling, accessible touch targets and reduced-motion behaviour are supported. | TalkBack traversal/action test; keyboard/switch/accessibility semantics where supported; font/display scale; touch target review; reduced-motion setting and contrast review. | NOT RUN |
+| SD-14 | Session exit, process death, orientation change, low storage and app restart recover safely according to the owner-approved persistence policy. If persistence is not approved, no false “resume” promise is shown. | Kill/restart during deck, queue and confirmation; rotate; simulate storage pressure; regrant/revoke access; verify no duplicate decisions and no stale media target. | NOT RUN |
+
+### Owner-decision-dependent design checks (not acceptance until approved)
+
+The following choices are tracked in [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md). Do not treat a proposed default as a selected product requirement. Once the owner accepts/revises a choice, add its exact observable requirement and verification fixture before Phase 2 sign-off.
+
+| Owner decision | Conditional verification to define after approval |
+|---|---|
+| SD-OD-01 Media type | If videos are approved, add playback/thumbnail, duration, codec, resume and video-specific review tests; otherwise verify videos never enter the deck. |
+| SD-OD-02 Library scope | Test exactly the approved MediaStore collection/permission scope and honest full-versus-selected library labels. |
+| SD-OD-03 Filters | If filters are approved, validate each filter against provider metadata and ensure switching filters does not lose or duplicate decisions. |
+| SD-OD-04 Ordering | Test the approved date precedence, stable tie-break and behaviour when timestamps are missing or changed. |
+| SD-OD-05 Favourites/protected groups | Test the explicit include/exclude/warning policy while always enforcing Hidden Album, Vault and inaccessible-media exclusions unless separately approved. |
+| SD-OD-06 Pause/resume | Test the approved persistence lifetime, backup exclusion, process-death recovery and permission revalidation. |
+| SD-OD-07 Queue commit | Test approved single/batch semantics, Android request-size limits, mixed success and per-item result reconciliation. |
+| SD-OD-08 Storage estimate | If enabled, compare displayed estimates with actual provider size semantics and disclose uncertainty; otherwise verify it is absent. |
+| SD-OD-09 Older Android | If a fallback is proposed, require a separate CAND-008 threat/data-loss/storage/uninstall review and copy-integrity tests before enabling removal. |
+| SD-OD-10 SAF scope | If SAF is approved, test provider capability flags, persistable URI grants, permission revocation and source-preserving behaviour. |
+| SD-OD-11 Priority | Trace the approved stage into release scope and ensure implementation remains blocked until all phase gates are satisfied. |
+
+CAND-023 remains a Phase 1 research candidate. No Android implementation exists in the inspected repository; build, lint, unit, UI, permission, offline, destructive-action and device checks are all NOT RUN. See [Smart Delete research](research/SMART_DELETE.md), [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md), and the [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md).
