@@ -66,5 +66,4 @@ MARK 34 — LEAF GALLERY
 
 Phase 1 approval before Phase 2; Phase 2 approval before Phase 3; architecture approval before coding. Phase 4 implements approved FR IDs. Phase 5 supplies evidence against the acceptance criteria. Phase 6 requires physical-device verification and user approval.
 
-Current: Phase 1 research and gap analysis are prepared; PH1-D01 through PH1-D13 and first-release sign-off remain open. The gap-analysis priorities are proposals only.
-Current: Phase 1 research and gap analysis are prepared, including refreshed Android 13–16 media access, local-gallery performance/playback and CAND-012 photo-editing guidance. PH1-D01 through PH1-D12 and first-release sign-off remain open. CAND-010/011/012 and all proposed priorities remain Pending.
+Current: Phase 1 research and gap analysis are prepared, including Android 13–16 media access, local-gallery performance/playback, CAND-012 photo-editing guidance and CAND-023 Smart Delete planning. PH1-D01 through PH1-D13 and first-release sign-off remain open; all priority staging is still a proposal. CAND-010/011/012 and CAND-021/022/023 remain Pending/Requested as recorded in the Feature Backlog.

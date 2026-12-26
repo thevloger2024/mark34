@@ -82,7 +82,7 @@ These are recommended defaults for discussion. They do not change the confirmed 
 
 ## 5. Suggested first-release staging — not approved
 
-This is a conservative proposal to help prioritize the 22 backlog candidates. It does not change any CAND status.
+This is a conservative proposal to help prioritize the 23 backlog candidates. It does not change any CAND status.
 
 ### Proposed P0 — a usable local gallery foundation
 
@@ -130,7 +130,6 @@ If the owner wants a different priority order, the backlog and acceptance criter
 | PH1-D09 | File-operation scope | Select the required actions and destinations individually; retain source-preserving copy and explicit consent | MediaStore/SAF flows |
 | PH1-D10 | Hidden Album versus Private Vault | Keep them separate; Hidden Album is not security; Vault gets a separate threat-model approval | Privacy wording and security architecture |
 | PH1-D11 | Timeline, Albums and Search defaults | Decide home screen, grouping, folder hierarchy, filters, matching and history | Phase 2 screen design |
-| PH1-D12 | Distribution target | Decide Play Store, private APK distribution or both | Permission declarations, signing and release checks |
 | PH1-D13 | Smart Delete scope and safety flow | Review [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md) and explicitly accept/revise SD-OD-01 through SD-OD-11: media type, accessible MediaStore scope, filters, sort order, favourites/protected groups, pause/resume, batch queue commit, storage estimate, API 30+ trash boundary, SAF scope and priority. All recommended defaults remain proposals until the owner decides. | Phase 2 UX, CAND-008 integration and acceptance approval |
 | PH1-D12 | Distribution target | Decide Google Play, private APK distribution or both. For Play new-app/update submissions, current target API is 36+ from 2026-08-31; re-check at submission | Permission declarations, signing and release checks |
 
