@@ -1,3 +1,19 @@
+## MARK34-20261226-05 — 2026-12-26 13:11:11 IST — Smart Delete plan-tree linkage
+
+- **Requester / approval:** Project owner asked to continue Smart Delete planning. Scope: complete the plan-tree navigation reference; no implementation or release approval.
+- **Actor / tool:** ChatGPT (GPT-6), GitHub-connected documentation workflow.
+- **Status:** IMPLEMENTED — documentation-only. CAND-023 remains PENDING.
+- **Reason / plan / acceptance criteria:** Make the Phase 1 plan tree visibly list Smart Delete beside related media-operation research and reflect the current open decision register. Acceptance: CAND-023 appears in the research tree and its status remains Pending.
+- **Before → after / user-visible impact:** Smart Delete was documented in the Master Plan and feature files but absent from the Plan Tree. The tree now exposes the workstream and PH1-D13. No app behaviour changed.
+- **Exact files (added / modified / deleted):** Modified: docs/PLAN_TREE.md and this docs/CHANGELOG.md entry. Added/deleted: NONE.
+- **Protected-workflow/security impact:** No app source, manifest, permission, Gradle, dependency, database, media, network, AI API, signing, APK/AAB or release workflow changed.
+- **Branch / commit / PR / merge SHA:** Branch docs/mark34-smart-delete-plan; existing Draft PR #4 https://github.com/thevloger2024/mark34/pull/4; merge SHA: PENDING.
+- **Checks:** Plan-tree linkage and pending status reviewed — PASS. Build/lint/unit/UI/offline/device tests — NOT RUN (docs-only; no Android source/build).
+- **Deployment:** Production app impact: NONE; deployment: NOT RUN.
+- **Owner approval:** Owner requested planning continuation. CAND-023 implementation and release remain unapproved.
+- **Rollback:** Revert this documentation commit or close/revert Draft PR #4.
+- **Remaining risks / follow-up:** Keep Phase 1 open until PH1-D13 and other owner decisions are resolved.
+
 ## MARK34-20261226-04 — 2026-12-26 13:10:29 IST — Smart Delete source-of-truth and tree consistency
 
 - **Requester / approval:** Project owner asked to continue the Smart Delete work. Scope: consolidate the candidate across all source-of-truth documents and align the research tree; no app implementation, first-release scope or release approval.
