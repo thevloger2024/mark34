@@ -123,7 +123,7 @@ If the owner wants a different priority order, the backlog and acceptance criter
 | PH1-D10 | Hidden Album versus Private Vault | Keep them separate; Hidden Album is not security; Vault gets a separate threat-model approval | Privacy wording and security architecture |
 | PH1-D11 | Timeline, Albums and Search defaults | Decide home screen, grouping, folder hierarchy, filters, matching and history | Phase 2 screen design |
 | PH1-D12 | Distribution target | Decide Play Store, private APK distribution or both | Permission declarations, signing and release checks |
-| PH1-D13 | Smart Delete scope and safety flow | Review photos-only baseline; right = Keep/Skip, left = queue only, Undo, inspect/unmark queue, then Android system-trash consent. Recommend P2 until CAND-008 compatibility is approved; videos, month/screenshot filters and session resume remain owner decisions | Phase 2 UX, CAND-008 integration and acceptance approval |
+| PH1-D13 | Smart Delete scope and safety flow | Review [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md) and explicitly accept/revise SD-OD-01 through SD-OD-11: media type, accessible MediaStore scope, filters, sort order, favourites/protected groups, pause/resume, batch queue commit, storage estimate, API 30+ trash boundary, SAF scope and priority. All recommended defaults remain proposals until the owner decides. | Phase 2 UX, CAND-008 integration and acceptance approval |
 
 The target handset mentioned in the repository research is a test target, not by itself a complete Android compatibility matrix. The minimum supported API and distribution route must still be selected.
 
@@ -139,13 +139,14 @@ Phase 1 can close only after all of the following are true:
 - Vault and Hidden Album have separate, honest security expectations.
 - Each approved first-release feature has a stable requirement ID and testable acceptance criteria.
 - The permissions, privacy, dependency, model-size and rollback risks are recorded.
+- For PH1-D13, the owner explicitly resolves SD-OD-01 through SD-OD-11 in the Smart Delete Owner Decision Brief; a recommendation is not approval.
 - The owner explicitly approves the first-release scope.
 
 A proposal or a completed research document cannot satisfy owner approval. Until the exit conditions are met, Phase 1 remains IN PROGRESS and Phase 2/3/4 must not start.
 
 ## 8. Next work sequence
 
-1. Review this document and accept, reject or revise the proposed release stages and PH1-D01 through PH1-D12.
+1. Review this document and accept, reject or revise the proposed release stages and PH1-D01 through PH1-D13, using the [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md) for SD-OD-01 through SD-OD-11.
 2. Update Product Requirements, Feature Backlog, Decisions and Acceptance Criteria with only the confirmed choices.
 3. Update the Master Plan and mark Phase 1 exit items complete only when evidence/approval exists.
 4. Start Phase 2 UX after explicit Phase 1 approval.
@@ -166,6 +167,7 @@ A proposal or a completed research document cannot satisfy owner approval. Until
 - [Recently Deleted research](research/RECENTLY_DELETED_AND_TRASH.md)
 - [File operations research](research/FILE_OPERATIONS.md)
 - [Smart Delete swipe triage research](research/SMART_DELETE.md)
+- [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md)
 
 ---
 **Completion note:** This document advances Phase 1 planning only. All app/runtime/build checks remain NOT RUN; no feature is approved by this proposal.
