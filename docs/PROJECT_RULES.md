@@ -144,17 +144,6 @@ Follow [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md) and
 See [File Operations research](research/FILE_OPERATIONS.md). CAND-009 remains Pending; implementation requires Phase 1 scope approval and Phase 3 architecture review.
 
 
-## Q. Smart Delete swipe triage (CAND-023; Pending)
-
-1. Follow [Smart Delete research](research/SMART_DELETE.md). CAND-023 is research-only and must remain Pending until exact scope, acceptance criteria and phase approvals are complete.
-2. Smart Delete is a user-initiated page. Query only photos currently accessible through the active MediaStore permission state; re-check permissions and media identity after resume and immediately before a final action. Never imply that selected/partial access is the whole library.
-3. Right swipe means Keep/Skip and leaves original bytes and metadata untouched. Left swipe means Mark for review only. A swipe must never call a trash/delete API or mutate the original.
-4. Provide Undo and visible Keep / Mark for review controls as alternatives to gestures. Review all queued items, allow inspection/unmarking, then require a distinct in-app confirmation.
-5. For Android 11 / API 30+, use the MediaStore system trash request only after in-app review and let Android show its confirmation. Handle approval, cancellation, denial and partial/provider failures accurately. Integrate with CAND-008 Recently Deleted; never call permanent delete from Smart Delete.
-6. Before API 30, do not silently delete or invent a trash fallback. Disable the removal commit action until the separately researched and approved CAND-008 fallback is implemented and verified.
-7. Exclude inaccessible, hidden, vault and already-trashed media by default. No AI scoring, network client, INTERNET permission, upload, login, analytics, ads, telemetry, broad storage permission, database or dependency is approved by CAND-023 research.
-8. Session persistence, filters/order, video inclusion, queue batching and older-Android support require explicit decisions and Phase 3 lifecycle/architecture review. Every approved flow must work offline and handle process death, revocation, stale URIs and provider errors without data loss.
-
 ## Universal change-control adoption — 2026-12-19
 
 All MARK 34 contributors must follow root `MARK-UNIVERSAL-CHANGE-CONTROL.md`. The existing `docs/CHANGELOG.md` remains the single active append-only audit register for every requirement, plan, backlog, decision, source/UI, permission, test, configuration, release and deployment change. Each batch records requester/actor/IST time, reason, before/after behavior, affected page/feature, exact files, PASS/FAIL/NOT RUN checks, branch/commit/PR, deployment status, approvals, rollback and remaining risks. Related files, plan updates, tests and the log entry are grouped in one coherent PR; reuse a matching open PR. A PR cannot span separate repositories. Project-specific privacy, no-AI-API, offline, permission and release rules remain stricter and binding.

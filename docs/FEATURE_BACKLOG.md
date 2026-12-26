@@ -26,7 +26,6 @@
 | CAND-020 | Connected + disconnected operating experience; exact online-only tools still to be defined | User request | Dual-mode direction confirmed; online feature scope Pending |
 | CAND-021 | Built-in background removal with local/offline processing | User request | Requested; exact quality/model/device scope Pending |
 | CAND-022 | Built-in photo enhancement (basic controls plus possible local low-light/upscale/denoise tools) | User request | Requested; exact tool list/model/device scope Pending |
-| CAND-023 | Smart Delete: dedicated full-screen photo swipe triage; right = keep/skip, left = mark for review, undo and final queue review before OS trash confirmation | Google Photos prototype reporting; Pixder, Photo Rescue, Oust | Pending; photos-only baseline proposed; queue semantics, videos, filters/order, session persistence and older-Android trash support open |
 
 ## Newly captured user requests (2026-12-15)
 
@@ -123,14 +122,3 @@ For every candidate:
 - All approved features must work locally/offline.
 - No large model bundle/download without explicit approval.
 - Competitor features are inspiration, not approval.
-
-
-## Smart Delete discovery (2026-12-26)
-
-- **CAND-023 — Smart Delete:** user-requested dedicated page with one photo shown full-screen at a time. Right swipe records Keep/Skip; left swipe records Mark for review in a local removal queue. Swiping never deletes or trashes the source.
-- A separate review queue must show all proposed removals, support inspection and unmarking, and require a distinct in-app confirmation followed by Android's system confirmation before moving eligible media to Recently Deleted.
-- Provide Undo and visible Keep / Mark for review buttons as accessible alternatives to gestures. Show accurate progress and permission-scoped counts.
-- The initial scope proposal is photos only. Video support, album/date filters, default ordering, favourites policy, session persistence, minSdk and old-Android fallback remain owner decisions.
-- Integrate successful trash operations with CAND-008. Do not permanently delete, bypass the system prompt, or invent an exact trash-retention period. Keep inaccessible, hidden, vault and already-trashed media out of the normal queue by default.
-- The feature remains local/offline, without AI APIs, online scoring, uploads, account, analytics, ads or telemetry. No new permission, dependency, database or background worker is approved.
-- See [Smart Delete swipe triage research](research/SMART_DELETE.md). All acceptance checks remain NOT RUN and CAND-023 remains Pending.

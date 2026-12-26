@@ -52,7 +52,6 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Research exact duplicate hashing, photo perceptual hashes, safe review behaviour and video-similarity trade-offs (CAND-005 remains Pending).
 - [x] Research app-local Hidden Album visibility markers, .nomedia/MediaStore-flag risks, backup exclusion and Private Vault distinction (CAND-006 remains Pending).
 - [x] Research CAND-009 MediaStore ownership/consent, SAF provider capabilities, safe copy/move/rename, content-URI sharing and trash/permanent-delete boundaries (CAND-009 remains Pending).
-- [x] Research CAND-023 Smart Delete swipe triage, review queue, undo and Android system-trash safety (CAND-023 remains Pending; implementation not approved).
 - [x] Prepare a Phase 1 gap analysis and non-binding proposed first-release staging for owner review.
 - [ ] Resolve the owner decisions and confirm the exact first-release P0/P1/P2 scope; do not infer approval from the proposal.
 - [ ] Capture remaining user ideas and define exact online-only functions.
@@ -119,7 +118,6 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [Duplicate Detection research](research/DUPLICATE_DETECTION.md)
 - [Hidden Album research](research/HIDDEN_ALBUM.md)
 - [File Operations research](research/FILE_OPERATIONS.md)
-- [Smart Delete swipe triage research](research/SMART_DELETE.md)
 - [Liquid Glass UI design system](decisions/UI_DESIGN_SYSTEM.md)
 - [AI Studio prompts](../prompts/README.md)
 - [Technology assessment](decisions/TECH_STACK.md)

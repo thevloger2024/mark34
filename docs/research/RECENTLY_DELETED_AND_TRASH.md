@@ -90,3 +90,8 @@ All checks remain NOT RUN until an exact scope is approved and code exists.
 - MediaStore columns — `IS_TRASHED` and `DATE_EXPIRES` including typical trash expiry: https://developer.android.com/reference/android/provider/MediaStore.MediaColumns
 - Access media files — deleting, recoverable user consent, trash/delete requests and media management: https://developer.android.com/training/data-storage/shared/media
 - Storage Access Framework — user-selected documents and persistent document storage: https://developer.android.com/training/data-storage/shared/documents-files
+
+
+## Smart Delete integration boundary (CAND-023; Pending)
+
+Smart Delete may send only an explicitly reviewed and user-confirmed queue into the system-trash flow above. A swipe itself must never call a trash/delete API. On API 30+, use the PendingIntent + Android system-consent sequence and verify provider state after the activity result. Smart Delete must not invoke permanent-delete. On older Android versions, do not use a destructive fallback until the CAND-008 app-managed policy has been separately approved, implemented and verified. See [Smart Delete swipe triage research](SMART_DELETE.md). CAND-023 remains Pending.

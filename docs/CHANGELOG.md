@@ -1,3 +1,20 @@
+## MARK34-20261226-03 — 2026-12-26 13:07:07 IST — Smart Delete research validation and planning integration
+
+- **Requester / approval:** Project owner asked to continue the Smart Delete work. Scope: strengthen research and align the existing planning/handoff documents; no feature implementation, release or first-release priority approval.
+- **Actor / tool:** ChatGPT (GPT-6), GitHub-connected documentation workflow; current Android Developers and Google Play listing research.
+- **Status:** IMPLEMENTED — documentation/research follow-on only. CAND-023 remains PENDING.
+- **Reason / plan / acceptance criteria:** Verify the reported interaction pattern and current Android platform behaviour; integrate CAND-023 into Product Requirements, feasibility, Phase 1 plan, README and AI Studio handoff. Acceptance: right=Keep/Skip and left=queue-only; Android trash is a separate reviewed/system-confirmed action; all open decisions remain visible.
+- **Research verified:** Pixder Play listing updated 2026-11-06 describes left mark/right keep, up-favourite, visible buttons, undo, review queue, month/screenshot scopes and remembered progress. Google Photos/Google One swipe-cleanup details remain APK-teardown/reporting evidence, not a guarantee of general availability. Android MediaStore createTrashRequest (API 30+) returns a PendingIntent for system consent; DATE_EXPIRES is seconds since epoch and typically 30 days for trashed items; Android 14+ selected-photo access requires permission-aware ContentResolver refresh on resume.
+- **Before → after / user-visible impact:** Smart Delete is cross-linked from product requirements, feasibility, Phase 1 plan, README and AI Studio master context. Research details and CAND-008 integration boundary are more precise. App behaviour remains unchanged.
+- **Exact files (added / modified / deleted):** Modified: docs/PRODUCT_REQUIREMENTS.md, docs/FEATURE_FEASIBILITY.md, docs/PHASE_1_PLAN.md, README.md, prompts/00_MASTER_CONTEXT.md, docs/research/SMART_DELETE.md, docs/research/RECENTLY_DELETED_AND_TRASH.md and this docs/CHANGELOG.md entry. Added/deleted: NONE.
+- **Protected-workflow/security impact:** No Kotlin/Compose source, AndroidManifest, permission, Gradle, dependency, database, media, network client, AI API, analytics, signing, APK/AAB, release workflow or other MARK repository changed. No deletion occurs on swipe; only API-30+ reviewed system trash is proposed. No older Android destructive fallback is approved.
+- **Branch / commit / PR / merge SHA:** Branch docs/mark34-smart-delete-plan; existing Draft PR #4 https://github.com/thevloger2024/mark34/pull/4; merge SHA: PENDING.
+- **Checks:** Current Play listing and Android official API/partial-access/expiry references reviewed — PASS. Product/planning/handoff consistency reviewed — PASS. Build/lint/unit/UI/offline/permission/device tests — NOT RUN (documentation-only; no Android source/build exists).
+- **Deployment:** Production app/site impact: NONE. Android build, APK/AAB release and deployment: NOT RUN.
+- **Owner approval:** Owner requested continuation and documentation integration. Month/screenshot filters, progress resume, favourite treatment, video support, ordering, media scope, Android range and priority remain Pending; no implementation approval.
+- **Rollback:** Revert the follow-on documentation commit in Draft PR #4 or close/revert the draft PR; no app binary, media or runtime config changed.
+- **Remaining risks / follow-up:** PH1-D13 remains open; Smart Delete is still Phase 1 research. Do not start Phase 2/3/4 before project gates and owner decisions are complete.
+
 ## MARK34-20261226-02 — 2026-12-26 12:58:07 IST — Smart Delete (CAND-023) research and plan
 
 - **Requester / approval:** Project owner requested a dedicated Smart Delete swipe-triage feature and asked for research and planning. Approval covers documenting the candidate only; it does not approve first-release priority, app implementation, permissions, destructive operations or release.

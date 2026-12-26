@@ -16,17 +16,17 @@ The experience is a review assistant, not an automatic cleaner. It must never si
 The interaction pattern is commonly described as Tinder-style photo swiping or swipe-based photo triage:
 
 - **Google Photos:** an Android Authority APK teardown described an experimental swipe-cleanup interface with a full-screen card, left/right decisions and a follow-up review step. This is evidence of a reported prototype/teardown, not proof that the feature shipped to every Google Photos user.
-- **Pixder:** its Play Store listing describes left-swipe marking for deletion and right-swipe keeping, with an undo/review-oriented cleanup flow.
-- **Photo Rescue / Swipe photo cleaner:** the Play Store listing describes full-screen photo decisions and a review/confirmation step before deletion.
-- **Oust:** its Play Store listing describes left-to-delete/right-to-keep triage, a review step and an undo/decision-later option.
+- **Pixder (Google Play listing, updated 6 Nov 2026):** its listing describes left-swipe marking for deletion, right-swipe keeping and up-swipe favouriting; visible buttons; Undo; a review queue where items can be sent back to the deck; month or screenshot scopes; and remembered progress. It states that nothing is deleted while swiping, and describes a later trash action with system confirmation. The up-swipe favourite gesture is not part of the Leaf Gallery request and is excluded unless the owner asks for it.
 
-**Research conclusion:** one-photo cards, clear left/right meanings, progress, undo and a separate final review are familiar interaction patterns. The key safety lesson is that a swipe should only record the user's decision; deletion should be deferred until the user reviews the queue and confirms through Android.
+**Google Photos / Google One reports:** Android Authority also documented a Tinder-like swipe-cleanup UI in APK teardowns in 2025, including left/right card decisions, review counts and a final review screen. Those reports describe experimental/in-progress UI and are not a guarantee that every Google Photos user has the feature.
+
+**Research conclusion:**
 
 References:
+Pixder additionally suggests two optional Phase 2 UX ideas worth evaluating: month or screenshot review scopes, and resumable progress. Neither is approved as a default or implementation requirement yet.
 - Google Photos prototype/teardown reporting: https://www.androidauthority.com/google-photos-tinder-swipe-left-right-3589872/
 - Pixder: https://play.google.com/store/apps/details?id=com.cumulus.pixder
-- Photo Rescue: https://play.google.com/store/apps/details?id=com.techtronic.photorescue
-- Oust: https://play.google.com/store/apps/details?id=com.swade.oust
+- Google One swipe-cleanup report: https://www.androidauthority.com/google-one-swipe-ui-for-cleanup-3614669/
 
 ## 3. Proposed user journey
 
@@ -59,10 +59,10 @@ These choices must become explicit requirements before Phase 2 UX sign-off.
 ## 5. Android platform and deletion safety
 
 - Use the Images MediaStore collection / ContentResolver for the proposed photo-only baseline. Query off the main thread, paginate large libraries and load thumbnails efficiently. Include only items currently accessible to the app.
-- Re-check media permission and selected-photo access after app resume and before final queue execution. Refresh stale or moved items; a stale URI must never cause another item to be acted upon.
-- On Android 11 / API 30 and later, the platform provides MediaStore.createTrashRequest(ContentResolver, uris, true) for moving shared media to system trash with explicit user confirmation. Smart Delete may call it only after the review queue has been approved in-app. Handle approval, cancellation, denial and provider errors separately.
+- Re-check media permission and selected-photo access after app resume and before final queue execution. Android's Selected Photos Access guidance says to query MediaStore with ContentResolver rather than rely on stale cached library data, refresh onResume and treat selected-item URI access as temporary. If a queued item is no longer accessible, remove it from the actionable queue and explain the changed count. Reference: https://developer.android.com/about/versions/14/changes/partial-photo-video-access.
+- On Android 11 / API 30 and later, MediaStore.createTrashRequest(ContentResolver, collectionOfUris, true) returns a PendingIntent. Launching its IntentSender displays Android system consent. The operation completes before the activity result is delivered; treat RESULT_OK as approval and then re-query MediaStore to verify actual state. The prompt covers the requested media set, including items for which the app may already have write access. Smart Delete may create the request only after the user has inspected and confirmed the queue in-app.
 - The Android system trash request is not permanent deletion. Permanent deletion is a separate API/system-consent flow and is outside Smart Delete.
-- Connect successful trash operations to CAND-008. Use the provider's actual DATE_EXPIRES value where available; do not promise that every device keeps items for exactly 30 days.
+- Connect successful trash operations to CAND-008. MediaStore.MediaColumns.DATE_EXPIRES is a read-only Unix timestamp in seconds; Android documents the default trashed expiry as typically 30 days, but expiry is provider/system-managed and expired items may be removed during a subsequent device-idle period. Read the actual value where available; do not promise exact retention.
 - Do not request MANAGE_MEDIA or MANAGE_EXTERNAL_STORAGE to bypass Android confirmation.
 - On Android versions before API 30, the same MediaStore trash request is unavailable. The older-version app-managed fallback documented by CAND-008 remains unresolved. Until a separately approved, tested copy-and-verify fallback exists, disable the final removal action on unsupported versions and explain the limitation. Never replace it with silent or permanent deletion.
 - When system confirmation is cancelled/denied, leave all items in the library, do not clear queue entries as though deletion succeeded, and refresh actual provider state.
@@ -115,12 +115,17 @@ All checks remain **NOT RUN** because there is no Android app source/build in th
 4. Should session progress survive app restart?
 5. Which minimum Android version is supported, and should Smart Delete be unavailable where safe system trash is unsupported?
 6. Should the feature be staged as P1 or P2 for the first release?
+7. Should the first deck offer month/screenshot scopes, or start with all currently accessible photos?
+8. Should progress resume after app restart, or should the first version keep session-local progress? Persistent progress needs an approved local-state lifecycle and backup-exclusion design.
+9. Should favourite photos be excluded, included normally or shown with a warning? No favourite gesture/action is included in the current request.
 
 **Recommended safe starting point for review:** photos only; full-screen card; right = Keep/Skip; left = queue for review; visible buttons + Undo; separate queue review; API 30+ system trash confirmation; no permanent delete; defer older Android delete fallback and video support until separately resolved. This is a recommendation, not owner approval.
 
 ## 10. Official platform references
 
 - Android MediaStore API: https://developer.android.com/reference/android/provider/MediaStore
+- Android MediaStore columns (IS_TRASHED / DATE_EXPIRES): https://developer.android.com/reference/android/provider/MediaStore.MediaColumns
+- Android selected/partial photo-video access: https://developer.android.com/about/versions/14/changes/partial-photo-video-access
 - Android shared media storage and user confirmation flows: https://developer.android.com/training/data-storage/shared/media
 - Leaf Gallery's existing delete/restore research: [Recently Deleted and Trash](RECENTLY_DELETED_AND_TRASH.md)
 - Android media permissions and partial access: [Android Media Access](ANDROID_MEDIA_ACCESS.md)

@@ -34,6 +34,7 @@ A lightweight, privacy-first Android gallery for browsing and managing photos/vi
 17. Duplicate/near-duplicate media detection (CAND-005) is researched; scan scope, similarity thresholds, video analysis and review UX remain Pending.
 18. Hidden Album (CAND-006) is researched as an app-local visibility filter only; it is not encryption or secure storage.
 19. File operations (CAND-009) are researched for MediaStore/SAF ownership and consent, safe copy/move/rename, content-URI sharing and CAND-008 delete separation; exact scope remains Pending.
+20. Smart Delete (CAND-023) is a Pending swipe-triage candidate: full-screen photos; right = Keep/Skip; left = mark for review only; Undo; separate queue review and Android system-trash confirmation. Month/screenshot scopes and progress resume are optional research ideas, not approved defaults.
 
 The exact online-only features are still to be defined. Online connectivity does not authorize AI APIs, cloud processing, media uploads, accounts or backup. On-device models require licence, device, RAM, performance and size checks before selection.
 
@@ -79,6 +80,7 @@ The exact online-only features are still to be defined. Online connectivity does
 - [Duplicate Detection research](docs/research/DUPLICATE_DETECTION.md)
 - [Hidden Album research](docs/research/HIDDEN_ALBUM.md)
 - [File Operations research](docs/research/FILE_OPERATIONS.md)
+- [Smart Delete swipe triage research](docs/research/SMART_DELETE.md)
 - [Liquid Glass UI design system](docs/decisions/UI_DESIGN_SYSTEM.md)
 
 ## Current status
