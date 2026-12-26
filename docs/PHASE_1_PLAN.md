@@ -63,7 +63,7 @@ Resolve full/selected/partial access, denial, reselection, revocation, resume, m
 Assess each candidate against [Feature Feasibility](FEATURE_FEASIBILITY.md). Identify platform APIs, libraries, licences, network behaviour, binary size, model size, RAM, CPU/GPU, battery and supported devices. Stop anything requiring an AI API.
 
 CAND-009 file actions have been researched in [File Operations](research/FILE_OPERATIONS.md): distinguish MediaStore-owned and other-app-owned items, require user consent where needed, check SAF provider capabilities, stream and preserve copies, never silently emulate unsupported Move with copy+delete, share through content URIs, and route trash/permanent deletion through CAND-008. Exact media/destination scope and UX remain open.
-CAND-023 Smart Delete is now captured in [Smart Delete research](research/SMART_DELETE.md): one full-screen photo at a time; right = Keep/Skip; left = local review queue only; Undo; separate inspect/unmark queue; Android system trash confirmation. Pixder suggests optional month/screenshot scopes and progress resume; these remain optional owner decisions, not approved defaults. Video inclusion, filters, order, favourites, session persistence, minSdk and rollout priority remain to be decided.
+CAND-023 Smart Delete is captured in [Smart Delete research](research/SMART_DELETE.md). The [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md) now presents 11 explicit first-slice choices with recommended defaults: photos-only, currently accessible MediaStore scope, no initial filters, newest-first order, protected/favourite handling, local pause/resume, reviewed batch commit, no storage estimate, API 30+ system trash only, no SAF documents, and proposed P2 staging. Every default remains pending owner approval; CAND-023 remains Pending.
 
 ### P1.6 — Prioritize
 - P0: essential first release.
@@ -115,7 +115,7 @@ The consolidated Phase 1 Gap Analysis records PH1-D01 through PH1-D13 for owner 
 - [ ] CAND-005 exact-vs-visual scope, false-positive tolerance, video frame analysis, scan/cache lifecycle and review-only UX approved.
 - [ ] CAND-006 Hidden Album navigation, all-surface visibility filtering, batch/undo, stale-item reconciliation, backup/uninstall disclosure and non-security wording approved.
 - [ ] CAND-009 media types, destinations, MediaStore/SAF operation matrix, name collision/extension policy, copy integrity, cross-volume Move fallback, share privacy, batch partial-success UX and CAND-008 delete integration approved.
-- [ ] CAND-023: decide photos-only versus video inclusion, filters/scope, sort order, favourite handling, session-resume policy and P1/P2 staging; approve CAND-008 system-trash compatibility and acceptance.
+- [ ] CAND-023: explicitly accept/revise SD-OD-01 through SD-OD-11 in [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md); approve CAND-008 system-trash compatibility and the related acceptance criteria.
 - [ ] Liquid Glass screens pass contrast, accessibility, blur-fallback and performance review in Phase 2.
 - [ ] P0/P1/P2/out-of-scope approved.
 - [ ] Open risks and compatibility decisions visible.
@@ -144,6 +144,7 @@ After sign-off, Phase 2 designs navigation, screens, user flows, wireframes, acc
 - [Hidden Album research](research/HIDDEN_ALBUM.md)
 - [File Operations research](research/FILE_OPERATIONS.md)
 - [Smart Delete swipe triage research](research/SMART_DELETE.md)
+- [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md)
 - [Liquid Glass UI design system](decisions/UI_DESIGN_SYSTEM.md)
 - [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
 - [Google AI Studio prompts](../prompts/README.md)
