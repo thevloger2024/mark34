@@ -1,3 +1,9 @@
+### Append-only commit and PR reference — 2026-12-26 15:37:07 IST
+
+- **MARK34-20261226-08 — Phase 1 plan consistency cleanup:** branch `docs/phase1-plan-consistency-2026`; implementation commit `fe3f19ab51904ca839582f83af2eb3f89dd5a0f6`; PR [#7](https://github.com/thevloger2024/mark34/pull/7).
+
+This follow-up records the exact implementation commit and review PR. No historical changelog entry was rewritten.
+
 ## MARK34-20261226-08 — 2026-12-26 15:36:20 IST — Phase 1 plan consistency cleanup
 
 - **Requester / approval:** Project owner instructed continued MARK 34 work. This is a documentation consistency correction only; no requirements, feature priorities or approvals are changed.
