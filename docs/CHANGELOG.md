@@ -1,3 +1,20 @@
+## MARK34-20261226-04 — 2026-12-26 13:00:12 IST — Conventional offline photo editing pipeline research
+
+- **Requester / approval:** Project owner instructed continued MARK 34 progress. This batch is Phase 1 research/documentation only; CAND-012 remains Pending and no controls, output format, metadata policy or implementation are approved.
+- **Actor / tool:** ChatGPT (GPT-6), GitHub-connected documentation workflow; official Android Developers ImageDecoder, Bitmap, Matrix, ColorMatrix, Bitmap.CompressFormat, MediaStore IS_PENDING and AndroidX ExifInterface references checked on 2026-12-26.
+- **Status:** IMPLEMENTED — documentation commit added to existing PR #3; PR remains OPEN and NOT MERGED.
+- **Reason / plan / acceptance criteria:** Separate a conventional manual photo-editor pipeline from model-based background removal and enhancement. Record platform-first transforms, preview/export separation, source preservation, EXIF/orientation and metadata privacy, format trade-offs, atomic MediaStore new-copy export and observable acceptance tests.
+- **Before → after / user-visible impact:** CAND-012 previously had only a broad feasibility row while CAND-021/CAND-022 image-tool research mixed basic controls with model-based tools. A dedicated technical pipeline and test matrix now define the boundary and expose the CAND-012/CAND-022 backlog wording overlap for later owner review. App behaviour is unchanged.
+- **Affected app / route / workflow:** MARK 34 / Leaf Gallery requirements discovery, CAND-012 and its boundary with CAND-021/CAND-022. No editor screen or image workflow changed.
+- **Exact files (added / modified / deleted):** Added `docs/research/PHOTO_EDITING_PIPELINE.md`. Modified `docs/FEATURE_FEASIBILITY.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/PHASE_1_PLAN.md`, `docs/MASTER_PLAN.md`, `docs/PHASE_1_GAP_ANALYSIS.md`, `docs/PLAN_TREE.md`, `docs/FILE_TREE.md`, `README.md`, and this `docs/CHANGELOG.md`. Deleted: NONE.
+- **Protected-workflow and security impact:** No Kotlin/Compose source, AndroidManifest, permission, Gradle setting, image/EXIF dependency, model, database, cache, network client, API, signing configuration, APK/AAB, user image or other MARK repository changed.
+- **Branch / commit / PR / merge SHA:** Branch `docs/phase1-media-access-2026`; new commit and PR head recorded after publication; PR [#3](https://github.com/thevloger2024/mark34/pull/3); PR remains open; merge SHA: PENDING.
+- **Checks:** Official Android graphics, ImageDecoder, EXIF, compression and MediaStore publication documentation checked — PASS. Acceptance criteria and planning links cross-checked — PASS. CAND-012 and CAND-021/022 remain Pending/Requested, not approved — PASS. Android build/lint/editor/EXIF/export/offline/device tests — NOT RUN (no Android source/build exists).
+- **Deployment:** Production app/site impact: NONE. Android build, APK/AAB release and deployment: NOT RUN.
+- **Owner approval:** Owner requested continuation. Exact editor controls, crop ratios, output formats/quality, EXIF allowlist, source overwrite, and CAND-012 vs CAND-022 definition remain open.
+- **Rollback:** Revert this documentation-only commit; no app source, original media, permissions or dependency changed.
+- **Remaining risks / follow-up:** Validate decoder/export memory, API compatibility, EXIF metadata and format quality on the selected target device after minSdk and feature scope approval. Resolve the CAND-012/CAND-022 overlap before Phase 1 sign-off.
+
 ## MARK34-20261226-03 — 2026-12-26 12:54:20 IST — Local gallery performance and playback lifecycle research
 
 - **Requester / approval:** Project owner instructed continued progress on MARK 34. This batch is Phase 1 technical research and documentation only; no new feature, dependency, playback service, screen, performance threshold or first-release scope is approved.

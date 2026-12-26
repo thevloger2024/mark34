@@ -20,7 +20,8 @@ MARK 34 — LEAF GALLERY
 │   │   ├── Duplicate/similar media detection (CAND-005)
 │   │   ├── Hidden Album visibility and privacy boundary (CAND-006)
 │   │   ├── File actions: MediaStore/SAF ownership, consent, copy/move/share/delete (CAND-009)
-│   │   └── Local gallery performance, thumbnails, lazy grid and video playback lifecycle (CAND-010/011 research)
+│   │   ├── Local gallery performance, thumbnails, lazy grid and video playback lifecycle (CAND-010/011 research)
+│   │   └── Platform-first non-destructive offline photo editing/export (CAND-012 research)
 │   ├── Phase 1 gap analysis and proposed release staging [READY FOR OWNER REVIEW]
 │   ├── P1.6 Prioritize P0/P1/P2/out-of-scope [OWNER DECISION PENDING]
 │   ├── P1.7 Obtain first-release approval
@@ -63,4 +64,4 @@ MARK 34 — LEAF GALLERY
 
 Phase 1 approval before Phase 2; Phase 2 approval before Phase 3; architecture approval before coding. Phase 4 implements approved FR IDs. Phase 5 supplies evidence against the acceptance criteria. Phase 6 requires physical-device verification and user approval.
 
-Current: Phase 1 research and gap analysis are prepared, including refreshed Android 13–16 media access and local-gallery performance/playback guidance. PH1-D01 through PH1-D12 and first-release sign-off remain open. CAND-010/011 and all proposed priorities remain Pending.
+Current: Phase 1 research and gap analysis are prepared, including refreshed Android 13–16 media access, local-gallery performance/playback and CAND-012 photo-editing guidance. PH1-D01 through PH1-D12 and first-release sign-off remain open. CAND-010/011/012 and all proposed priorities remain Pending.

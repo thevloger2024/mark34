@@ -26,6 +26,7 @@ mark34/
 │   └── research/
 │       ├── ANDROID_MEDIA_ACCESS.md
 │       ├── LOCAL_GALLERY_PERFORMANCE.md
+│       ├── PHOTO_EDITING_PIPELINE.md
 │       ├── ON_DEVICE_IMAGE_TOOLS.md
 │       ├── VIDEO_EDITING_TOOLS.md
 │       ├── PRIVATE_VAULT_SECURITY.md

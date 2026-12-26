@@ -24,7 +24,7 @@ The project owner asked that the work already in progress continue. This batch t
 | Stack | Kotlin + Jetpack Compose; one Activity/one app module proposed for first release | Recommended stack |
 | UI direction | Liquid Glass-inspired, adaptive, accessible, with blur fallback | Visual direction confirmed; screens not designed |
 | Android media access | MediaStore/ContentResolver; API 33 granular permissions; API 34+ partial/reselection; Android 16/API 36 app-owned-media behaviour; 2026 Play target API policy | Research refreshed 2026-12-26; PH1-D01 full-vs-selected, PH1-D02 minSdk/device range and PH1-D12 distribution remain pending |
-| Feature feasibility | Research exists for image tools, video editing, timeline, folders, search, duplicates, Hidden Album, Vault, Trash, file operations and local gallery performance | Research complete; release scope pending; CAND-010/011 still Pending |
+| Feature feasibility | Research exists for image tools, conventional offline photo editor, video editing, timeline, folders, search, duplicates, Hidden Album, Vault, Trash, file operations and local gallery performance | Research complete; release scope pending; CAND-010/011/012 remain Pending |
 | Acceptance criteria | Draft verification matrix exists | Drafted; all runtime/build checks NOT RUN |
 | Android implementation | No Android source tree, Gradle build or manifest in the repository tree | Not started |
 
@@ -38,6 +38,7 @@ The following technical discovery is already recorded and does not need to be re
 - Large-library performance and playback lifecycle risks for CAND-010/CAND-011, documented as research only; candidates remain Pending and no library/player dependency is selected.
 - Kotlin + Compose versus Rust/NDK and the AI Studio handoff considerations.
 - On-device image enhancement/background-removal candidates and their size/device caveats.
+- CAND-012 conventional non-ML photo editing: preview-sized decode, transform/color-matrix feasibility, EXIF/orientation safeguards and atomic new-copy export (refreshed 2026-12-26).
 - Local video editing feasibility and Media3 Transformer risks.
 - Liquid Glass design direction and accessibility/performance fallbacks.
 - Timeline, folders/albums, favourites and sorting.
@@ -48,6 +49,7 @@ The following technical discovery is already recorded and does not need to be re
 - Recently Deleted, system trash, actual expiry and older-Android fallback risks.
 - MediaStore/SAF ownership, consent, copy/move/rename/share/delete safeguards.
 - Local gallery performance: bounded/cancellable queries, API-aware thumbnails, memory/cache safety, Compose lazy item identity and foreground-only video player lifecycle (refreshed 2026-12-26).
+- Conventional CAND-012 photo editing pipeline; no model or image library was selected. The overlap between current CAND-012 and CAND-022 wording remains an open backlog cleanup item.
 
 “Research complete” means a technical study is documented. It does not mean that the feature is approved, implemented, tested or release-ready.
 
@@ -75,6 +77,7 @@ These are recommended defaults for discussion. They do not change the confirmed 
 | File operations | Use ownership-aware MediaStore/SAF APIs, provider capability checks and system consent | No silent overwrite, unsupported Move fallback or permanent deletion |
 | App size | Measure actual release APK/AAB before setting an MB target | No reliable build baseline exists yet |
 | Gallery performance | Start with MediaStore + platform thumbnails, bounded query/decode work and lazy Compose layouts; evaluate optional libraries only after profiling | Avoid full-resolution grid decodes, stale cached media and unnecessary dependencies; choose numeric budgets on the actual target device |
+| Photo editing | Prefer a platform-first Bitmap/Canvas/Matrix/ColorMatrix pipeline, preview-sized decode and Save Copy; keep source immutable | Lower dependency/model cost than on-device ML, but final export memory, format fidelity, EXIF orientation and metadata privacy still require device tests |
 | Video playback | Candidate: local foreground playback with lifecycle-bound Media3 player; release decoder when viewer closes | No background service, streaming module, or playback UX is approved; verify release size and codec compatibility in Phase 3 |
 
 ## 5. Suggested first-release staging — not approved
@@ -103,7 +106,7 @@ This is a conservative proposal to help prioritize the 22 backlog candidates. It
 - CAND-006 Hidden Album, with the non-security disclosure and all-surface filtering.
 - CAND-008 Recently Deleted, including the supported Android range and retention/fallback policy.
 - CAND-013 advanced video editing, collage/slideshow, memories, widgets and smart categories.
-- CAND-021 background removal and CAND-022 advanced enhancement only after model/device/size validation.
+- CAND-021 background removal and CAND-022 model-based enhancement only after model/device/size validation. CAND-012 conventional manual editing remains a separate pending candidate.
 
 ### Separate security gate
 
@@ -146,7 +149,8 @@ Phase 1 can close only after all of the following are true:
 - The owner has reviewed the staged first-release proposal and confirmed or replaced the P0/P1/P2 list.
 - Full-gallery versus selected-media access and the minimum supported Android version are defined.
 - Exact online-only functionality is named, or the first release is explicitly approved to have no online-only feature.
-- Photo enhancement and background-removal scope, model choice/delivery and device/size limits are resolved or explicitly deferred.
+- CAND-012 exact photo editor controls, output format, EXIF metadata allowlist, memory/quality criteria and Save Copy UX are approved or explicitly deferred.
+- CAND-021 background-removal and CAND-022 model-based enhancement scope, model choice/delivery and device/size limits are resolved or explicitly deferred.
 - Required file actions, Recently Deleted policy and media-scope boundaries are defined.
 - Vault and Hidden Album have separate, honest security expectations.
 - Each approved first-release feature has a stable requirement ID and testable acceptance criteria.
@@ -173,6 +177,7 @@ A proposal or a completed research document cannot satisfy owner approval. Until
 - [Acceptance Criteria](ACCEPTANCE_CRITERIA.md)
 - [Android media access research](research/ANDROID_MEDIA_ACCESS.md)
 - [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md)
+- [Photo Editing Pipeline research](research/PHOTO_EDITING_PIPELINE.md)
 - [Video editing research](research/VIDEO_EDITING_TOOLS.md)
 - [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md)
 - [Recently Deleted research](research/RECENTLY_DELETED_AND_TRASH.md)

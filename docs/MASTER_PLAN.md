@@ -40,6 +40,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Research Android media permissions and Play photo/video permission policy.
 - [x] Refresh Android 13–16 full/partial/reselection behaviour and Google Play target API 36 requirement as of 2026-12-26 (research only; access mode, minSdk and distribution remain owner decisions).
 - [x] Research local gallery paging, thumbnails, bitmap memory, Compose lazy-grid performance and in-app video player lifecycle (documentation only; dependencies and CAND-010/011 remain Pending).
+- [x] Research a platform-first, non-destructive offline photo editor pipeline for CAND-012; editor scope and dependencies remain Pending.
 - [x] Prepare preliminary local feature feasibility matrix.
 - [x] Draft acceptance criteria and verification matrix for confirmed requirements.
 - [x] Capture dual online/offline direction and on-device image enhancement/background-removal requests.
@@ -117,6 +118,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md)
 - [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md)
 - [Local Gallery Performance research](research/LOCAL_GALLERY_PERFORMANCE.md)
+- [Photo Editing Pipeline research](research/PHOTO_EDITING_PIPELINE.md)
 - [Offline Local Search research](research/LOCAL_SEARCH.md)
 - [Duplicate Detection research](research/DUPLICATE_DETECTION.md)
 - [Hidden Album research](research/HIDDEN_ALBUM.md)

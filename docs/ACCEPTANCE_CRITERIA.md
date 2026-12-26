@@ -116,11 +116,35 @@ Do not rely on MP4 edit-list trimming as secure deletion of excluded frames: tes
 
 ## 9. Requested image-tool verification (not yet approved for implementation)
 
+For the conventional manual editor, see the separate CAND-012 acceptance matrix above and [Photo Editing Pipeline research](research/PHOTO_EDITING_PIPELINE.md). Keep these local Bitmap/Canvas-style controls distinct from model inference.
+
 For background removal, test small and high-quality model candidates on the target handset; inspect hair/fur/fine edges, transparent subjects, multiple objects, complex backgrounds, latency, cold load, peak RAM, GPU fallback, cancellation, thermal behaviour and saved alpha output. Verify processing in airplane mode after any approved model asset is present locally.
 
-For image enhancement, separate basic local adjustments from model-based low-light, denoise, deblur and super-resolution tasks. Use before/after quality fixtures, prevent accidental original overwrite, measure output resolution/artifacts, memory, latency and battery. A low-light-only model must not be presented as general photo restoration.
+For CAND-022 model-based image enhancement, separate low-light, denoise, deblur and super-resolution tasks. Use before/after quality fixtures, prevent accidental original overwrite, measure output resolution/artifacts, memory, latency and battery. A low-light-only model must not be presented as general photo restoration.
 
 For any optional model download, verify explicit user action, exact file size, checksum, licence, interrupted-download recovery, low-storage handling and offline use after download. These checks are NOT RUN until an exact feature/model is approved and implemented.
+
+### CAND-012 — conventional offline photo editor (Pending)
+
+CAND-012 covers the editor workflow and manual, non-ML transformations. It does not approve CAND-021 background-removal inference or CAND-022 model-based enhancement. All checks below are planned only.
+
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| Source preservation | Opening, previewing, changing controls, Reset, Cancel and failed Save never modify the source file. | Hash source bytes and compare source metadata before/after every path. | NOT RUN |
+| Non-destructive session | Edit parameters are applied to preview/output without re-encoding or mutating the source after every slider move. | Inspect edit-session model and trace rapid control updates; verify preview and final transform order match. | NOT RUN |
+| Crop/rotate geometry | Crop stays within image bounds; supported rotations and any approved straighten operation preserve intended orientation and alignment. | Test portrait/landscape, all EXIF orientations, edge/corner crops, 90/180/270 degree rotation and preview/export alignment. | NOT RUN |
+| Colour/filter fidelity | Basic brightness/exposure-like, contrast, saturation/colour and approved filters render predictably without claiming RAW recovery or general ML restoration. | Compare a labelled fixture set with neutral, dark, bright, skin-tone and high-saturation images; inspect clipping, banding and colour shifts. | NOT RUN |
+| Preview decoding | Editor preview uses a screen-sized decode; decoding and export run off the main thread; obsolete preview renders are cancelled. | Source review, StrictMode/frame trace, fast slider changes and high-resolution fixtures. | NOT RUN |
+| Bounded memory | Preview/export does not retain unbounded full-resolution bitmap copies or repeatedly decode full source for each control change. | Android Studio Memory Profiler with large images, repeated open/cancel/export and low-memory devices. | NOT RUN |
+| New-copy export | Save creates a distinct destination item and leaves original bytes/metadata unchanged; overwrite is not the default. | Compare URIs, source hash and output content after Save Copy. | NOT RUN |
+| Atomic publication | On API 29+, output is written with MediaStore IS_PENDING=1 and published only after successful completion; failed partial outputs are not shown as complete. | Cancel, kill process, fill storage and inject write errors; inspect pending row and cleanup behaviour. | NOT RUN |
+| Export format/alpha | Output MIME type, extension and encoded bytes agree; JPEG transparency is flattened deliberately; PNG alpha is retained where supported. | Test JPEG, PNG and supported WebP lossy/lossless output with opaque and transparent fixtures. | NOT RUN |
+| EXIF/privacy | Export metadata follows an explicit allowlist; GPS is not silently copied; orientation tags and exported pixels agree. | Read output EXIF and pixel orientation for each fixture; verify GPS and unapproved tags are absent. | NOT RUN |
+| Permission/storage failures | Revoked source access, provider failure, low storage, cancellation or process interruption never damages the original and reports an accurate failure. | Revoke permission/eject volume/fill storage during preview/export; reopen source and inspect pending destination. | NOT RUN |
+| Offline/no integration | Editor, preview and Save Copy work without network and do not add an AI API, network client or unapproved permission. | Airplane-mode test; inspect merged manifest, dependency graph and runtime traffic. | NOT RUN |
+| Unsupported media | Unsupported/corrupt/RAW/HDR or too-large images fail gracefully; the source remains available to the gallery. | Test representative device-generated formats and damaged fixtures on supported API/device matrix. | NOT RUN |
+
+For technical detail and export risks, see [Photo Editing Pipeline research](research/PHOTO_EDITING_PIPELINE.md). Exact controls, crop ratios, output-format defaults, quality settings, metadata allowlist, minSdk fallback and editor UX remain Pending. CAND-012 has not been approved; every test remains NOT RUN.
 
 ## 10. Timeline, Albums and Sorting candidates (CAND-001/CAND-002/CAND-003; Pending)
 
