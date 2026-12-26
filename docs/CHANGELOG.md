@@ -9,7 +9,7 @@
 - **Before → after / user-visible impact:** CAND-023 behaviour and owner choices were documented, but the central acceptance matrix did not carry the research's stable SD IDs or detailed scenario coverage. It now serves as the source-of-truth verification table and links to the owner decision brief. No app behaviour changed.
 - **Exact files (added / modified / deleted):** Modified: docs/ACCEPTANCE_CRITERIA.md, docs/research/SMART_DELETE.md, docs/PHASE_1_GAP_ANALYSIS.md and this docs/CHANGELOG.md. Added/deleted: NONE.
 - **Protected-workflow/security impact:** No app source, UI, manifest, permission, Gradle, dependency, database, media, network, AI API, signing, APK/AAB or release workflow changed. Other MARK repositories untouched.
-- **Branch / PR / merge:** docs/mark34-smart-delete-acceptance-20261226; follow-up Draft PR PENDING; merge not performed.
+- **Branch / PR / merge:** `docs/mark34-smart-delete-acceptance-20261226`; Draft PR #6 https://github.com/thevloger2024/mark34/pull/6; merge not performed. Latest documentation commit SHA will be verified from the branch head.
 - **Checks:** SD-01..SD-14 ID alignment, owner-decision mapping, link targets and NOT RUN labelling checked after write. Build/lint/unit/UI/offline/permission/destructive-action/device tests NOT RUN; no Android source/build exists.
 - **Deployment:** NONE; docs-only.
 - **Owner approval:** Planning continuation only. All SD-OD decisions, CAND-023 implementation, Phase 2 and release remain unapproved.
