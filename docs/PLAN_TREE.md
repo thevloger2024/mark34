@@ -19,7 +19,8 @@ MARK 34 — LEAF GALLERY
 │   │   ├── Duplicate/similar media detection (CAND-005)
 │   │   ├── Hidden Album visibility and privacy boundary (CAND-006)
 │   │   └── File actions: MediaStore/SAF ownership, consent, copy/move/share/delete (CAND-009)
-│   ├── P1.6 Prioritize P0/P1/P2/out-of-scope
+│   ├── Phase 1 gap analysis and proposed release staging [READY FOR OWNER REVIEW]
+│   ├── P1.6 Prioritize P0/P1/P2/out-of-scope [OWNER DECISION PENDING]
 │   ├── P1.7 Obtain first-release approval
 │   └── Testability deliverables
 │       └── Acceptance criteria and verification matrix
@@ -60,4 +61,4 @@ MARK 34 — LEAF GALLERY
 
 Phase 1 approval before Phase 2; Phase 2 approval before Phase 3; architecture approval before coding. Phase 4 implements approved FR IDs. Phase 5 supplies evidence against the acceptance criteria. Phase 6 requires physical-device verification and user approval.
 
-Current: Phase 1 plan ready; user feature discovery and first-release sign-off remain open.
+Current: Phase 1 research and gap analysis are prepared; PH1-D01 through PH1-D12 and first-release sign-off remain open. The gap-analysis priorities are proposals only.

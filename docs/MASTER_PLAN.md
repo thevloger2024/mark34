@@ -52,6 +52,8 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Research exact duplicate hashing, photo perceptual hashes, safe review behaviour and video-similarity trade-offs (CAND-005 remains Pending).
 - [x] Research app-local Hidden Album visibility markers, .nomedia/MediaStore-flag risks, backup exclusion and Private Vault distinction (CAND-006 remains Pending).
 - [x] Research CAND-009 MediaStore ownership/consent, SAF provider capabilities, safe copy/move/rename, content-URI sharing and trash/permanent-delete boundaries (CAND-009 remains Pending).
+- [x] Prepare a Phase 1 gap analysis and non-binding proposed first-release staging for owner review.
+- [ ] Resolve the owner decisions and confirm the exact first-release P0/P1/P2 scope; do not infer approval from the proposal.
 - [ ] Capture remaining user ideas and define exact online-only functions.
 - [ ] Define enhancement operations, background-removal quality and model/package size/delivery.
 - [ ] Define exact behaviours and acceptance criteria for each approved first-release feature.
@@ -101,6 +103,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 ## 4. Planning documents
 
 - [Phase 1 plan](PHASE_1_PLAN.md)
+- [Phase 1 gap analysis and proposed baseline](PHASE_1_GAP_ANALYSIS.md)
 - [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
 - [File tree](FILE_TREE.md)
 - [Plan tree](PLAN_TREE.md)

@@ -2,7 +2,7 @@
 
 **Project:** Leaf Gallery | **ID:** MARK 34  
 **Status:** Plan ready; discovery in progress  
-**Updated:** 2026-12-17
+**Updated:** 2026-12-26
 
 ## 1. Purpose
 
@@ -86,12 +86,17 @@ Timeline/albums/sorting research is documented but product decisions remain open
 
 Topics are resolved incrementally, not through a compulsory questionnaire.
 
+### Phase 1 closure register — 2026-12-26
+
+The consolidated [Phase 1 Gap Analysis and Proposed First-Release Baseline](PHASE_1_GAP_ANALYSIS.md) separates research-complete areas from owner decisions still needed. It proposes conservative P0/P1/P2 staging and records PH1-D01 through PH1-D12 for review. These are recommendations only: no Pending candidate, permission, model, network feature or release scope is approved by that document. Use it to drive the remaining discovery and update source-of-truth requirements only after the owner confirms a decision.
+
 ## 7. Exit checklist
 
 - [ ] All user ideas captured and status-marked.
 - [ ] Confirmed requirements separated from candidates.
 - [ ] P0 features have exact behaviours and acceptance criteria.
 - [x] Draft verification criteria prepared for current confirmed baseline (execution NOT RUN).
+- [x] Consolidated Phase 1 gap analysis and proposed release staging prepared for owner review (not an approval).
 - [ ] Media access and permission edge cases defined for selected support range.
 - [ ] Play permission strategy recorded if Play distribution is selected.
 - [ ] No-AI-API/no-cloud/offline constraints have measurable checks.
@@ -122,6 +127,7 @@ After sign-off, Phase 2 designs navigation, screens, user flows, wireframes, acc
 
 ## 9. Planning links
 
+- [Phase 1 gap analysis](PHASE_1_GAP_ANALYSIS.md)
 - [File tree](FILE_TREE.md)
 - [Plan tree](PLAN_TREE.md)
 - [Prompt tree](PROMPT_TREE.md)
