@@ -101,6 +101,7 @@ This is a conservative proposal to help prioritize the 22 backlog candidates. It
 - Selected sharing/copy/rename/move actions only after the exact destination, ownership and consent rules are approved.
 
 ### Proposed P2 — advanced tools and higher-risk workflows
+- CAND-023 Smart Delete full-screen photo triage (right = Keep/Skip; left = mark for review only; Undo and final reviewed queue before system trash). Candidate staging and exact scope remain an owner decision. Proposed staging is P2 because it depends on CAND-008 and destructive-action/permission/device verification; this is a recommendation, not owner approval.
 
 - CAND-005 near-duplicate photo review and any video-frame similarity extension.
 - CAND-006 Hidden Album, with the non-security disclosure and all-surface filtering.
@@ -129,6 +130,8 @@ If the owner wants a different priority order, the backlog and acceptance criter
 | PH1-D09 | File-operation scope | Select the required actions and destinations individually; retain source-preserving copy and explicit consent | MediaStore/SAF flows |
 | PH1-D10 | Hidden Album versus Private Vault | Keep them separate; Hidden Album is not security; Vault gets a separate threat-model approval | Privacy wording and security architecture |
 | PH1-D11 | Timeline, Albums and Search defaults | Decide home screen, grouping, folder hierarchy, filters, matching and history | Phase 2 screen design |
+| PH1-D12 | Distribution target | Decide Play Store, private APK distribution or both | Permission declarations, signing and release checks |
+| PH1-D13 | Smart Delete scope and safety flow | Review [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md) and explicitly accept/revise SD-OD-01 through SD-OD-11: media type, accessible MediaStore scope, filters, sort order, favourites/protected groups, pause/resume, batch queue commit, storage estimate, API 30+ trash boundary, SAF scope and priority. All recommended defaults remain proposals until the owner decides. | Phase 2 UX, CAND-008 integration and acceptance approval |
 | PH1-D12 | Distribution target | Decide Google Play, private APK distribution or both. For Play new-app/update submissions, current target API is 36+ from 2026-08-31; re-check at submission | Permission declarations, signing and release checks |
 
 The target handset mentioned in the repository research is a test target, not by itself a complete Android compatibility matrix. The minimum supported API (minSdk) and distribution route must still be selected. A Google Play targetSdk requirement does not force minSdk to the same API level.
@@ -155,13 +158,14 @@ Phase 1 can close only after all of the following are true:
 - Vault and Hidden Album have separate, honest security expectations.
 - Each approved first-release feature has a stable requirement ID and testable acceptance criteria.
 - The permissions, privacy, dependency, model-size and rollback risks are recorded.
+- For PH1-D13, the owner explicitly resolves SD-OD-01 through SD-OD-11 in the Smart Delete Owner Decision Brief; a recommendation is not approval.
 - The owner explicitly approves the first-release scope.
 
 A proposal or a completed research document cannot satisfy owner approval. Until the exit conditions are met, Phase 1 remains IN PROGRESS and Phase 2/3/4 must not start.
 
 ## 8. Next work sequence
 
-1. Review this document and accept, reject or revise the proposed release stages and PH1-D01 through PH1-D12.
+1. Review this document and accept, reject or revise the proposed release stages and PH1-D01 through PH1-D13, using the [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md) for SD-OD-01 through SD-OD-11.
 2. Update Product Requirements, Feature Backlog, Decisions and Acceptance Criteria with only the confirmed choices.
 3. Update the Master Plan and mark Phase 1 exit items complete only when evidence/approval exists.
 4. Start Phase 2 UX after explicit Phase 1 approval.
@@ -182,6 +186,8 @@ A proposal or a completed research document cannot satisfy owner approval. Until
 - [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md)
 - [Recently Deleted research](research/RECENTLY_DELETED_AND_TRASH.md)
 - [File operations research](research/FILE_OPERATIONS.md)
+- [Smart Delete swipe triage research](research/SMART_DELETE.md)
+- [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md)
 
 ---
 **Completion note:** This document advances Phase 1 planning only. All app/runtime/build checks remain NOT RUN; no feature is approved by this proposal.

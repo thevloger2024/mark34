@@ -69,8 +69,10 @@ These requests are captured in [FEATURE_BACKLOG.md](FEATURE_BACKLOG.md). Exact c
 - **CAND-006 — Hidden Album:** app-local visibility-only markers hide selected items from all normal Leaf Gallery surfaces while preserving originals. It is not encryption, a lock or a Private Vault; other apps may still access shared originals. Exact navigation, batch/undo and stale-item policy remain open.
 - **CAND-007 — Private Vault:** proposed app-private storage with authenticated encryption for media and metadata, Android Keystore-protected keys and system biometric/device-credential authentication. Key invalidation, hardware level, large-file streaming, backup/device-transfer exclusion, uninstall loss, recovery export and original-preservation policy remain open.
 - **CAND-009 — File operations:** user-initiated Move, Copy, Rename, Share and Delete for accessible local photos/videos. MediaStore ownership and system consent, SAF provider capability flags, stream-copy integrity, content-URI Sharesheet grants, destination collisions and CAND-008 trash/permanent-delete separation remain open.
+- **CAND-023 — Smart Delete:** dedicated, user-opened full-screen photo triage. Right swipe = Keep/Skip; left swipe = mark for review only; provide Undo and visible buttons; inspect/unmark the local queue before a separate Android system-trash confirmation. Photos-only is the starting proposal. Video support, filters/scope, ordering, favourites, session resume and minimum Android version remain open owner decisions. See [Smart Delete research](research/SMART_DELETE.md).
 
 These candidates have not been approved for the first release. No database/library, permission, UI or implementation decision follows from their appearance here. See [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md) and [Offline Local Search research](research/LOCAL_SEARCH.md). See [Duplicate Detection research](research/DUPLICATE_DETECTION.md). See [Hidden Album research](research/HIDDEN_ALBUM.md) and [File Operations research](research/FILE_OPERATIONS.md).
+ See [Smart Delete swipe triage research](research/SMART_DELETE.md).
 
 ## 7. Android media access
 

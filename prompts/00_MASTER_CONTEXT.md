@@ -72,3 +72,16 @@ Acknowledge these constraints and wait for an approved task. Do not build the ap
 - Share via system Sharesheet using content:// URIs and temporary read grants. Never use file:// URIs or raw filesystem paths; no automatic upload.
 - Delete must distinguish CAND-008 trash/restore from permanent deletion and honor system/provider consent. Do not request MANAGE_MEDIA or MANAGE_EXTERNAL_STORAGE to bypass prompts.
 - Exclude Hidden Album and Private Vault content from ordinary bulk actions/sharing by default. No new permissions, provider, dependency, database, manifest change or Android code is approved during Phase 1.
+
+
+## Smart Delete constraints — CAND-023 (research only)
+
+- Read docs/research/SMART_DELETE.md, docs/research/RECENTLY_DELETED_AND_TRASH.md and docs/SMART_DELETE_OWNER_DECISIONS.md before proposing UX or implementation. Treat SD-OD-01 through SD-OD-11 as non-binding proposals until the owner explicitly approves them. CAND-023 remains Pending; do not implement during Phase 1.
+- The user deliberately opens Smart Delete; show one currently accessible photo at a time. Right swipe = Keep/Skip. Left swipe = Mark for review only. Provide visible buttons and Undo.
+- Swiping never trashes/deletes/moves/renames or mutates the original. Use a local decision queue; final review must allow each photo to be inspected and unmarked.
+- Only after a distinct in-app confirmation may an API-30+ MediaStore.createTrashRequest flow request Android system consent. Handle the activity result, cancellation, denial and provider outcomes; never call permanent-delete from Smart Delete. A swipe is never consent.
+- Re-query current MediaStore access on resume and before commit; Android 14+ selected/partial access and URI grants can change or expire. Validate each queued media identity; skip stale/inaccessible items rather than targeting a replacement.
+- Connect successful trash with CAND-008 Recently Deleted and actual DATE_EXPIRES when available. Before API 30, disable removal until a separately approved and verified CAND-008 fallback exists.
+- Photos-only is the starting proposal. Month/screenshot filters and session resume are inspirations to evaluate, not approved defaults. Do not add Pixder's up-swipe favourite behaviour unless the owner explicitly asks.
+- Exclude inaccessible, hidden, vault and already-trashed items by default. Keep all triage local/offline; no AI scoring, upload, API, backend, analytics, ads, telemetry, INTERNET permission, broad storage permission, database or dependency is approved.
+- Preserve project phase gates, privacy rules, existing app workflows and all other MARK repositories.
