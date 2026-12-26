@@ -45,6 +45,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Draft acceptance criteria and verification matrix for confirmed requirements.
 - [x] Capture dual online/offline direction and on-device image enhancement/background-removal requests.
 - [x] Research candidate image models, licences, sizes and device-verification limits.
+- [x] Refresh CAND-021/022 research with U²-Netp/U²-Net/ORMBG, task-specific enhancement candidates, current LiteRT CompiledModel/Play-services runtime guidance and NNAPI deprecation (research only; no model, runtime or dependency selected).
 - [x] Research built-in offline video editing options, codec/trim risks and dependency evaluation.
 - [x] Record Liquid Glass UI direction and research Android blur fallbacks/performance.
 - [x] Research private vault storage, Keystore, biometric authentication and recovery risks.

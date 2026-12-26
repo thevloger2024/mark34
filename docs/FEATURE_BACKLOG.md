@@ -35,6 +35,8 @@ CAND-021 and CAND-022 record the requested built-in background removal and image
 
 See [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md) for model sizes, licences, benchmark caveats and the small-vs-high-quality trade-off.
 
+**Scope clarification proposed for owner review (not yet approved):** CAND-012 covers conventional manual, non-ML editing controls; CAND-021 covers background segmentation/removal; CAND-022 would cover model-assisted, task-specific enhancement such as low-light correction, denoising and super-resolution. The current CAND-022 table wording still mentions “basic controls”; do not treat that overlap as resolved until the owner accepts or revises this proposal. CAND-017 generative/object removal remains a separate candidate.
+
 CAND-013 remains Pending. Android Media3 Transformer documents local trim, crop, rotate, scale, overlays/effects, audio processing, format conversion and export. Speed-change export, split/join and multi-track music mixing require additional verification. See [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md).
 
 CAND-008 — Recently Deleted is now under technical research. Android 11+ MediaStore can move media to trash and restore it with system confirmation; permanent deletion uses a distinct system request. The provider's expiry is typically around 30 days but must be read from DATE_EXPIRES. Older Android fallback may need a verified app-private copy, additional storage and an uninstall-loss warning. Exact behaviour and retention remain Pending. See [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md).
