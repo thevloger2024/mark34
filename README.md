@@ -52,6 +52,7 @@ The exact online-only features are still to be defined. Online connectivity does
 ## Phase 1 planning package
 
 - [Phase 1 plan](docs/PHASE_1_PLAN.md)
+- [Phase 1 gap analysis and proposed first-release baseline](docs/PHASE_1_GAP_ANALYSIS.md)
 - [File tree](docs/FILE_TREE.md)
 - [Plan tree](docs/PLAN_TREE.md)
 - [Prompt tree](docs/PROMPT_TREE.md)
@@ -82,7 +83,7 @@ The exact online-only features are still to be defined. Online connectivity does
 
 ## Current status
 
-Phase 0 documentation is established. Phase 1 planning is prepared; remaining feature discovery and first-release approval are in progress. Acceptance criteria are drafted, but app/runtime tests are NOT RUN because no Android implementation/build exists yet.
+Phase 0 documentation is established. Phase 1 planning and technical research are prepared; the proposed gap analysis is available for owner review, while remaining product decisions and first-release approval are in progress. Acceptance criteria are drafted, but app/runtime tests are NOT RUN because no Android implementation/build exists yet.
 
 ## Google AI Studio workflow
 
