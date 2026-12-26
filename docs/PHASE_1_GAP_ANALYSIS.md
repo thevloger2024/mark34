@@ -89,6 +89,7 @@ This is a conservative proposal to help prioritize the 22 backlog candidates. It
 
 - CAND-001 Timeline, CAND-002 Albums/Folders and CAND-003 Favourites/Sorting after their exact UI/defaults are approved.
 - CAND-004 offline metadata search with only the approved searchable fields.
+- CAND-023 Smart Delete full-screen photo triage (right = Keep/Skip; left = mark for review only; Undo and final reviewed queue before system trash). Candidate staging and exact scope remain an owner decision.
 - Basic non-destructive photo adjustments.
 - Selected sharing/copy/rename/move actions only after the exact destination, ownership and consent rules are approved.
 
@@ -122,6 +123,7 @@ If the owner wants a different priority order, the backlog and acceptance criter
 | PH1-D10 | Hidden Album versus Private Vault | Keep them separate; Hidden Album is not security; Vault gets a separate threat-model approval | Privacy wording and security architecture |
 | PH1-D11 | Timeline, Albums and Search defaults | Decide home screen, grouping, folder hierarchy, filters, matching and history | Phase 2 screen design |
 | PH1-D12 | Distribution target | Decide Play Store, private APK distribution or both | Permission declarations, signing and release checks |
+| PH1-D13 | Smart Delete scope and safety flow | Review photos-only first scope; right = Keep/Skip, left = queue only, Undo, inspect/unmark queue, then Android system trash consent; defer videos and pre-API-30 deletion until separately resolved | Phase 2 UX, CAND-008 integration and acceptance approval |
 
 The target handset mentioned in the repository research is a test target, not by itself a complete Android compatibility matrix. The minimum supported API and distribution route must still be selected.
 
@@ -163,6 +165,7 @@ A proposal or a completed research document cannot satisfy owner approval. Until
 - [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md)
 - [Recently Deleted research](research/RECENTLY_DELETED_AND_TRASH.md)
 - [File operations research](research/FILE_OPERATIONS.md)
+- [Smart Delete swipe triage research](research/SMART_DELETE.md)
 
 ---
 **Completion note:** This document advances Phase 1 planning only. All app/runtime/build checks remain NOT RUN; no feature is approved by this proposal.

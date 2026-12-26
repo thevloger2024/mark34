@@ -184,3 +184,15 @@ Append significant decisions with date, rationale, source and status.
 - Sources: https://developer.android.com/training/data-storage/shared/media ; https://developer.android.com/reference/android/provider/MediaStore ; https://developer.android.com/reference/android/provider/DocumentsContract ; https://developer.android.com/training/secure-file-sharing/share-file ; https://developer.android.com/reference/androidx/core/content/FileProvider
 - Status: Research only. CAND-009 remains Pending. Exact media types, destinations, collisions, batch UX, fallback move, share metadata/hidden-vault policy and minSdk remain open. No permission, dependency, provider, UI, manifest change or app code approved.
 - Research document: [File Operations](research/FILE_OPERATIONS.md).
+
+
+## D-029 — Smart Delete swipe triage research
+
+- 2026-12-26 — The owner requested a dedicated Smart Delete page where each photo is displayed full-screen; right swipe keeps/skips, and left swipe marks the photo for deletion.
+- Research compared a reported Google Photos swipe-cleanup prototype (APK teardown reporting) with swipe-cleaner app flows (Pixder, Photo Rescue and Oust). The reusable pattern is one-item-at-a-time triage, progress, undo and a separate review queue. The Google Photos source is prototype reporting, not proof of general availability.
+- **Proposed safety decision:** a swipe records a local decision only. Right = Keep/Skip; left = Mark for review. Never delete/trash during a swipe. The user must inspect the full queue, may unmark items, then make a distinct in-app confirmation followed by Android system consent before media moves to Recently Deleted.
+- On Android 11 / API 30+, MediaStore system trash request is the preferred platform route and must be handled through the OS confirmation flow. Permanent deletion is out of scope. Connect to CAND-008; do not request MANAGE_MEDIA to bypass confirmation.
+- Before API 30, CAND-008's older-version fallback remains unresolved. Smart Delete must not silently delete; disable the commit action until a safe, approved, tested fallback exists.
+- Proposed first scope: photos only; video support, filters, ordering, favourite policy, session persistence, batching, minSdk and staging priority remain open owner decisions.
+- No Android code, UI, permission, dependency, database, manifest or network integration is approved. CAND-023 remains Pending; this is not release approval.
+- Research: [Smart Delete swipe triage](research/SMART_DELETE.md); platform: https://developer.android.com/reference/android/provider/MediaStore and https://developer.android.com/training/data-storage/shared/media; interaction examples listed in the research note.
