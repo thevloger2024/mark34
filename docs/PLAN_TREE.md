@@ -18,9 +18,10 @@ MARK 34 — LEAF GALLERY
 │   │   ├── Offline local metadata search (CAND-004)
 │   │   ├── Duplicate/similar media detection (CAND-005)
 │   │   ├── Hidden Album visibility and privacy boundary (CAND-006)
-│   │   └── File actions: MediaStore/SAF ownership, consent, copy/move/share/delete (CAND-009)
+│   │   ├── File actions: MediaStore/SAF ownership, consent, copy/move/share/delete (CAND-009)
 │   │   └── Smart Delete swipe triage, Undo, review queue and system-trash safety (CAND-023; Pending)
 │   ├── Phase 1 gap analysis and proposed release staging [READY FOR OWNER REVIEW]
+│   │   └── Smart Delete Owner Decision Brief: SD-OD-01 through SD-OD-11 [OWNER REVIEW PENDING]
 │   ├── P1.6 Prioritize P0/P1/P2/out-of-scope [OWNER DECISION PENDING]
 │   ├── P1.7 Obtain first-release approval
 │   └── Testability deliverables
