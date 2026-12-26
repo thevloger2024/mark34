@@ -1,3 +1,25 @@
+### Append-only commit and PR reference — 2026-12-26 15:37:07 IST
+
+- **MARK34-20261226-08 — Phase 1 plan consistency cleanup:** branch `docs/phase1-plan-consistency-2026`; implementation commit `fe3f19ab51904ca839582f83af2eb3f89dd5a0f6`; PR [#7](https://github.com/thevloger2024/mark34/pull/7).
+
+This follow-up records the exact implementation commit and review PR. No historical changelog entry was rewritten.
+
+## MARK34-20261226-08 — 2026-12-26 15:36:20 IST — Phase 1 plan consistency cleanup
+
+- **Requester / approval:** Project owner instructed continued MARK 34 work. This is a documentation consistency correction only; no requirements, feature priorities or approvals are changed.
+- **Actor / tool:** ChatGPT (GPT-6), GitHub-connected documentation workflow.
+- **Status:** IMPLEMENTED — consistency fix committed to a focused review PR; not merged.
+- **Reason / plan / acceptance criteria:** Keep the Phase 1 decision register and plan tree internally consistent after Smart Delete (CAND-023) was added.
+- **Before → after / user-visible impact:** The Phase 1 gap analysis referred to 22 candidates despite the backlog containing CAND-001 through CAND-023, repeated PH1-D12 twice, and the plan tree contained two conflicting Current status summaries (one omitted PH1-D13). It now states 23 candidates, has a single PH1-D12 row, and uses one consolidated current-status statement listing PH1-D01 through PH1-D13. No feature behaviour or status changed.
+- **Affected app / route / workflow:** MARK 34 / Leaf Gallery Phase 1 requirements planning and plan navigation.
+- **Exact files (added / modified / deleted):** Modified `docs/PHASE_1_GAP_ANALYSIS.md`, `docs/PLAN_TREE.md`, and this `docs/CHANGELOG.md`. Added: NONE. Deleted: NONE.
+- **Protected-workflow and security impact:** No source code, UI, AndroidManifest, permission, Gradle/dependency, model, database, network client, signing, APK/AAB, user media or other MARK repository changed.
+- **Branch / commit / PR / merge SHA:** Branch `docs/phase1-plan-consistency-2026`; commit/PR reference to be appended after publication; merge SHA: PENDING.
+- **Checks:** All 23 backlog candidate IDs cross-checked — PASS. PH1-D01..D13 rows and counts checked — PASS. Duplicate PH1-D12 removed while retaining the full distribution/target API row — PASS. Plan tree now contains one current-status summary — PASS. Android build/lint/runtime/device tests — NOT RUN (documentation-only; no Android source/build exists).
+- **Deployment:** Production app/site impact: NONE. Android build, APK/AAB release and deployment: NOT RUN.
+- **Owner approval:** Owner requested continuation; no requirement, feature, priority or release decision was made.
+- **Rollback:** Revert this documentation-only commit.
+- **Remaining risks / follow-up:** Phase 1 remains open pending owner decisions PH1-D01 through PH1-D13 and overall first-release approval.
 ### Append-only commit and PR reference — 2026-12-26 15:13:25 IST
 
 - **MARK34-20261226-07 — On-device image model and LiteRT runtime research refresh:** branch `docs/phase1-image-model-research-2026`; implementation commit `5efc54b5fd13b3dd1e923dde9da49ffe6f66543b`; PR [#5](https://github.com/thevloger2024/mark34/pull/5).
