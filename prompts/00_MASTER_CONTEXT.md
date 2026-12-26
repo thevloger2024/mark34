@@ -76,7 +76,7 @@ Acknowledge these constraints and wait for an approved task. Do not build the ap
 
 ## Smart Delete constraints — CAND-023 (research only)
 
-- Read docs/research/SMART_DELETE.md and docs/research/RECENTLY_DELETED_AND_TRASH.md before proposing UX or implementation. CAND-023 remains Pending; do not implement during Phase 1.
+- Read docs/research/SMART_DELETE.md, docs/research/RECENTLY_DELETED_AND_TRASH.md and docs/SMART_DELETE_OWNER_DECISIONS.md before proposing UX or implementation. Treat SD-OD-01 through SD-OD-11 as non-binding proposals until the owner explicitly approves them. CAND-023 remains Pending; do not implement during Phase 1.
 - The user deliberately opens Smart Delete; show one currently accessible photo at a time. Right swipe = Keep/Skip. Left swipe = Mark for review only. Provide visible buttons and Undo.
 - Swiping never trashes/deletes/moves/renames or mutates the original. Use a local decision queue; final review must allow each photo to be inspected and unmarked.
 - Only after a distinct in-app confirmation may an API-30+ MediaStore.createTrashRequest flow request Android system consent. Handle the activity result, cancellation, denial and provider outcomes; never call permanent-delete from Smart Delete. A swipe is never consent.
