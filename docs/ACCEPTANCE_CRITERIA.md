@@ -201,3 +201,24 @@ All checks are planned, not completed. Destination scope, batch UX, name collisi
 ## 17. Current execution status
 
 No Android source tree or release artifact exists in the inspected repository. Therefore every runtime/build criterion is **NOT RUN**, not PASS. This is a verification plan, not proof that the app has already passed.
+
+
+## 18. Smart Delete candidate verification (CAND-023; Pending)
+
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| Intentional entry | Smart Delete starts only after an explicit user action; no scheduled/automatic cleanup. | Navigation and background-run audit. | NOT RUN |
+| Eligible media and counts | Only currently accessible photos are shown; partial access is labelled honestly and progress totals match the eligible query. | Full/partial/denied/revoked permission matrix and MediaStore comparison. | NOT RUN |
+| Full-screen presentation | One photo at a time, correct aspect ratio, zoom/details where approved, clear progress and responsive image loading. | Large/small image fixtures, orientation, slow provider and performance tests. | NOT RUN |
+| Right = Keep / Skip | The source file and metadata remain unchanged; decision is recorded locally. | Hash and metadata before/after both swipe and button actions. | NOT RUN |
+| Left = Mark for review | The item is added to a review queue only. No MediaStore trash/delete or file mutation happens on the gesture. | Instrument provider calls; assert no mutation while triaging. | NOT RUN |
+| Undo and accessible controls | Undo reverses the previous decision; visible Keep/Mark buttons and TalkBack route work without gestures. | Gesture boundary, rapid input, TalkBack and touch-target tests. | NOT RUN |
+| Final review | Queue lists all selected items, allows inspect/unmark, displays accurate count and does not call OS deletion before explicit confirmation. | Queue state and provider interaction tests. | NOT RUN |
+| System-confirmed trash | API 30+ invokes the system trash consent only after final review; cancellation/denial preserves media and accurately reports outcome. | Approve/cancel/deny tests and MediaStore state verification. | NOT RUN |
+| Recently Deleted integration | Confirmed items appear in CAND-008 restore flow; actual provider expiry is read where available; no fixed 30-day promise. | Trash/restore tests and DATE_EXPIRES checks. | NOT RUN |
+| Permanent delete exclusion | Smart Delete never invokes permanent-delete request or silently purges items. | Source/API audit and provider instrumentation. | NOT RUN |
+| Unsupported Android fallback | Before API 30, no silent delete occurs; action is unavailable until a CAND-008 fallback is approved and verified. | Pre-API-30 device/emulator test and API-call audit. | NOT RUN |
+| Privacy and offline | No media upload, AI/API call, analytics, ads or telemetry; triage works offline. | Merged manifest/dependency/source review and network-disabled runtime capture. | NOT RUN |
+| Lifecycle and stale media | Permission revocation, media removal/move, process death and storage errors do not target a stale or different item. | Resume/process-death/volume removal/provider-failure tests. | NOT RUN |
+
+CAND-023 remains a Phase 1 research candidate. No Android implementation exists in the inspected repository; all runtime/build/device checks are NOT RUN. See [Smart Delete research](research/SMART_DELETE.md).

@@ -1,3 +1,19 @@
+## MARK34-20261226-04 — 2026-12-26 13:10:29 IST — Smart Delete source-of-truth and tree consistency
+
+- **Requester / approval:** Project owner asked to continue the Smart Delete work. Scope: consolidate the candidate across all source-of-truth documents and align the research tree; no app implementation, first-release scope or release approval.
+- **Actor / tool:** ChatGPT (GPT-6), GitHub-connected documentation workflow.
+- **Status:** IMPLEMENTED — documentation-only consolidation. CAND-023 remains PENDING.
+- **Reason / plan / acceptance criteria:** Restore and retain the original Smart Delete planning records in the active PR, expose the new research file in the file tree, and make the proposed P2 staging explicit. Acceptance: Master Plan, backlog, acceptance criteria, rules, decisions, gap analysis, file tree and changelog all preserve CAND-023; P2 is labelled as non-binding.
+- **Before → after / user-visible impact:** The active review branch now contains the complete first planning batch together with follow-on research and handoff updates. Smart Delete remains a research candidate. The gap analysis recommends P2 because deletion safety depends on CAND-008 and platform testing, without treating this recommendation as owner approval. No app behaviour changed.
+- **Exact files (added / modified / deleted):** Modified: docs/MASTER_PLAN.md, docs/FEATURE_BACKLOG.md, docs/ACCEPTANCE_CRITERIA.md, docs/PROJECT_RULES.md, docs/DECISIONS.md, docs/PHASE_1_GAP_ANALYSIS.md, docs/FILE_TREE.md and this docs/CHANGELOG.md entry. Added/deleted: NONE.
+- **Protected-workflow/security impact:** No Kotlin/Compose source, manifest, permission, Gradle, dependency, database, network client, media, analytics, AI API, signing, APK/AAB, release workflow or other MARK repository changed. No deletion is performed on swipe; final trash remains gated by in-app review and Android system confirmation.
+- **Branch / commit / PR / merge SHA:** Branch docs/mark34-smart-delete-plan; existing Draft PR #4 https://github.com/thevloger2024/mark34/pull/4; this consolidation commit follows the existing review branch; merge SHA: PENDING.
+- **Checks:** All eight source-of-truth paths checked for CAND-023; tree includes docs/research/SMART_DELETE.md — PASS. Build/lint/unit/UI/offline/permission/device tests — NOT RUN (documentation-only; no Android source/build exists).
+- **Deployment:** Production app impact: NONE; deployment: NOT RUN.
+- **Owner approval:** Owner requested continued planning. P2 is a recommendation only; PH1-D13, video/scope/filter/order/resume decisions remain open.
+- **Rollback:** Revert this documentation commit or close/revert Draft PR #4; no app binary, original media or runtime settings changed.
+- **Remaining risks / follow-up:** Validate the full PR diff against main and keep the PR Draft until required owner decisions and phase gates are complete.
+
 ## MARK34-20261226-03 — 2026-12-26 13:07:07 IST — Smart Delete research validation and planning integration
 
 - **Requester / approval:** Project owner asked to continue the Smart Delete work. Scope: strengthen research and align the existing planning/handoff documents; no feature implementation, release or first-release priority approval.

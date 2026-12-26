@@ -33,7 +33,8 @@ mark34/
 │       ├── LOCAL_SEARCH.md
 │       ├── DUPLICATE_DETECTION.md
 │       ├── HIDDEN_ALBUM.md
-│       └── FILE_OPERATIONS.md
+│       ├── FILE_OPERATIONS.md
+│       └── SMART_DELETE.md
 └── prompts/
     ├── README.md
     ├── 00_MASTER_CONTEXT.md
