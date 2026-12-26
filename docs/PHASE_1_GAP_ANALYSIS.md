@@ -188,6 +188,7 @@ A proposal or a completed research document cannot satisfy owner approval. Until
 - [File operations research](research/FILE_OPERATIONS.md)
 - [Smart Delete swipe triage research](research/SMART_DELETE.md)
 - [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md)
+- [Smart Delete acceptance criteria and verification matrix](ACCEPTANCE_CRITERIA.md#18-smart-delete-candidate-verification-cand-023-pending)
 
 ---
 **Completion note:** This document advances Phase 1 planning only. All app/runtime/build checks remain NOT RUN; no feature is approved by this proposal.
