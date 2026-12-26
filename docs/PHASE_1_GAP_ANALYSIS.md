@@ -23,8 +23,8 @@ The project owner asked that the work already in progress continue. This batch t
 | Network | Online + offline operating direction; exact connected-mode functions unspecified; no INTERNET permission/client by default | Partially defined |
 | Stack | Kotlin + Jetpack Compose; one Activity/one app module proposed for first release | Recommended stack |
 | UI direction | Liquid Glass-inspired, adaptive, accessible, with blur fallback | Visual direction confirmed; screens not designed |
-| Android media access | MediaStore/ContentResolver research; full and selected/partial access differences documented | Research complete; product access model pending |
-| Feature feasibility | Research exists for image tools, video editing, timeline, folders, search, duplicates, Hidden Album, Vault, Trash and file operations | Research complete; release scope pending |
+| Android media access | MediaStore/ContentResolver; API 33 granular permissions; API 34+ partial/reselection; Android 16/API 36 app-owned-media behaviour; 2026 Play target API policy | Research refreshed 2026-12-26; PH1-D01 full-vs-selected, PH1-D02 minSdk/device range and PH1-D12 distribution remain pending |
+| Feature feasibility | Research exists for image tools, conventional offline photo editor, video editing, timeline, folders, search, duplicates, Hidden Album, Vault, Trash, file operations and local gallery performance | Research complete; release scope pending; CAND-010/011/012 remain Pending |
 | Acceptance criteria | Draft verification matrix exists | Drafted; all runtime/build checks NOT RUN |
 | Android implementation | No Android source tree, Gradle build or manifest in the repository tree | Not started |
 
@@ -34,9 +34,11 @@ Phase 0 is complete. Phase 1 remains in progress. Phases 2–6 have not started.
 
 The following technical discovery is already recorded and does not need to be repeated before the owner reviews the requirements:
 
-- Android media permission and MediaStore/ContentResolver access, including Android 14+ selected/partial access.
+- Android media permission and MediaStore/ContentResolver access, including API 33 granular image/video permissions, API 34+ selected/partial/reselection, Android 16/API 36 app-owned-media deselection and the current Google Play target API rule (refreshed 2026-12-26).
+- Large-library performance and playback lifecycle risks for CAND-010/CAND-011, documented as research only; candidates remain Pending and no library/player dependency is selected.
 - Kotlin + Compose versus Rust/NDK and the AI Studio handoff considerations.
 - On-device image enhancement/background-removal candidates and their size/device caveats.
+- CAND-012 conventional non-ML photo editing: preview-sized decode, transform/color-matrix feasibility, EXIF/orientation safeguards and atomic new-copy export (refreshed 2026-12-26).
 - Local video editing feasibility and Media3 Transformer risks.
 - Liquid Glass design direction and accessibility/performance fallbacks.
 - Timeline, folders/albums, favourites and sorting.
@@ -46,6 +48,8 @@ The following technical discovery is already recorded and does not need to be re
 - Private Vault encryption, Keystore, authentication, key invalidation, backup/device-transfer and recovery risks.
 - Recently Deleted, system trash, actual expiry and older-Android fallback risks.
 - MediaStore/SAF ownership, consent, copy/move/rename/share/delete safeguards.
+- Local gallery performance: bounded/cancellable queries, API-aware thumbnails, memory/cache safety, Compose lazy item identity and foreground-only video player lifecycle (refreshed 2026-12-26).
+- Conventional CAND-012 photo editing pipeline; no model or image library was selected. The overlap between current CAND-012 and CAND-022 wording remains an open backlog cleanup item.
 
 “Research complete” means a technical study is documented. It does not mean that the feature is approved, implemented, tested or release-ready.
 
@@ -57,7 +61,8 @@ These are recommended defaults for discussion. They do not change the confirmed 
 |---|---|---|
 | App architecture | Kotlin + Jetpack Compose; one Activity and one app module initially | Matches the selected native Android/AI Studio direction; avoid extra architecture until justified |
 | Media source | MediaStore Images and Video collections through ContentResolver | Uses Android's shared-media model; respect current full/selected/partial permission |
-| Permission principle | Request only the access needed for the approved gallery scope; re-check on resume | Prevent stale or inaccessible media from appearing |
+| Permission principle | Request only access needed for the eventual full-gallery or selected-only scope; re-check permissions and MediaStore results on resume | Android 14+ partial access and Android 16 app-owned-media deselection can make previously visible items inaccessible |
+| SDK policy | Keep minSdk, targetSdk and compileSdk separate; no value is chosen here | The current Google Play target API rule (new apps/updates) is API 36+ from 2026-08-31; this does not make minSdk API 36 |
 | File paths | Use content URIs and provider APIs; never construct raw paths from RELATIVE_PATH | Avoid scoped-storage and stale-path errors |
 | Network | Keep INTERNET permission and network clients absent in the first baseline | “Works online and offline” can mean local features continue to work in either condition; connected-only features need a named owner-approved purpose |
 | AI | No hosted AI API of any provider, remote inference or media upload | Absolute project constraint |
@@ -71,6 +76,9 @@ These are recommended defaults for discussion. They do not change the confirmed 
 | Recently Deleted | Prefer Android's user-confirmed MediaStore trash/restore on supported versions; defer app-managed older-version fallback until separately approved | Avoid unsafe copy/delete and uninstallation data-loss surprises |
 | File operations | Use ownership-aware MediaStore/SAF APIs, provider capability checks and system consent | No silent overwrite, unsupported Move fallback or permanent deletion |
 | App size | Measure actual release APK/AAB before setting an MB target | No reliable build baseline exists yet |
+| Gallery performance | Start with MediaStore + platform thumbnails, bounded query/decode work and lazy Compose layouts; evaluate optional libraries only after profiling | Avoid full-resolution grid decodes, stale cached media and unnecessary dependencies; choose numeric budgets on the actual target device |
+| Photo editing | Prefer a platform-first Bitmap/Canvas/Matrix/ColorMatrix pipeline, preview-sized decode and Save Copy; keep source immutable | Lower dependency/model cost than on-device ML, but final export memory, format fidelity, EXIF orientation and metadata privacy still require device tests |
+| Video playback | Candidate: local foreground playback with lifecycle-bound Media3 player; release decoder when viewer closes | No background service, streaming module, or playback UX is approved; verify release size and codec compatibility in Phase 3 |
 
 ## 5. Suggested first-release staging — not approved
 
@@ -99,7 +107,7 @@ This is a conservative proposal to help prioritize the 22 backlog candidates. It
 - CAND-006 Hidden Album, with the non-security disclosure and all-surface filtering.
 - CAND-008 Recently Deleted, including the supported Android range and retention/fallback policy.
 - CAND-013 advanced video editing, collage/slideshow, memories, widgets and smart categories.
-- CAND-021 background removal and CAND-022 advanced enhancement only after model/device/size validation.
+- CAND-021 background removal and CAND-022 model-based enhancement only after model/device/size validation. CAND-012 conventional manual editing remains a separate pending candidate.
 
 ### Separate security gate
 
@@ -111,8 +119,8 @@ If the owner wants a different priority order, the backlog and acceptance criter
 
 | Decision ID | Required decision | Suggested starting point | Blocks |
 |---|---|---|---|
-| PH1-D01 | Full device gallery or user-selected media only? | Full gallery is consistent with the stated gallery purpose; confirm before choosing permissions | Permission model and Play declaration |
-| PH1-D02 | Minimum Android version and supported device matrix | Test the documented target handset, then select a support range based on required features | Manifest, permissions, APIs and compatibility |
+| PH1-D01 | Full device gallery or user-selected media only? | Full gallery fits the product direction, but broad access triggers the Play declaration review; Photo Picker-only means a selected-item experience rather than continuous full-library browsing | Permission model, gallery promises and Play declaration |
+| PH1-D02 | Minimum Android version and supported device matrix | Choose minSdk from actual device targets and required features; do not confuse it with targetSdk. If submitting to Google Play on 2026-12-26, the current new-app/update target requirement is API 36+ | Manifest, permissions, APIs and compatibility |
 | PH1-D03 | First-release media scope | Photos and videos only; use SAF only for separately approved document/Downloads flows | Media queries and screens |
 | PH1-D04 | First-release P0/P1/P2 list | Review the staged proposal in Section 5 | Phase 1 sign-off |
 | PH1-D05 | What does “online mode” actually do? | No online-only function in the first release; keep all gallery tools local/offline | INTERNET permission and network architecture |
@@ -124,8 +132,18 @@ If the owner wants a different priority order, the backlog and acceptance criter
 | PH1-D11 | Timeline, Albums and Search defaults | Decide home screen, grouping, folder hierarchy, filters, matching and history | Phase 2 screen design |
 | PH1-D12 | Distribution target | Decide Play Store, private APK distribution or both | Permission declarations, signing and release checks |
 | PH1-D13 | Smart Delete scope and safety flow | Review [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md) and explicitly accept/revise SD-OD-01 through SD-OD-11: media type, accessible MediaStore scope, filters, sort order, favourites/protected groups, pause/resume, batch queue commit, storage estimate, API 30+ trash boundary, SAF scope and priority. All recommended defaults remain proposals until the owner decides. | Phase 2 UX, CAND-008 integration and acceptance approval |
+| PH1-D12 | Distribution target | Decide Google Play, private APK distribution or both. For Play new-app/update submissions, current target API is 36+ from 2026-08-31; re-check at submission | Permission declarations, signing and release checks |
 
-The target handset mentioned in the repository research is a test target, not by itself a complete Android compatibility matrix. The minimum supported API and distribution route must still be selected.
+The target handset mentioned in the repository research is a test target, not by itself a complete Android compatibility matrix. The minimum supported API (minSdk) and distribution route must still be selected. A Google Play targetSdk requirement does not force minSdk to the same API level.
+
+### Platform-policy facts checked 2026-12-26
+
+- Android 13 / API 33 introduced separate `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO` permissions for apps targeting API 33+.
+- Android 14 / API 34 introduced Selected Photos Access; a custom gallery picker must explicitly handle partial access/reselection and `READ_MEDIA_VISUAL_USER_SELECTED`.
+- On Android 16 / API 36, when the app targets API 36+, app-owned media can be preselected in the selected-media dialog but users may deselect it, revoking access.
+- Google Play requires API 36+ for new app and app-update submissions from 2026-08-31. This applies to Play submission, not the minimum Android version on a user's phone.
+
+Official source links and the full permission test matrix are recorded in [Android media access research](research/ANDROID_MEDIA_ACCESS.md) and [Acceptance Criteria](ACCEPTANCE_CRITERIA.md). These facts do not choose PH1-D01, PH1-D02 or PH1-D12.
 
 ## 7. Phase 1 exit conditions
 
@@ -134,7 +152,8 @@ Phase 1 can close only after all of the following are true:
 - The owner has reviewed the staged first-release proposal and confirmed or replaced the P0/P1/P2 list.
 - Full-gallery versus selected-media access and the minimum supported Android version are defined.
 - Exact online-only functionality is named, or the first release is explicitly approved to have no online-only feature.
-- Photo enhancement and background-removal scope, model choice/delivery and device/size limits are resolved or explicitly deferred.
+- CAND-012 exact photo editor controls, output format, EXIF metadata allowlist, memory/quality criteria and Save Copy UX are approved or explicitly deferred.
+- CAND-021 background-removal and CAND-022 model-based enhancement scope, model choice/delivery and device/size limits are resolved or explicitly deferred.
 - Required file actions, Recently Deleted policy and media-scope boundaries are defined.
 - Vault and Hidden Album have separate, honest security expectations.
 - Each approved first-release feature has a stable requirement ID and testable acceptance criteria.
@@ -162,6 +181,7 @@ A proposal or a completed research document cannot satisfy owner approval. Until
 - [Acceptance Criteria](ACCEPTANCE_CRITERIA.md)
 - [Android media access research](research/ANDROID_MEDIA_ACCESS.md)
 - [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md)
+- [Photo Editing Pipeline research](research/PHOTO_EDITING_PIPELINE.md)
 - [Video editing research](research/VIDEO_EDITING_TOOLS.md)
 - [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md)
 - [Recently Deleted research](research/RECENTLY_DELETED_AND_TRASH.md)

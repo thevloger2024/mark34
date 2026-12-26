@@ -71,15 +71,42 @@ All tests are planned, not completed. Exact threat model, hardware fallback, min
 
 ## 7. Permission scenario matrix
 
+The runtime status of every check in this section is **NOT RUN** until an Android application source/build and approved support range exist.
+
 | Scenario | Expected result |
 |---|---|
-| Fresh install | No assumed access; explain and request at appropriate point. |
-| Full media permission | Permitted local photos/videos appear. |
-| Selected/partial permission | Only selected/accessible items appear. |
-| Denied permission | No media exposed; no crash; clear explanation. |
-| Permission changed in Settings | Recheck and refresh on resume. |
-| Item becomes unavailable | Remove stale item or show clear unavailable state. |
-| Empty library | Clear empty state; no crash. |
+| Fresh install | No assumed access; explain the purpose and request access only when the user enters the relevant gallery feature. |
+| API 32 and lower (only if in minSdk range) | Use the legacy media-read permission path appropriate to the actual OS; do not assume scoped-storage behaviour is identical on all API levels. |
+| Android 13 / API 33 | Images and videos are separate permission scopes. Images-only access must not expose videos, and video-only access must not expose images. |
+| Android 14–15 / API 34–35 full access | The full accessible MediaStore library appears for the granted media types. |
+| Android 14–15 / API 34–35 selected access | Only currently selected items appear; the UI must state that the visible set may be incomplete and offer a user-initiated reselection action. |
+| Android 16 / API 36, target API 36+ | App-owned media may be preselected in the system selected-media dialog. If the user deselects an app-owned item, the app must treat access as revoked and remove stale content/counts/thumbnails. |
+| Denied / revoked | No inaccessible media or cached preview is exposed; no crash; a clear explanation and user-controlled settings/retry path are shown. |
+| Access changed in Settings | Re-check state on resume and refresh the result set before showing cached media. |
+| Selected URI becomes unavailable | Handle open/query failure; remove or clearly mark unavailable content without leaking stale thumbnails. |
+| Empty device library vs partial subset | Do not report “no photos on device” when the app only sees a selected subset or has no access. |
+| Photo Picker-only flow | Selected URIs work for the chosen task without requesting broad library permissions. |
+| Network disabled | Permission explanation, picker launch and local browsing remain usable without network access. |
+| Manifest boundary | No `MANAGE_EXTERNAL_STORAGE`; no unapproved `ACCESS_MEDIA_LOCATION`; no `INTERNET` permission/network client by default. |
+
+### 7.1 Product access-model decision support — PH1-D01 (still open)
+
+| Choice | Expected product capability | Trade-off |
+|---|---|---|
+| Full gallery via MediaStore | Timeline/albums/search can query all media the user currently permits, subject to full/partial permissions | Broad image/video read permissions may need a Google Play declaration explaining why Photo Picker is insufficient. |
+| Photo Picker only | User selects individual/multiple items for a specific task | Does not provide a persistent full-device-gallery inventory; album/timeline/full-library promises must be narrowed. |
+| Hybrid | Full gallery plus user-initiated picker flows | Picker does not remove the broad permission need for the full-library part. |
+
+No model is approved here. PH1-D01 (full gallery vs selected-only) and PH1-D12 (distribution) remain owner decisions.
+
+### 7.2 Android API and release-policy checks
+
+- Test Android 13 / API 33 granular image/video grants when that API is inside the final support range.
+- Test Android 14 / API 34 and Android 15 / API 35 full, partial, selected, reselection, denial, Settings revocation and app-resume refresh.
+- Test Android 16 / API 36 with target API 36+ for app-owned media deselection and subsequent access revocation.
+- Keep `minSdk`, `targetSdk` and `compileSdk` separate. The minimum supported Android version remains PH1-D02; the target SDK does not define the minimum installable Android version.
+- Google Play policy checked on 2026-12-26 requires new apps and app updates to target Android 16 / API 36 or higher from 2026-08-31. This is conditional on Play submission and must be rechecked before release; it does not approve a minSdk or media permission choice.
+- These are planned checks and policy notes only. Build, emulator/device permission tests and Play declaration review remain **NOT RUN**.
 
 ## 8. Video editor candidate verification (CAND-013; Pending)
 
@@ -89,11 +116,35 @@ Do not rely on MP4 edit-list trimming as secure deletion of excluded frames: tes
 
 ## 9. Requested image-tool verification (not yet approved for implementation)
 
+For the conventional manual editor, see the separate CAND-012 acceptance matrix above and [Photo Editing Pipeline research](research/PHOTO_EDITING_PIPELINE.md). Keep these local Bitmap/Canvas-style controls distinct from model inference.
+
 For background removal, test small and high-quality model candidates on the target handset; inspect hair/fur/fine edges, transparent subjects, multiple objects, complex backgrounds, latency, cold load, peak RAM, GPU fallback, cancellation, thermal behaviour and saved alpha output. Verify processing in airplane mode after any approved model asset is present locally.
 
-For image enhancement, separate basic local adjustments from model-based low-light, denoise, deblur and super-resolution tasks. Use before/after quality fixtures, prevent accidental original overwrite, measure output resolution/artifacts, memory, latency and battery. A low-light-only model must not be presented as general photo restoration.
+For CAND-022 model-based image enhancement, separate low-light, denoise, deblur and super-resolution tasks. Use before/after quality fixtures, prevent accidental original overwrite, measure output resolution/artifacts, memory, latency and battery. A low-light-only model must not be presented as general photo restoration.
 
 For any optional model download, verify explicit user action, exact file size, checksum, licence, interrupted-download recovery, low-storage handling and offline use after download. These checks are NOT RUN until an exact feature/model is approved and implemented.
+
+### CAND-012 — conventional offline photo editor (Pending)
+
+CAND-012 covers the editor workflow and manual, non-ML transformations. It does not approve CAND-021 background-removal inference or CAND-022 model-based enhancement. All checks below are planned only.
+
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| Source preservation | Opening, previewing, changing controls, Reset, Cancel and failed Save never modify the source file. | Hash source bytes and compare source metadata before/after every path. | NOT RUN |
+| Non-destructive session | Edit parameters are applied to preview/output without re-encoding or mutating the source after every slider move. | Inspect edit-session model and trace rapid control updates; verify preview and final transform order match. | NOT RUN |
+| Crop/rotate geometry | Crop stays within image bounds; supported rotations and any approved straighten operation preserve intended orientation and alignment. | Test portrait/landscape, all EXIF orientations, edge/corner crops, 90/180/270 degree rotation and preview/export alignment. | NOT RUN |
+| Colour/filter fidelity | Basic brightness/exposure-like, contrast, saturation/colour and approved filters render predictably without claiming RAW recovery or general ML restoration. | Compare a labelled fixture set with neutral, dark, bright, skin-tone and high-saturation images; inspect clipping, banding and colour shifts. | NOT RUN |
+| Preview decoding | Editor preview uses a screen-sized decode; decoding and export run off the main thread; obsolete preview renders are cancelled. | Source review, StrictMode/frame trace, fast slider changes and high-resolution fixtures. | NOT RUN |
+| Bounded memory | Preview/export does not retain unbounded full-resolution bitmap copies or repeatedly decode full source for each control change. | Android Studio Memory Profiler with large images, repeated open/cancel/export and low-memory devices. | NOT RUN |
+| New-copy export | Save creates a distinct destination item and leaves original bytes/metadata unchanged; overwrite is not the default. | Compare URIs, source hash and output content after Save Copy. | NOT RUN |
+| Atomic publication | On API 29+, output is written with MediaStore IS_PENDING=1 and published only after successful completion; failed partial outputs are not shown as complete. | Cancel, kill process, fill storage and inject write errors; inspect pending row and cleanup behaviour. | NOT RUN |
+| Export format/alpha | Output MIME type, extension and encoded bytes agree; JPEG transparency is flattened deliberately; PNG alpha is retained where supported. | Test JPEG, PNG and supported WebP lossy/lossless output with opaque and transparent fixtures. | NOT RUN |
+| EXIF/privacy | Export metadata follows an explicit allowlist; GPS is not silently copied; orientation tags and exported pixels agree. | Read output EXIF and pixel orientation for each fixture; verify GPS and unapproved tags are absent. | NOT RUN |
+| Permission/storage failures | Revoked source access, provider failure, low storage, cancellation or process interruption never damages the original and reports an accurate failure. | Revoke permission/eject volume/fill storage during preview/export; reopen source and inspect pending destination. | NOT RUN |
+| Offline/no integration | Editor, preview and Save Copy work without network and do not add an AI API, network client or unapproved permission. | Airplane-mode test; inspect merged manifest, dependency graph and runtime traffic. | NOT RUN |
+| Unsupported media | Unsupported/corrupt/RAW/HDR or too-large images fail gracefully; the source remains available to the gallery. | Test representative device-generated formats and damaged fixtures on supported API/device matrix. | NOT RUN |
+
+For technical detail and export risks, see [Photo Editing Pipeline research](research/PHOTO_EDITING_PIPELINE.md). Exact controls, crop ratios, output-format defaults, quality settings, metadata allowlist, minSdk fallback and editor UX remain Pending. CAND-012 has not been approved; every test remains NOT RUN.
 
 ## 10. Timeline, Albums and Sorting candidates (CAND-001/CAND-002/CAND-003; Pending)
 
@@ -110,7 +161,7 @@ For any optional model download, verify explicit user action, exact file size, c
 | Downloads SAF boundary | Another app's Downloads item is not assumed accessible through photo/video permissions; a separately approved Downloads flow requests SAF access and handles cancel/revoke. | Test a third-party Download URI with no SAF grant, then user-selected SAF grant, cancellation and revoked access. | NOT RUN |
 | Favourites | Mark/unmark persists locally after restart, does not modify original media and never synchronises/uploads. Stale/moved/inaccessible records do not attach to another file. | Restart app, compare original file hash/metadata, disable network, move/delete/revoke media and reconcile. | NOT RUN |
 | Sort choices | Approved sort orders work in both directions with consistent units, locale-aware names and deterministic tie-breaks. | Test equal dates/names/sizes, mixed media types, locale changes and repeated refreshes. | NOT RUN |
-| Performance | Large media sets paginate/load thumbnails without main-thread query/decoding stalls or excessive bitmap memory. | Large seeded library, profiler/frame trace, low-memory device and slow/removable storage checks. | NOT RUN |
+| Performance | Large media sets use bounded/paged MediaStore queries, cancellable right-sized thumbnails, stable lazy-grid keys, bounded decode concurrency and permission-safe cache invalidation. | Large seeded library; profiler/frame trace; verify cancellation, stale-result rejection, peak native/Java memory, low-memory process reclaim and slow/removable storage. See [Local Gallery Performance research](research/LOCAL_GALLERY_PERFORMANCE.md). | NOT RUN |
 
 All rows above are planned tests, not completed results. Product decisions (home view, exact groupings, folder hierarchy, virtual albums, sort defaults and per-view preferences) remain open in [research](research/ALBUMS_TIMELINE_SORTING.md).
 
@@ -147,6 +198,30 @@ All checks are planned, not completed. Exact search entry point, matching modes,
 | Cache safety | Any approved cache is app-private, clearable and invalidated on content/volume/permission changes; no database is added without Phase 3 approval. | Change media, permissions and mounted volumes; restart and compare cached results with a fresh scan. | NOT RUN |
 
 All rows are planned tests, not completed results. First-release choice (exact duplicates only vs near-duplicate photos), video frame analysis, cache policy, scan scope and review UX remain open in [Duplicate Detection research](research/DUPLICATE_DETECTION.md).
+
+## 13. Local gallery performance, photo viewer and video playback (CAND-010/CAND-011; Pending)
+
+All checks in this section are planned only. CAND-010 and CAND-011 remain Pending; this section does not approve either feature or any new dependency.
+
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| MediaStore query thread | Queries do not block the main thread; projections are explicit; Cursors close; current permission scope is applied to every query. | Source review, StrictMode/profile trace and full/partial/denied/revoked permission scenarios. | NOT RUN |
+| Paging and deterministic order | Only bounded pages are requested where supported; sort order has stable tie-breaks; collection changes invalidate old pages instead of appending inconsistent offset results. | Seed a large library; add/delete/move items between page requests; verify no duplicate/omitted/stale rows after refresh. | NOT RUN |
+| Query cancellation | Obsolete query work is cancelled and cannot overwrite results for a newer filter, page, screen or permission generation. | Rapidly change filters, navigate away, revoke access and cancel mid-query while tracing UI responsiveness. | NOT RUN |
+| Thumbnail sizing | Grid/album tiles use preview-sized thumbnails (API 29+ `loadThumbnail` where available), not full-resolution source decodes. | Inspect decode requests and memory profile using high-resolution source photos; test any pre-29 fallback if minSdk requires it. | NOT RUN |
+| Bounded thumbnail work | Decode concurrency and cache size are bounded; fast scroll cancels/reuses work without incorrect recycled-cell images or OOM. | Fast-scroll large library on target and low-memory devices; profile native/Java peak memory and decoder concurrency. | NOT RUN |
+| Cache permission safety | Permission reduction, URI grant expiry, MediaStore change and volume removal invalidate affected metadata/thumbnails; no stale content appears. | Full-to-partial-to-denied transitions, URI reopen failures, external rename/delete and volume unmount; compare with fresh MediaStore results. | NOT RUN |
+| Compose collection stability | Lazy list/grid uses stable unique saveable keys and appropriate item content types; it does not compose the entire library or use list position as identity. | Compose UI test, source review and frame trace while items are inserted/removed during scrolling. | NOT RUN |
+| CAND-010 viewer permission/integrity | Viewer opens only a currently accessible item; navigation never switches to another item after list mutation; original bytes/metadata remain unchanged. | Open item, change permissions or delete/move it externally, navigate back/next and compare source hash/metadata. | NOT RUN |
+| CAND-010 zoom and details | Approved zoom/pan works smoothly; metadata details show only approved fields, with no unapproved unredacted EXIF location. | Touch/accessibility gesture tests, orientation/large-resolution fixtures and permission/location disclosure review. | NOT RUN |
+| CAND-011 local playback | Video plays from current local content URI with network disabled; playback errors are recoverable and no hosted stream/source is used. | Airplane-mode playback; inspect source/dependency/manifest and runtime traffic; test corrupt and inaccessible URIs. | NOT RUN |
+| CAND-011 controls | Approved play/pause/seek/playback-speed controls reflect actual player state and do not modify the source file. | Control-state tests, seek boundaries, speed transitions, compare source hash/metadata before and after. | NOT RUN |
+| CAND-011 lifecycle/decoder release | Player is prepared only while viewer is foreground/visible and released when the viewer closes/stops; no unused decoder is retained. | Navigate repeatedly between grid/viewer; background/resume; inspect player lifecycle and decoder/memory profile. | NOT RUN |
+| Background playback boundary | No foreground playback service/media notification is added unless background playback is separately approved. | Manifest/service/dependency review and test that the agreed in-app playback policy is followed. | NOT RUN |
+| Device format coverage | Supported phone-recorded codecs, profiles, resolutions, frame rates, rotation metadata and HDR paths play without falsely claiming unsupported formats. | Format fixture matrix on the eventual supported Android/device matrix; test decode failure messages and thermal load. | NOT RUN |
+| Performance budgets | Startup, first-thumbnail, scroll frame pacing, query latency, memory and playback startup are measured before any numeric SLO is set. | Android Studio Profiler/Memory Profiler and frame/system traces on the target and a lower-capability device. | NOT RUN |
+
+Detailed technical notes are in [Local Gallery Performance research](research/LOCAL_GALLERY_PERFORMANCE.md). Exact viewer fields, zoom bounds, playback speed values, loop/playlist controls and background behaviour remain product decisions. No performance threshold or dependency has been approved.
 
 ## 14. Hidden Album candidate verification (CAND-006; Pending)
 
