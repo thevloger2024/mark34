@@ -1,5 +1,21 @@
 ## MARK34-20261226-05 — 2026-12-26 13:11:11 IST — Smart Delete plan-tree linkage
 
+## MARK34-20261226-06 — 2026-12-26 — Smart Delete owner decision brief
+
+- **Requester / approval:** Project owner asked to continue the CAND-023 planning work. This authorizes documentation planning only; no feature, phase, permission or release approval.
+- **Actor:** ChatGPT (GPT-6), GitHub-connected documentation workflow.
+- **Status:** IMPLEMENTED — documentation-only. CAND-023 remains PENDING; PH1-D13 remains OPEN.
+- **Reason / plan / acceptance:** Convert unresolved Smart Delete product choices into explicit review items. Added SD-OD-01 through SD-OD-11 with recommended first-slice defaults, safety rules, suggested journey and approval gates. Acceptance: recommendations are labelled non-binding and linked from Phase 1 source-of-truth documents.
+- **Before → after / user-visible impact:** Research described the user journey but left choices distributed across open questions. The new owner brief makes them reviewable without silently selecting defaults. No app behaviour changed.
+- **Exact files (added / modified / deleted):** Added: docs/SMART_DELETE_OWNER_DECISIONS.md. Modified: docs/PHASE_1_GAP_ANALYSIS.md, docs/PHASE_1_PLAN.md, docs/DECISIONS.md, docs/PLAN_TREE.md, docs/MASTER_PLAN.md, prompts/00_MASTER_CONTEXT.md and this changelog. Deleted: NONE.
+- **Protected-workflow/security impact:** No Android source, screen, manifest, permission, Gradle, dependency, database, media, network client, AI API, signing, APK/AAB or release workflow changed. No changes to any other MARK repository.
+- **Branch / PR / merge:** docs/mark34-smart-delete-plan; existing Draft PR #4 https://github.com/thevloger2024/mark34/pull/4; merge: NOT PERFORMED.
+- **Checks:** Document links, owner-pending wording and CAND-023 status reviewed — PASS. Build/lint/unit/UI/permission/offline/destructive-action/device tests — NOT RUN; no Android source/build is present.
+- **Deployment:** NONE; not applicable to documentation-only work.
+- **Owner approval:** Planning continuation only. SD-OD-01 through SD-OD-11, CAND-023 implementation, Phase 2 and release remain unapproved.
+- **Rollback:** Revert the documentation-only commits or close/revert Draft PR #4.
+- **Remaining risks / follow-up:** Await explicit owner choices. Phase 1 cannot close until PH1-D01 through PH1-D13 and first-release scope are resolved.
+
 - **Requester / approval:** Project owner asked to continue Smart Delete planning. Scope: complete the plan-tree navigation reference; no implementation or release approval.
 - **Actor / tool:** ChatGPT (GPT-6), GitHub-connected documentation workflow.
 - **Status:** IMPLEMENTED — documentation-only. CAND-023 remains PENDING.
