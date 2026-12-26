@@ -38,6 +38,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Prepare Phase 1 plan, file tree, plan tree and prompt tree.
 - [x] Research Kotlin vs Rust / AI Studio.
 - [x] Research Android media permissions and Play photo/video permission policy.
+- [x] Refresh Android 13–16 full/partial/reselection behaviour and Google Play target API 36 requirement as of 2026-12-26 (research only; access mode, minSdk and distribution remain owner decisions).
 - [x] Prepare preliminary local feature feasibility matrix.
 - [x] Draft acceptance criteria and verification matrix for confirmed requirements.
 - [x] Capture dual online/offline direction and on-device image enhancement/background-removal requests.

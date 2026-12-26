@@ -55,9 +55,11 @@ Record every idea in `FEATURE_BACKLOG.md` with a CAND ID and Pending status. Com
 For each feature record purpose, entry point, steps, controls, media scope, file changes, undo/recovery, failure states, permissions, offline feasibility, dependency/model size, privacy and acceptance criteria.
 
 ### P1.4 — Define Android media access
-Resolve full/selected/partial access, denial, reselection, revocation, resume, media types/folders and Android support range. For a full gallery, use MediaStore/ContentResolver with the proper permission model. For a selected-media-only experience, evaluate Android Photo Picker.
+Keep PH1-D01 (full gallery vs selected-only), PH1-D02 (minSdk/device matrix) and PH1-D12 (distribution) open until the product scope is clear. A full gallery uses MediaStore/ContentResolver with the Android-version-specific read permissions; a selected-only workflow should use Android Photo Picker and must not promise a persistent full-library inventory.
 
-**Google Play note:** `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO` are restricted permissions. A gallery app requesting broad access may need a Play Console declaration explaining why Photo Picker is insufficient. Do not use `MANAGE_EXTERNAL_STORAGE` for a normal gallery.
+The updated [Android media access research](research/ANDROID_MEDIA_ACCESS.md) records API 33 granular image/video permissions, API 34+ Selected Photos Access and `READ_MEDIA_VISUAL_USER_SELECTED`, Android 16 / API 36 app-owned-media deselection behaviour, lifecycle/reselection handling, SAF boundaries and Google Play photo/video permission policy. It also separates `minSdk`, `targetSdk` and `compileSdk`.
+
+**Google Play note checked 2026-12-26:** New apps and app updates submitted to Google Play must target Android 16 / API 36 or higher from 2026-08-31. This is a Play submission target-API rule, not the minimum Android version the app can support. Apps requesting `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO` for API 33+ must justify why Photo Picker is insufficient and complete the required Play declaration. Do not use `MANAGE_EXTERNAL_STORAGE` for a normal gallery. Re-check both policies before submission.
 
 ### P1.5 — Local feasibility and size
 Assess each candidate against [Feature Feasibility](FEATURE_FEASIBILITY.md). Identify platform APIs, libraries, licences, network behaviour, binary size, model size, RAM, CPU/GPU, battery and supported devices. Stop anything requiring an AI API.
@@ -97,7 +99,8 @@ The consolidated [Phase 1 Gap Analysis and Proposed First-Release Baseline](PHAS
 - [ ] P0 features have exact behaviours and acceptance criteria.
 - [x] Draft verification criteria prepared for current confirmed baseline (execution NOT RUN).
 - [x] Consolidated Phase 1 gap analysis and proposed release staging prepared for owner review (not an approval).
-- [ ] Media access and permission edge cases defined for selected support range.
+- [x] Refresh Android 13–16 media permission, partial-access/reselection and current Google Play target-API research (documentation only).
+- [ ] Choose full-gallery vs selected-only access, minSdk/device matrix and distribution route; validate permission edge cases for that approved range.
 - [ ] Play permission strategy recorded if Play distribution is selected.
 - [ ] No-AI-API/no-cloud/offline constraints have measurable checks.
 - [ ] Local feasibility, dependencies and model/size impact documented.

@@ -71,15 +71,42 @@ All tests are planned, not completed. Exact threat model, hardware fallback, min
 
 ## 7. Permission scenario matrix
 
+The runtime status of every check in this section is **NOT RUN** until an Android application source/build and approved support range exist.
+
 | Scenario | Expected result |
 |---|---|
-| Fresh install | No assumed access; explain and request at appropriate point. |
-| Full media permission | Permitted local photos/videos appear. |
-| Selected/partial permission | Only selected/accessible items appear. |
-| Denied permission | No media exposed; no crash; clear explanation. |
-| Permission changed in Settings | Recheck and refresh on resume. |
-| Item becomes unavailable | Remove stale item or show clear unavailable state. |
-| Empty library | Clear empty state; no crash. |
+| Fresh install | No assumed access; explain the purpose and request access only when the user enters the relevant gallery feature. |
+| API 32 and lower (only if in minSdk range) | Use the legacy media-read permission path appropriate to the actual OS; do not assume scoped-storage behaviour is identical on all API levels. |
+| Android 13 / API 33 | Images and videos are separate permission scopes. Images-only access must not expose videos, and video-only access must not expose images. |
+| Android 14–15 / API 34–35 full access | The full accessible MediaStore library appears for the granted media types. |
+| Android 14–15 / API 34–35 selected access | Only currently selected items appear; the UI must state that the visible set may be incomplete and offer a user-initiated reselection action. |
+| Android 16 / API 36, target API 36+ | App-owned media may be preselected in the system selected-media dialog. If the user deselects an app-owned item, the app must treat access as revoked and remove stale content/counts/thumbnails. |
+| Denied / revoked | No inaccessible media or cached preview is exposed; no crash; a clear explanation and user-controlled settings/retry path are shown. |
+| Access changed in Settings | Re-check state on resume and refresh the result set before showing cached media. |
+| Selected URI becomes unavailable | Handle open/query failure; remove or clearly mark unavailable content without leaking stale thumbnails. |
+| Empty device library vs partial subset | Do not report “no photos on device” when the app only sees a selected subset or has no access. |
+| Photo Picker-only flow | Selected URIs work for the chosen task without requesting broad library permissions. |
+| Network disabled | Permission explanation, picker launch and local browsing remain usable without network access. |
+| Manifest boundary | No `MANAGE_EXTERNAL_STORAGE`; no unapproved `ACCESS_MEDIA_LOCATION`; no `INTERNET` permission/network client by default. |
+
+### 7.1 Product access-model decision support — PH1-D01 (still open)
+
+| Choice | Expected product capability | Trade-off |
+|---|---|---|
+| Full gallery via MediaStore | Timeline/albums/search can query all media the user currently permits, subject to full/partial permissions | Broad image/video read permissions may need a Google Play declaration explaining why Photo Picker is insufficient. |
+| Photo Picker only | User selects individual/multiple items for a specific task | Does not provide a persistent full-device-gallery inventory; album/timeline/full-library promises must be narrowed. |
+| Hybrid | Full gallery plus user-initiated picker flows | Picker does not remove the broad permission need for the full-library part. |
+
+No model is approved here. PH1-D01 (full gallery vs selected-only) and PH1-D12 (distribution) remain owner decisions.
+
+### 7.2 Android API and release-policy checks
+
+- Test Android 13 / API 33 granular image/video grants when that API is inside the final support range.
+- Test Android 14 / API 34 and Android 15 / API 35 full, partial, selected, reselection, denial, Settings revocation and app-resume refresh.
+- Test Android 16 / API 36 with target API 36+ for app-owned media deselection and subsequent access revocation.
+- Keep `minSdk`, `targetSdk` and `compileSdk` separate. The minimum supported Android version remains PH1-D02; the target SDK does not define the minimum installable Android version.
+- Google Play policy checked on 2026-12-26 requires new apps and app updates to target Android 16 / API 36 or higher from 2026-08-31. This is conditional on Play submission and must be rechecked before release; it does not approve a minSdk or media permission choice.
+- These are planned checks and policy notes only. Build, emulator/device permission tests and Play declaration review remain **NOT RUN**.
 
 ## 8. Video editor candidate verification (CAND-013; Pending)
 
