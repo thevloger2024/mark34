@@ -73,3 +73,68 @@ The published ORMBG integration is verified on Pixel 8a only and explicitly list
 - U²-Netp ONNX model card and Apache-2.0 provenance: https://huggingface.co/nfa04/u2netp-onnx
 - CPGA-Net low-light LiteRT model card, size and device evidence: https://huggingface.co/litert-community/CPGA-Net-LowLight-LiteRT
 - Example Android U²-Netp demo and stated quality trade-off: https://github.com/ChiangyangNPU/MattingDemo-Android
+
+
+## 9. Research refresh — 2026-12-26: model inventory and current Android runtime
+
+This is a research refresh, not a model/runtime selection or implementation approval. CAND-021 and CAND-022 remain Requested/Pending. File sizes below refer to published model files, not installed app size or peak RAM. Published device timings are not transferable to another phone.
+
+### 9.1 CAND-021 — background removal candidates
+
+| Candidate | Published format / file size | Licence / published evidence | Assessment for Leaf Gallery |
+|---|---:|---|---|
+| U²-Netp (small) | ONNX; 4,574,861 bytes (4.36 MiB) | Apache-2.0; SHA-256 is published with the model card | Lowest storage candidate. This exact artifact is ONNX, not a ready-made LiteRT Android asset. Runtime conversion/integration, quality and target-device timing remain unverified. |
+| U²-Net FP16 | LiteRT/TFLite; 88 MB | Apache-2.0; model card states full GPU-node coverage for its CompiledModel recipe | Android-oriented alternative, but substantially larger than U²-Netp. No benchmark for the recorded target handset is established here. |
+| ORMBG / ISNet | LiteRT/TFLite; 176 MB | Apache-2.0. Published Pixel 8a / Android 16 result: ~246 ms model inference, ~361 ms end-to-end and ~2.566 s initial model load | Higher-quality candidate to compare, not a first-release default. The published recipe explicitly does not establish compatibility/performance on all GPU families or other phones. |
+| RMBG 2.0 | Source-available weights | CC BY-NC 4.0 for the published weights; commercial use requires a separate agreement | Do not shortlist for a distributable product unless the applicable commercial licence is obtained and reviewed. |
+
+The small U²-Netp and larger ORMBG options represent a storage/quality/performance trade-off, not a guaranteed ranking. An alpha matte still needs host-side resize, edge handling and compositing. Test fine hair/fur, thin wires, transparent objects, motion/blur, multiple subjects, dark-on-dark subjects, busy backgrounds and uneven lighting. Do not equate a segmentation mask with a finished, artifact-free cutout.
+
+### 9.2 CAND-022 — enhancement is a family of separate tasks
+
+| Task | Candidate | Published model file / result | Boundary |
+|---|---|---|---|
+| Low-light enhancement | CPGA-Net LiteRT | ~0.1 MB FP16; MIT; ~2 ms for 256×256 on Pixel 8a | Brightens low-light input; not a denoiser, deblurrer or super-resolution model. |
+| Low-light enhancement alternative | Zero-DCE LiteRT | ~0.18 MB FP16; Apache-2.0 model card; GPU-compatible conversion is published | Candidate only; target-device latency and quality still need measurement. |
+| Super-resolution | EDSR ×4 LiteRT | 7.7 MB; Apache-2.0; ~23 ms/frame reported on Pixel 8a | Upscaling only. Published timing is for a small fixed tile and does not describe whole-image export time or peak memory. |
+| Super-resolution alternative | Real-ESRGAN General ×4v3 LiteRT | ~4.7 MB model; BSD-3-Clause | Separate upscaling candidate; confirm full licence notices and measure on the target handset before selection. |
+| Denoising | NAFNet-SIDD width32 LiteRT | 62.5 MB FP16; ~46 ms for 256×256 reported on Pixel 8a | Task-specific denoising candidate. Confirm source/weight redistribution terms before any product use; no deblur or all-purpose restoration claim. |
+
+No candidate above proves a universal “AI enhance” operation. Each operation needs its own user-visible name, expected input/output size, quality fixtures and acceptance threshold. Deblur remains unselected and requires its own model/licence/device research.
+
+### 9.3 Current Android inference runtime research
+
+- Current Google AI Edge guidance documents LiteRT CompiledModel for Android Kotlin, CPU/GPU execution and optional vendor-specific NPU runtimes. At the time checked, the guide shows LiteRT 2.5.0 artifacts and Google Play services LiteRT 17.0.0; these versions must be rechecked when implementation is approved.
+- LiteRT in Google Play services may reduce bundled runtime size and receives runtime updates through Play services. That does not make inference remote: model execution remains on-device. It does create a Google Play services availability/update dependency, so test devices without compatible Play services and verify airplane-mode inference after runtime/model setup.
+- The published GPU fallback path is model- and device-dependent. Do not assume every model supports CPU fallback; the ORMBG recipe is GPU-only. When the required accelerator is absent, fail safely and explain that the feature is unavailable rather than crashing or claiming success.
+- NNAPI has been deprecated since Android 15; Google's October 2026 update says its removal starts in 2027. Do not choose NNAPI for a new implementation. Re-evaluate current LiteRT APIs at the time of Phase 3 architecture approval.
+- No LiteRT/ONNX Runtime dependency, model, NPU driver, INTERNET permission, model downloader, background worker or model pack is approved or added by this research.
+
+### 9.4 Target-device and delivery gate
+
+The earlier project research names POCO M6 5G as a candidate test handset. MediaTek identifies the Dimensity 6100+ GPU as Mali-G57 MC2. That specification does not prove that a Pixel 8a GPU benchmark will transfer to the POCO. Before selecting a model, record the exact handset variant, physical RAM, Android build/API level, free storage and available accelerator from the actual device.
+
+For each candidate, record the exact model revision, source and weight licence, redistribution requirements, file size, SHA-256, input/output tensor contract, preprocessing/postprocessing, warm and cold latency, peak RAM, GPU/CPU execution and fallback, thermal/battery behaviour, output quality and failure modes. Include a lower-capability device in the test matrix.
+
+If owner-approved delivery later uses a model pack, require an explicit download action, visible size and destination, checksum verification before load, interruption/low-storage recovery, safe replacement and user-controlled deletion. The app must keep the normal gallery usable with no model installed. Once a model and compatible runtime are present locally, inference must pass in airplane mode. No automatic model download/update or media upload is implied.
+
+### 9.5 Non-binding research conclusion
+
+The lowest-risk progression to evaluate is: complete the CAND-012 conventional editor separately; compare U²-Netp against an Android-ready LiteRT segmentation build on the actual target; and evaluate one narrowly scoped low-light model before expanding to denoise/upscale. This is a test order only, not selection, scope approval, package-size approval or first-release prioritisation.
+
+### 9.6 References checked 2026-12-26
+
+- U²-Netp ONNX model card, Apache-2.0, file size and SHA-256: https://huggingface.co/nfa04/u2netp-onnx
+- U²-Net FP16 LiteRT model card and file size: https://huggingface.co/litert-community/U-2-Net
+- ORMBG LiteRT model card, Apache-2.0 and 176 MB file: https://huggingface.co/litert-community/ormbg-LiteRT
+- ORMBG Android integration and Pixel 8a measurements: https://github.com/john-rocky/LiteRT-Models-Pocket-TTS/blob/main/ormbg/INTEGRATION.md
+- BRIA RMBG 2.0 published non-commercial licence: https://huggingface.co/briaai/RMBG-2.0
+- CPGA-Net LiteRT model card and Pixel 8a results: https://huggingface.co/litert-community/CPGA-Net-LowLight-LiteRT
+- Zero-DCE LiteRT model card: https://huggingface.co/mlboydaisuke/zero-dce-litert
+- EDSR ×4 LiteRT model card: https://huggingface.co/litert-community/EDSR-x4-LiteRT
+- Real-ESRGAN ×4v3 LiteRT model card: https://huggingface.co/litert-community/real-esrgan-x4v3-litert
+- NAFNet-SIDD LiteRT model card: https://huggingface.co/litert-community/NAFNet-SIDD-width32-LiteRT
+- LiteRT Android getting started: https://developers.google.com/edge/litert/overview
+- LiteRT in Google Play services update (2026-10-28): https://developers.googleblog.com/en/smaller-apps-and-faster-gpu-inference-with-litert-in-google-play-services/
+- Android NNAPI migration/deprecation guidance: https://developer.android.com/ndk/guides/neuralnetworks/migration-guide
+- MediaTek Dimensity 6100+ specifications: https://www.mediatek.com/products/smartphones/mediatek-dimensity-6100plus
