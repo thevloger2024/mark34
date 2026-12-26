@@ -1,5 +1,21 @@
 ## MARK34-20261226-05 — 2026-12-26 13:11:11 IST — Smart Delete plan-tree linkage
 
+## MARK34-20261226-07 — 2026-12-26 — Smart Delete acceptance traceability and test coverage
+
+- **Requester / approval:** Project owner asked to continue the Smart Delete work. Scope is Phase 1 acceptance planning only; no phase or implementation approval.
+- **Actor:** ChatGPT (GPT-6), GitHub-connected documentation workflow.
+- **Status:** IMPLEMENTED — documentation-only. CAND-023 remains Pending and PH1-D13 remains open.
+- **Reason / acceptance:** Align the CAND-023 acceptance matrix with the stable SD-01 through SD-14 IDs already defined by the Smart Delete research. Add explicit coverage for partial permissions, no-mutation swipes, Undo, queue review, two-stage confirmation, API 30+ system trash, cancellation/partial failure, stale items, privacy/offline, accessibility and lifecycle recovery. Add conditional test planning mapped to SD-OD-01 through SD-OD-11 without approving those choices.
+- **Before → after / user-visible impact:** CAND-023 behaviour and owner choices were documented, but the central acceptance matrix did not carry the research's stable SD IDs or detailed scenario coverage. It now serves as the source-of-truth verification table and links to the owner decision brief. No app behaviour changed.
+- **Exact files (added / modified / deleted):** Modified: docs/ACCEPTANCE_CRITERIA.md, docs/research/SMART_DELETE.md, docs/PHASE_1_GAP_ANALYSIS.md and this docs/CHANGELOG.md. Added/deleted: NONE.
+- **Protected-workflow/security impact:** No app source, UI, manifest, permission, Gradle, dependency, database, media, network, AI API, signing, APK/AAB or release workflow changed. Other MARK repositories untouched.
+- **Branch / PR / merge:** docs/mark34-smart-delete-acceptance-20261226; follow-up Draft PR PENDING; merge not performed.
+- **Checks:** SD-01..SD-14 ID alignment, owner-decision mapping, link targets and NOT RUN labelling checked after write. Build/lint/unit/UI/offline/permission/destructive-action/device tests NOT RUN; no Android source/build exists.
+- **Deployment:** NONE; docs-only.
+- **Owner approval:** Planning continuation only. All SD-OD decisions, CAND-023 implementation, Phase 2 and release remain unapproved.
+- **Rollback:** Revert the documentation-only commits or close/revert the follow-up Draft PR.
+- **Remaining risks:** CAND-008 compatibility, API/device coverage and all owner choices remain unresolved. Runtime acceptance cannot be claimed before implementation and physical-device tests.
+
 ## MARK34-20261226-06 — 2026-12-26 — Smart Delete owner decision brief
 
 - **Requester / approval:** Project owner asked to continue the CAND-023 planning work. This authorizes documentation planning only; no feature, phase, permission or release approval.
