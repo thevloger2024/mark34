@@ -1,3 +1,9 @@
+### Append-only commit and PR reference — 2026-12-26 15:13:25 IST
+
+- **MARK34-20261226-07 — On-device image model and LiteRT runtime research refresh:** branch `docs/phase1-image-model-research-2026`; implementation commit `5efc54b5fd13b3dd1e923dde9da49ffe6f66543b`; PR [#5](https://github.com/thevloger2024/mark34/pull/5).
+
+This follow-up records the exact implementation commit and review PR. Earlier changelog entries and the merged PR #3 history were not rewritten.
+
 ## MARK34-20261226-07 — 2026-12-26 15:12:13 IST — On-device image model and LiteRT runtime research refresh
 
 - **Requester / approval:** Project owner asked to continue MARK 34 work. This is Phase 1 research/documentation only; no model, runtime, dependency, model downloader, network permission, feature scope or first-release priority is approved.
