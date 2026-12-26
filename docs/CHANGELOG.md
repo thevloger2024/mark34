@@ -1,3 +1,9 @@
+### Append-only commit SHA follow-up — 2026-12-26 15:08:00 IST
+
+- **MARK34-20261226-05 — On-device image model and LiteRT runtime research refresh:** branch `docs/phase1-media-access-2026`; implementation commit `521eb6509d34fd7496cdebae87fa4a8f764cd63a`; PR [#3](https://github.com/thevloger2024/mark34/pull/3).
+
+This follow-up supplies the exact commit reference for the research batch. No earlier changelog entry or feature status was rewritten.
+
 ## MARK34-20261226-05 — 2026-12-26 15:06:00 IST — On-device image model and LiteRT runtime research refresh
 
 - **Requester / approval:** Project owner asked to continue MARK 34 work. This is Phase 1 research/documentation only; no model, runtime, dependency, model downloader, network permission, feature scope or first-release priority is approved.
