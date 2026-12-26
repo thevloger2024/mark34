@@ -1,3 +1,20 @@
+## MARK34-20261226-07 — 2026-12-26 15:12:13 IST — On-device image model and LiteRT runtime research refresh
+
+- **Requester / approval:** Project owner asked to continue MARK 34 work. This is Phase 1 research/documentation only; no model, runtime, dependency, model downloader, network permission, feature scope or first-release priority is approved.
+- **Actor / tool:** ChatGPT (GPT-6), GitHub-connected documentation workflow; model cards and Google AI Edge, Android and MediaTek official guidance checked on 2026-12-26.
+- **Status:** IMPLEMENTED — documentation commit proposed in new PR; commit SHA and PR reference will be recorded by append-only follow-up. Not merged.
+- **Reason / plan / acceptance criteria:** Refresh CAND-021 background removal and CAND-022 task-specific enhancement model evidence; distinguish manual CAND-012 controls from model inference; record model sizes/licences, benchmark portability limits, current LiteRT CompiledModel/Play-services path, NNAPI deprecation and measurable model/device/delivery acceptance tests.
+- **Before → after / user-visible impact:** Earlier image-tool research had a small ONNX cutout, a large ORMBG model and one low-light model; the backlog also overlapped CAND-012 manual controls with CAND-022 enhancement. The documents now compare multiple on-device candidate tasks and runtime options, add explicit model provenance/device/offline/source-preservation checks, and propose a CAND-012/021/022 scope split for owner review. App behaviour is unchanged; no model was selected.
+- **Affected app / route / workflow:** MARK 34 / Leaf Gallery Phase 1 image-tool requirements, model assessment and acceptance criteria.
+- **Exact files (added / modified / deleted):** Modified `docs/research/ON_DEVICE_IMAGE_TOOLS.md`, `docs/FEATURE_FEASIBILITY.md`, `docs/FEATURE_BACKLOG.md`, `docs/MASTER_PLAN.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/PHASE_1_GAP_ANALYSIS.md` and this `docs/CHANGELOG.md`. Added: NONE. Deleted: NONE.
+- **Protected-workflow and security impact:** No Kotlin/Compose source, AndroidManifest, INTERNET permission, Gradle/dependency, ONNX/LiteRT runtime, model weights, database, cache, network client, download code, worker, user photo, signing configuration, APK/AAB or other MARK repository changed. No hosted AI/API or media upload was added.
+- **Branch / commit / PR / merge SHA:** Branch `docs/phase1-image-model-research-2026`; commit SHA and PR number are recorded in the append-only follow-up above this entry; merge SHA: PENDING.
+- **Checks:** Model licences, published file sizes and model-specific task claims cross-checked against model cards — PASS. Android LiteRT/NNAPI and MediaTek SoC guidance checked — PASS. Candidate IDs remain Requested/Pending; owner decision PH1-D07 and first-release gate remain open — PASS. Documentation anchors, links and exact changed-file list reviewed — PASS. Android build/lint/unit/UI, model inference, APK size, offline runtime and physical-device benchmark — NOT RUN (no Android source/build or selected model/runtime exists).
+- **Deployment:** Production app/site impact: NONE. Android build, APK/AAB release and deployment: NOT RUN.
+- **Owner approval:** Owner requested continued research. No model/runtime, target-device support tier, model-pack delivery, CAND-022 scope revision or first-release priority has been approved.
+- **Rollback:** Revert the documentation-only commit; no source, media, permissions, dependencies or runtime state changed.
+- **Remaining risks / follow-up:** Exact handset variant/RAM/Android build must be confirmed before benchmark; confirm redistribution licence chain and checksums for pinned model revisions; decide CAND-022 task list and whether model packs may be downloaded; resolve PH1-D07 and CAND-012/022 boundary before Phase 1 sign-off.
+
 ## MARK34-20261226-05 — 2026-12-26 13:11:11 IST — Smart Delete plan-tree linkage
 
 ## MARK34-20261226-06 — 2026-12-26 — Smart Delete owner decision brief

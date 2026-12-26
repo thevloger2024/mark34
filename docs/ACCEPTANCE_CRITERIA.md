@@ -124,6 +124,40 @@ For CAND-022 model-based image enhancement, separate low-light, denoise, deblur 
 
 For any optional model download, verify explicit user action, exact file size, checksum, licence, interrupted-download recovery, low-storage handling and offline use after download. These checks are NOT RUN until an exact feature/model is approved and implemented.
 
+### CAND-021 — background removal (Requested/Pending)
+
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| Model provenance | Exact model revision, weight/source licence, attribution and redistribution rights are known before packaging or download. | Inspect pinned model card, upstream licence text, file SHA-256 and dependency notices. | NOT RUN |
+| Device baseline | Performance claims identify exact handset, RAM, Android build/API and accelerator; Pixel-only results are not reused as target-device evidence. | Record device/build/available RAM/GPU and benchmark the same model revision on the physical target. | NOT RUN |
+| Subject and edge quality | Hair, fur, thin wires, transparent subjects, multiple subjects, low-contrast subjects, motion blur and busy backgrounds produce acceptable masks without severe halos or missing regions. | Labelled varied-image set; inspect alpha overlays at 100% and against light/dark/checkerboard backgrounds; record false removal/retention. | NOT RUN |
+| Alpha and output | The selected export path preserves alpha where promised; opaque formats flatten only with an explicit user-visible background choice. | Reopen the output in independent image viewers; inspect alpha channel, MIME/extension agreement and edge pixels. | NOT RUN |
+| Source preservation | Background removal never edits the source in place; Cancel/failure leaves source bytes and metadata unchanged. | Hash and metadata comparison before/after success, cancel, process kill and failure. | NOT RUN |
+| Bounded memory and responsiveness | Decode/inference/mask/composite work is bounded, cancellable and off the main thread; no unbounded full-resolution tensor/bitmap copies. | Profile largest approved input, rapid cancel, repeated jobs, low-memory state and app background/foreground. | NOT RUN |
+| Accelerator fallback | Unsupported GPU/runtime/model ops result in a safe CPU route only when that model/runtime supports it; otherwise the feature is clearly unavailable. | Force GPU failure and CPU selection; inspect execution path, output parity and error state on supported devices. | NOT RUN |
+| Offline and network isolation | With model and runtime already available locally, removal works in airplane mode and no image/metadata leaves the device. | Network-disabled end-to-end test, merged-manifest/dependency audit and runtime traffic inspection. | NOT RUN |
+
+### CAND-022 — model-assisted enhancement (Requested/Pending)
+
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| Task-specific scope | Low-light, denoise, deblur and super-resolution are separate named operations; an operation is never marketed as a universal enhancer unless independently demonstrated. | Match the selected model's documented training/task/output to UI label and approved requirement. | NOT RUN |
+| Quality fixtures | Each task has representative input fixtures and a pre-agreed visual acceptance threshold; metrics support but do not replace visual inspection. | Blind before/after review plus task-appropriate objective measures; include dark scenes, noise, motion blur and low-resolution sources as relevant. | NOT RUN |
+| Resolution and artifacts | Output dimensions, scaling factor and any model-generated detail are disclosed; avoid claiming recovered ground truth. | Compare source/output dimensions; inspect crops, textures, edges, faces, text, ringing, oversmoothing and invented-looking detail. | NOT RUN |
+| Source preservation | Model inference and Save Copy do not modify the original; failed/cancelled inference or export leaves the source intact. | Source hash and metadata comparison across success/cancel/low-storage/process-death cases. | NOT RUN |
+| Bounded processing | Preprocessing, tiled/whole-image inference, output composition and export have measured peak RAM, latency, heat and battery use. | Profile multiple resolutions on the target and lower-capability device; stress repeated runs and thermal throttling. | NOT RUN |
+| Runtime/model compatibility | Exact model revision and LiteRT version work on supported API/device combinations; unsupported accelerators fail safely. | Build/device matrix, operator coverage, cold/warm load, GPU/CPU output comparison and runtime absence tests. | NOT RUN |
+| Offline/no remote inference | With model/runtime installed, all selected enhancement operations work with Wi-Fi/mobile data disabled; no hosted API or upload exists. | Airplane-mode tests; manifest/dependency/runtime-traffic audit. | NOT RUN |
+
+### Optional model-pack delivery gate (applies to CAND-021/022)
+
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| Explicit delivery consent | No model is downloaded, updated or replaced automatically; user sees exact size, source and storage use before a deliberate action. | Clean-install/no-model, deny/cancel, explicit download and reconnect scenarios. | NOT RUN |
+| Integrity and recovery | Model is verified against a pinned SHA-256 before loading; interrupted/partial files are never treated as valid models. | Corrupt checksum, interrupted transfer, low storage and process death; verify safe retry/cleanup. | NOT RUN |
+| Model removal | User can remove optional packs without deleting originals or making the core gallery unusable. | Delete model pack; relaunch and verify gallery plus remaining models. | NOT RUN |
+
+
 ### CAND-012 — conventional offline photo editor (Pending)
 
 CAND-012 covers the editor workflow and manual, non-ML transformations. It does not approve CAND-021 background-removal inference or CAND-022 model-based enhancement. All checks below are planned only.
