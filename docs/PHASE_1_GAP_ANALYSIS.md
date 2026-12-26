@@ -37,7 +37,7 @@ The following technical discovery is already recorded and does not need to be re
 - Android media permission and MediaStore/ContentResolver access, including API 33 granular image/video permissions, API 34+ selected/partial/reselection, Android 16/API 36 app-owned-media deselection and the current Google Play target API rule (refreshed 2026-12-26).
 - Large-library performance and playback lifecycle risks for CAND-010/CAND-011, documented as research only; candidates remain Pending and no library/player dependency is selected.
 - Kotlin + Compose versus Rust/NDK and the AI Studio handoff considerations.
-- On-device image enhancement/background-removal candidates and their size/device caveats.
+- Refreshed CAND-021/022 model inventory, licences, sizes and task boundaries; current LiteRT CompiledModel/Play-services path, NNAPI deprecation and exact-target-device benchmark gates (research only; no model/runtime selected).
 - CAND-012 conventional non-ML photo editing: preview-sized decode, transform/color-matrix feasibility, EXIF/orientation safeguards and atomic new-copy export (refreshed 2026-12-26).
 - Local video editing feasibility and Media3 Transformer risks.
 - Liquid Glass design direction and accessibility/performance fallbacks.
@@ -125,7 +125,7 @@ If the owner wants a different priority order, the backlog and acceptance criter
 | PH1-D04 | First-release P0/P1/P2 list | Review the staged proposal in Section 5 | Phase 1 sign-off |
 | PH1-D05 | What does “online mode” actually do? | No online-only function in the first release; keep all gallery tools local/offline | INTERNET permission and network architecture |
 | PH1-D06 | Which image adjustments are required? | Start with crop, rotate, brightness/exposure, contrast and colour; decide advanced tools separately | Editor scope and acceptance tests |
-| PH1-D07 | Background-removal quality and model delivery | Do not bundle or download a model until handset benchmarks and size/storage limits are accepted | Model, storage and possible network exception |
+| PH1-D07 | Background-removal quality/model delivery and CAND-022 enhancement task/model scope | Decide background-removal quality, task list (low-light/denoise/deblur/upscale), model licence, runtime, package/download size, exact handset limits and delivery policy | Model, storage, runtime and any model-download network exception |
 | PH1-D08 | Recently Deleted scope and retention | Prefer system trash where supported; do not promise a fixed 30-day period; defer older-Android fallback unless approved | Delete/restore UX and data-loss policy |
 | PH1-D09 | File-operation scope | Select the required actions and destinations individually; retain source-preserving copy and explicit consent | MediaStore/SAF flows |
 | PH1-D10 | Hidden Album versus Private Vault | Keep them separate; Hidden Album is not security; Vault gets a separate threat-model approval | Privacy wording and security architecture |
