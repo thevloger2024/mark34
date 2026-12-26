@@ -1,3 +1,12 @@
+### Append-only commit SHA follow-up — 2026-12-26 13:08:00 IST
+
+The following exact documentation commits complete the Git review references for the earlier entries. The original historical entries above remain unchanged:
+
+- **MARK34-20261226-03 — Local gallery performance and playback lifecycle research:** branch `docs/phase1-media-access-2026`; implementation commit `d0d118a7809569f82e0cbf8443c07669aab92729`; PR [#3](https://github.com/thevloger2024/mark34/pull/3).
+- **MARK34-20261226-04 — Conventional offline photo editing pipeline research:** branch `docs/phase1-media-access-2026`; implementation commit `f23b2ea8ffb6de9fc4e7fb42cf6154c74b125210`; PR [#3](https://github.com/thevloger2024/mark34/pull/3).
+
+This append-only follow-up corrects the missing commit identifiers reported in review. It does not change the implementation scope, feature status, approval gates or runtime app.
+
 ## MARK34-20261226-04 — 2026-12-26 13:00:12 IST — Conventional offline photo editing pipeline research
 
 - **Requester / approval:** Project owner instructed continued MARK 34 progress. This batch is Phase 1 research/documentation only; CAND-012 remains Pending and no controls, output format, metadata policy or implementation are approved.
