@@ -25,6 +25,7 @@ mark34/
 │   ├── decisions/UI_DESIGN_SYSTEM.md
 │   └── research/
 │       ├── ANDROID_MEDIA_ACCESS.md
+│       ├── LOCAL_GALLERY_PERFORMANCE.md
 │       ├── ON_DEVICE_IMAGE_TOOLS.md
 │       ├── VIDEO_EDITING_TOOLS.md
 │       ├── PRIVATE_VAULT_SECURITY.md

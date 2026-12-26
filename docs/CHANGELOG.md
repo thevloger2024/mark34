@@ -1,3 +1,20 @@
+## MARK34-20261226-03 — 2026-12-26 12:54:20 IST — Local gallery performance and playback lifecycle research
+
+- **Requester / approval:** Project owner instructed continued progress on MARK 34. This batch is Phase 1 technical research and documentation only; no new feature, dependency, playback service, screen, performance threshold or first-release scope is approved.
+- **Actor / tool:** ChatGPT (GPT-6), GitHub-connected documentation workflow; official Android Developers MediaStore, ContentResolver, Compose performance, bitmap memory and Media3 playback documentation checked on 2026-12-26.
+- **Status:** IMPLEMENTED — documentation-only commit added to existing PR #3; PR remains OPEN and NOT MERGED.
+- **Reason / plan / acceptance criteria:** Reduce risk that a large local media library causes slow scrolling, excessive memory, stale thumbnails or decoder leaks. Record safe MediaStore paging/cancellation, API-aware thumbnails, bounded decode/cache behaviour, stable Compose lazy keys, foreground player lifecycle and measurable test methods. Keep CAND-010 and CAND-011 Pending.
+- **Before → after / user-visible impact:** Existing CAND-001/003 criteria had only a broad large-library performance row; CAND-010/011 had no focused viewer/player lifecycle matrix. The repository now has a dedicated performance research document and observable NOT RUN checks. App behaviour is unchanged.
+- **Affected app / route / workflow:** MARK 34 / Leaf Gallery requirements discovery for CAND-001/003/010/011 only. No runtime screen, viewer or player workflow changed.
+- **Exact files (added / modified / deleted):** Added `docs/research/LOCAL_GALLERY_PERFORMANCE.md`. Modified `docs/ACCEPTANCE_CRITERIA.md`, `docs/FILE_TREE.md`, `docs/MASTER_PLAN.md`, `docs/PHASE_1_PLAN.md`, `docs/PHASE_1_GAP_ANALYSIS.md`, `docs/PLAN_TREE.md`, `README.md`, and this `docs/CHANGELOG.md`. Deleted: NONE.
+- **Protected-workflow and security impact:** No Kotlin/Compose source, AndroidManifest, permission, Gradle configuration, dependency, database, disk cache, model, network source, foreground service, signing, APK/AAB, user media or other MARK repository changed. No INTERNET permission or AI API was added.
+- **Branch / commit / PR / merge SHA:** Existing branch `docs/phase1-media-access-2026`; new commit and PR head recorded after publication; PR [#3](https://github.com/thevloger2024/mark34/pull/3); PR remains open; merge SHA: PENDING.
+- **Checks:** Official Android documentation references checked — PASS. Related acceptance criteria and plan links cross-checked — PASS. Candidate states and Phase 1 gates preserved — PASS. Android build/lint/unit/UI, frame traces, memory profiling, playback/device tests — NOT RUN (no app source/build exists).
+- **Deployment:** Production app/site impact: NONE. Android build, APK/AAB release and deployment: NOT RUN.
+- **Owner approval:** Owner requested continuation. CAND-010 and CAND-011 remain Pending; optional libraries, minSdk compatibility path, numeric performance budgets and background playback remain undecided.
+- **Rollback:** Revert this documentation-only commit; no runtime code, permissions, dependency or user media changed.
+- **Remaining risks / follow-up:** Select the supported Android/device matrix before performance benchmarking. Measure real device data before selecting image loader, Paging/DB, cache limits, numeric performance budgets or Media3 modules. Execute acceptance criteria only after approved implementation.
+
 ## MARK34-20261226-02 — 2026-12-26 12:48:57 IST — Refresh Android media access and permission criteria
 
 - **Requester / approval:** Project owner instructed continuation of MARK 34 work without repeatedly interrupting for minor decisions. Approved scope for this batch: continue Phase 1 research/documentation. No permission model, minimum SDK, distribution route, first-release feature or implementation scope approved.

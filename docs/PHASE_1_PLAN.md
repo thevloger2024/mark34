@@ -66,6 +66,8 @@ Assess each candidate against [Feature Feasibility](FEATURE_FEASIBILITY.md). Ide
 
 CAND-009 file actions have been researched in [File Operations](research/FILE_OPERATIONS.md): distinguish MediaStore-owned and other-app-owned items, require user consent where needed, check SAF provider capabilities, stream and preserve copies, never silently emulate unsupported Move with copy+delete, share through content URIs, and route trash/permanent deletion through CAND-008. Exact media/destination scope and UX remain open.
 
+Cross-cutting local gallery performance has now been researched in [Local Gallery Performance](research/LOCAL_GALLERY_PERFORMANCE.md): bounded/cancellable MediaStore queries, API-aware thumbnail loading, limited bitmap concurrency/cache invalidation, Compose stable keys and foreground-only Media3 player lifecycle. The document is a Phase 1 technical proposal; no image loader, paging/database dependency, Media3 module or background service is approved.
+
 ### P1.6 — Prioritize
 - P0: essential first release.
 - P1: important if stable/privacy/size compatible.
@@ -84,7 +86,7 @@ The baseline is drafted in [Acceptance Criteria & Verification Matrix](ACCEPTANC
 
 ## 6. Open discovery topics
 
-Timeline/albums/sorting research is documented but product decisions remain open: home view, day/month grouping, nested-folder hierarchy, virtual albums, sort choices/defaults and per-view persistence. CAND-004 offline metadata search is now researched; its entry point, searchable fields/matching modes, filters, search-history policy and performance target remain open. See [Offline Local Search research](research/LOCAL_SEARCH.md). CAND-005 duplicate detection is researched; exact-vs-visual scope, pHash threshold, video frame analysis, cache and review-only behaviour remain open. See [Duplicate Detection research](research/DUPLICATE_DETECTION.md). CAND-006 Hidden Album is researched as app-local visibility-only state; normal-surface filtering, stale-item reconciliation, backup exclusion and clear non-security disclosure remain to be approved. See [Hidden Album research](research/HIDDEN_ALBUM.md). Other topics include CAND-009 file-action decisions (photo/video-only versus general SAF documents, destination roots, collision and extension rules, copy verification, cross-volume move fallback, batch partial-success UX, share metadata/EXIF and hidden/vault sharing policy); photo/video editing (including exact video editor controls); Private Vault and hidden-album separation; CAND-007 crypto/key lifecycle, hardware level, API 28/29 vs 30+ biometric/device-credential compatibility, streaming encryption, backup/D2D exclusion, uninstall loss and recovery export; Recently Deleted source scope, retention and permanent-delete protection; exact online-only features; Liquid Glass screen design; background-removal quality/model size; enhancement operations/model size; model delivery; Android support matrix; Play distribution and permission declaration; measured APK size target.
+Timeline/albums/sorting research is documented but product decisions remain open: home view, day/month grouping, nested-folder hierarchy, virtual albums, sort choices/defaults and per-view persistence. CAND-004 offline metadata search is now researched; its entry point, searchable fields/matching modes, filters, search-history policy and performance target remain open. See [Offline Local Search research](research/LOCAL_SEARCH.md). CAND-005 duplicate detection is researched; exact-vs-visual scope, pHash threshold, video frame analysis, cache and review-only behaviour remain open. CAND-010 full-screen viewer and CAND-011 video player remain Pending; query, thumbnail, Compose and player lifecycle/performance risks are recorded in [Local Gallery Performance research](research/LOCAL_GALLERY_PERFORMANCE.md), while exact viewer controls, playback speed values and background behaviour remain open. See [Duplicate Detection research](research/DUPLICATE_DETECTION.md). CAND-006 Hidden Album is researched as app-local visibility-only state; normal-surface filtering, stale-item reconciliation, backup exclusion and clear non-security disclosure remain to be approved. See [Hidden Album research](research/HIDDEN_ALBUM.md). Other topics include CAND-009 file-action decisions (photo/video-only versus general SAF documents, destination roots, collision and extension rules, copy verification, cross-volume move fallback, batch partial-success UX, share metadata/EXIF and hidden/vault sharing policy); photo/video editing (including exact video editor controls); Private Vault and hidden-album separation; CAND-007 crypto/key lifecycle, hardware level, API 28/29 vs 30+ biometric/device-credential compatibility, streaming encryption, backup/D2D exclusion, uninstall loss and recovery export; Recently Deleted source scope, retention and permanent-delete protection; exact online-only features; Liquid Glass screen design; background-removal quality/model size; enhancement operations/model size; model delivery; Android support matrix; Play distribution and permission declaration; measured APK size target.
 
 Topics are resolved incrementally, not through a compulsory questionnaire.
 
@@ -100,6 +102,7 @@ The consolidated [Phase 1 Gap Analysis and Proposed First-Release Baseline](PHAS
 - [x] Draft verification criteria prepared for current confirmed baseline (execution NOT RUN).
 - [x] Consolidated Phase 1 gap analysis and proposed release staging prepared for owner review (not an approval).
 - [x] Refresh Android 13–16 media permission, partial-access/reselection and current Google Play target-API research (documentation only).
+- [x] Research large-library query/paging, thumbnail/memory, Compose lazy-layout and local video-player lifecycle risks (documentation only; runtime checks NOT RUN).
 - [ ] Choose full-gallery vs selected-only access, minSdk/device matrix and distribution route; validate permission edge cases for that approved range.
 - [ ] Play permission strategy recorded if Play distribution is selected.
 - [ ] No-AI-API/no-cloud/offline constraints have measurable checks.
@@ -140,6 +143,7 @@ After sign-off, Phase 2 designs navigation, screens, user flows, wireframes, acc
 - [Private Vault security research](research/PRIVATE_VAULT_SECURITY.md)
 - [Recently Deleted and Trash research](research/RECENTLY_DELETED_AND_TRASH.md)
 - [Albums, Timeline and Sorting research](research/ALBUMS_TIMELINE_SORTING.md)
+- [Local Gallery Performance research](research/LOCAL_GALLERY_PERFORMANCE.md)
 - [Offline Local Search research](research/LOCAL_SEARCH.md)
 - [Duplicate Detection research](research/DUPLICATE_DETECTION.md)
 - [Hidden Album research](research/HIDDEN_ALBUM.md)

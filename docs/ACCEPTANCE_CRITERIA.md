@@ -137,7 +137,7 @@ For any optional model download, verify explicit user action, exact file size, c
 | Downloads SAF boundary | Another app's Downloads item is not assumed accessible through photo/video permissions; a separately approved Downloads flow requests SAF access and handles cancel/revoke. | Test a third-party Download URI with no SAF grant, then user-selected SAF grant, cancellation and revoked access. | NOT RUN |
 | Favourites | Mark/unmark persists locally after restart, does not modify original media and never synchronises/uploads. Stale/moved/inaccessible records do not attach to another file. | Restart app, compare original file hash/metadata, disable network, move/delete/revoke media and reconcile. | NOT RUN |
 | Sort choices | Approved sort orders work in both directions with consistent units, locale-aware names and deterministic tie-breaks. | Test equal dates/names/sizes, mixed media types, locale changes and repeated refreshes. | NOT RUN |
-| Performance | Large media sets paginate/load thumbnails without main-thread query/decoding stalls or excessive bitmap memory. | Large seeded library, profiler/frame trace, low-memory device and slow/removable storage checks. | NOT RUN |
+| Performance | Large media sets use bounded/paged MediaStore queries, cancellable right-sized thumbnails, stable lazy-grid keys, bounded decode concurrency and permission-safe cache invalidation. | Large seeded library; profiler/frame trace; verify cancellation, stale-result rejection, peak native/Java memory, low-memory process reclaim and slow/removable storage. See [Local Gallery Performance research](research/LOCAL_GALLERY_PERFORMANCE.md). | NOT RUN |
 
 All rows above are planned tests, not completed results. Product decisions (home view, exact groupings, folder hierarchy, virtual albums, sort defaults and per-view preferences) remain open in [research](research/ALBUMS_TIMELINE_SORTING.md).
 
@@ -174,6 +174,30 @@ All checks are planned, not completed. Exact search entry point, matching modes,
 | Cache safety | Any approved cache is app-private, clearable and invalidated on content/volume/permission changes; no database is added without Phase 3 approval. | Change media, permissions and mounted volumes; restart and compare cached results with a fresh scan. | NOT RUN |
 
 All rows are planned tests, not completed results. First-release choice (exact duplicates only vs near-duplicate photos), video frame analysis, cache policy, scan scope and review UX remain open in [Duplicate Detection research](research/DUPLICATE_DETECTION.md).
+
+## 13. Local gallery performance, photo viewer and video playback (CAND-010/CAND-011; Pending)
+
+All checks in this section are planned only. CAND-010 and CAND-011 remain Pending; this section does not approve either feature or any new dependency.
+
+| Candidate check | Required observable behaviour | Verification method | Status |
+|---|---|---|---|
+| MediaStore query thread | Queries do not block the main thread; projections are explicit; Cursors close; current permission scope is applied to every query. | Source review, StrictMode/profile trace and full/partial/denied/revoked permission scenarios. | NOT RUN |
+| Paging and deterministic order | Only bounded pages are requested where supported; sort order has stable tie-breaks; collection changes invalidate old pages instead of appending inconsistent offset results. | Seed a large library; add/delete/move items between page requests; verify no duplicate/omitted/stale rows after refresh. | NOT RUN |
+| Query cancellation | Obsolete query work is cancelled and cannot overwrite results for a newer filter, page, screen or permission generation. | Rapidly change filters, navigate away, revoke access and cancel mid-query while tracing UI responsiveness. | NOT RUN |
+| Thumbnail sizing | Grid/album tiles use preview-sized thumbnails (API 29+ `loadThumbnail` where available), not full-resolution source decodes. | Inspect decode requests and memory profile using high-resolution source photos; test any pre-29 fallback if minSdk requires it. | NOT RUN |
+| Bounded thumbnail work | Decode concurrency and cache size are bounded; fast scroll cancels/reuses work without incorrect recycled-cell images or OOM. | Fast-scroll large library on target and low-memory devices; profile native/Java peak memory and decoder concurrency. | NOT RUN |
+| Cache permission safety | Permission reduction, URI grant expiry, MediaStore change and volume removal invalidate affected metadata/thumbnails; no stale content appears. | Full-to-partial-to-denied transitions, URI reopen failures, external rename/delete and volume unmount; compare with fresh MediaStore results. | NOT RUN |
+| Compose collection stability | Lazy list/grid uses stable unique saveable keys and appropriate item content types; it does not compose the entire library or use list position as identity. | Compose UI test, source review and frame trace while items are inserted/removed during scrolling. | NOT RUN |
+| CAND-010 viewer permission/integrity | Viewer opens only a currently accessible item; navigation never switches to another item after list mutation; original bytes/metadata remain unchanged. | Open item, change permissions or delete/move it externally, navigate back/next and compare source hash/metadata. | NOT RUN |
+| CAND-010 zoom and details | Approved zoom/pan works smoothly; metadata details show only approved fields, with no unapproved unredacted EXIF location. | Touch/accessibility gesture tests, orientation/large-resolution fixtures and permission/location disclosure review. | NOT RUN |
+| CAND-011 local playback | Video plays from current local content URI with network disabled; playback errors are recoverable and no hosted stream/source is used. | Airplane-mode playback; inspect source/dependency/manifest and runtime traffic; test corrupt and inaccessible URIs. | NOT RUN |
+| CAND-011 controls | Approved play/pause/seek/playback-speed controls reflect actual player state and do not modify the source file. | Control-state tests, seek boundaries, speed transitions, compare source hash/metadata before and after. | NOT RUN |
+| CAND-011 lifecycle/decoder release | Player is prepared only while viewer is foreground/visible and released when the viewer closes/stops; no unused decoder is retained. | Navigate repeatedly between grid/viewer; background/resume; inspect player lifecycle and decoder/memory profile. | NOT RUN |
+| Background playback boundary | No foreground playback service/media notification is added unless background playback is separately approved. | Manifest/service/dependency review and test that the agreed in-app playback policy is followed. | NOT RUN |
+| Device format coverage | Supported phone-recorded codecs, profiles, resolutions, frame rates, rotation metadata and HDR paths play without falsely claiming unsupported formats. | Format fixture matrix on the eventual supported Android/device matrix; test decode failure messages and thermal load. | NOT RUN |
+| Performance budgets | Startup, first-thumbnail, scroll frame pacing, query latency, memory and playback startup are measured before any numeric SLO is set. | Android Studio Profiler/Memory Profiler and frame/system traces on the target and a lower-capability device. | NOT RUN |
+
+Detailed technical notes are in [Local Gallery Performance research](research/LOCAL_GALLERY_PERFORMANCE.md). Exact viewer fields, zoom bounds, playback speed values, loop/playlist controls and background behaviour remain product decisions. No performance threshold or dependency has been approved.
 
 ## 14. Hidden Album candidate verification (CAND-006; Pending)
 

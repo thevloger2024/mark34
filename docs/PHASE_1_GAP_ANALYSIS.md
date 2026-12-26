@@ -24,7 +24,7 @@ The project owner asked that the work already in progress continue. This batch t
 | Stack | Kotlin + Jetpack Compose; one Activity/one app module proposed for first release | Recommended stack |
 | UI direction | Liquid Glass-inspired, adaptive, accessible, with blur fallback | Visual direction confirmed; screens not designed |
 | Android media access | MediaStore/ContentResolver; API 33 granular permissions; API 34+ partial/reselection; Android 16/API 36 app-owned-media behaviour; 2026 Play target API policy | Research refreshed 2026-12-26; PH1-D01 full-vs-selected, PH1-D02 minSdk/device range and PH1-D12 distribution remain pending |
-| Feature feasibility | Research exists for image tools, video editing, timeline, folders, search, duplicates, Hidden Album, Vault, Trash and file operations | Research complete; release scope pending |
+| Feature feasibility | Research exists for image tools, video editing, timeline, folders, search, duplicates, Hidden Album, Vault, Trash, file operations and local gallery performance | Research complete; release scope pending; CAND-010/011 still Pending |
 | Acceptance criteria | Draft verification matrix exists | Drafted; all runtime/build checks NOT RUN |
 | Android implementation | No Android source tree, Gradle build or manifest in the repository tree | Not started |
 
@@ -35,6 +35,7 @@ Phase 0 is complete. Phase 1 remains in progress. Phases 2–6 have not started.
 The following technical discovery is already recorded and does not need to be repeated before the owner reviews the requirements:
 
 - Android media permission and MediaStore/ContentResolver access, including API 33 granular image/video permissions, API 34+ selected/partial/reselection, Android 16/API 36 app-owned-media deselection and the current Google Play target API rule (refreshed 2026-12-26).
+- Large-library performance and playback lifecycle risks for CAND-010/CAND-011, documented as research only; candidates remain Pending and no library/player dependency is selected.
 - Kotlin + Compose versus Rust/NDK and the AI Studio handoff considerations.
 - On-device image enhancement/background-removal candidates and their size/device caveats.
 - Local video editing feasibility and Media3 Transformer risks.
@@ -46,6 +47,7 @@ The following technical discovery is already recorded and does not need to be re
 - Private Vault encryption, Keystore, authentication, key invalidation, backup/device-transfer and recovery risks.
 - Recently Deleted, system trash, actual expiry and older-Android fallback risks.
 - MediaStore/SAF ownership, consent, copy/move/rename/share/delete safeguards.
+- Local gallery performance: bounded/cancellable queries, API-aware thumbnails, memory/cache safety, Compose lazy item identity and foreground-only video player lifecycle (refreshed 2026-12-26).
 
 “Research complete” means a technical study is documented. It does not mean that the feature is approved, implemented, tested or release-ready.
 
@@ -72,6 +74,8 @@ These are recommended defaults for discussion. They do not change the confirmed 
 | Recently Deleted | Prefer Android's user-confirmed MediaStore trash/restore on supported versions; defer app-managed older-version fallback until separately approved | Avoid unsafe copy/delete and uninstallation data-loss surprises |
 | File operations | Use ownership-aware MediaStore/SAF APIs, provider capability checks and system consent | No silent overwrite, unsupported Move fallback or permanent deletion |
 | App size | Measure actual release APK/AAB before setting an MB target | No reliable build baseline exists yet |
+| Gallery performance | Start with MediaStore + platform thumbnails, bounded query/decode work and lazy Compose layouts; evaluate optional libraries only after profiling | Avoid full-resolution grid decodes, stale cached media and unnecessary dependencies; choose numeric budgets on the actual target device |
+| Video playback | Candidate: local foreground playback with lifecycle-bound Media3 player; release decoder when viewer closes | No background service, streaming module, or playback UX is approved; verify release size and codec compatibility in Phase 3 |
 
 ## 5. Suggested first-release staging — not approved
 
