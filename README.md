@@ -5,7 +5,7 @@
 **Official name:** Leaf Gallery (locked)  
 **Build environment:** Google AI Studio Android Build mode  
 **Recommended stack:** Kotlin + Jetpack Compose
-**UI direction:** Liquid Glass-inspired, adaptive and accessible
+**UI direction:** iPhone-inspired calm, simple-yet-refined Sticky Liquid Glass UI (adaptive blur + crisp fallback, no cluttered modern styling)
 **Operating mode:** Online + offline direction; core gallery and approved local tools work offline  
 **Repository:** https://github.com/thevloger2024/mark34  
 **Branch:** `main`  
@@ -57,11 +57,18 @@ The exact online-only features are still to be defined. Online connectivity does
 - [File tree](docs/FILE_TREE.md)
 - [Plan tree](docs/PLAN_TREE.md)
 - [Prompt tree](docs/PROMPT_TREE.md)
+- [Work tree](docs/WORK_TREE.md)
+- [Feature & Tool tree](docs/FEATURE_TOOL_TREE.md)
+- [AI Studio blueprint](docs/AI_STUDIO_BLUEPRINT.md)
 - [Feature feasibility](docs/FEATURE_FEASIBILITY.md)
 - [Local Gallery Performance research](docs/research/LOCAL_GALLERY_PERFORMANCE.md)
 - [Photo Editing Pipeline research](docs/research/PHOTO_EDITING_PIPELINE.md)
 - [Acceptance criteria and verification](docs/ACCEPTANCE_CRITERIA.md)
-- [AI Studio prompts](prompts/README.md)
+- [AI Studio prompts index](prompts/README.md)
+  - [AI Studio super prompt](prompts/07_AI_STUDIO_SUPER_PROMPT.md)
+  - [Tool build prompts](prompts/08_TOOL_BUILD_PROMPTS.md)
+  - [Sticky Liquid Glass UI prompt](prompts/09_STICKY_LIQUID_GLASS_UI_PROMPT.md)
+  - [Commands and rules](prompts/10_COMMANDS_AND_RULES.md)
 - [Kotlin / Rust / AI Studio assessment](docs/decisions/TECH_STACK.md)
 
 ## Main documents
@@ -102,4 +109,4 @@ GitHub returned the same repository ID (**1497761562**) for earlier `mark32` and
 
 ## Mandatory contributor and change-control rules
 
-Before any work, read [MARK-UNIVERSAL-CHANGE-CONTROL.md](../MARK-UNIVERSAL-CHANGE-CONTROL.md), [AGENTS.md](../AGENTS.md), [PROJECT_SAFETY_RULES.md](../PROJECT_SAFETY_RULES.md), [Project Rules](PROJECT_RULES.md) and the [Master Plan](MASTER_PLAN.md). The single canonical append-only history for all MARK 34 changes is [docs/CHANGELOG.md](CHANGELOG.md). Related changes must be batched into one PR per coherent repository/work batch; reuse an open matching PR rather than creating PRs per file/tiny change.
+Before any work, read [MARK-UNIVERSAL-CHANGE-CONTROL.md](MARK-UNIVERSAL-CHANGE-CONTROL.md), [AGENTS.md](AGENTS.md), [PROJECT_SAFETY_RULES.md](PROJECT_SAFETY_RULES.md), [Project Rules](docs/PROJECT_RULES.md) and the [Master Plan](docs/MASTER_PLAN.md). The single canonical append-only history for all MARK 34 changes is [docs/CHANGELOG.md](docs/CHANGELOG.md). Related changes must be batched into one PR per coherent repository/work batch; reuse an open matching PR rather than creating PRs per file/tiny change.

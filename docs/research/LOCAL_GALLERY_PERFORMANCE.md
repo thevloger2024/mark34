@@ -131,3 +131,55 @@ Use Android Studio Profiler/Memory Profiler and frame/system traces on the event
 6. Android Developers — [Media3 ExoPlayer](https://developer.android.com/media/media3/exoplayer)
 
 Research is not app implementation, and all runtime/performance checks remain NOT RUN.
+
+## Google AI Studio Implementation Contract
+
+> **Status:** Planning contract only — `CAND-010` and `CAND-011` remain **Pending**. Cross-references: [Acceptance Criteria](../ACCEPTANCE_CRITERIA.md), [AI Studio Blueprint](../AI_STUDIO_BLUEPRINT.md), [File Tree](../FILE_TREE.md).
+
+### 1. Target Kotlin files (`com.leafgallery.app`)
+- `ui/screens/PhotoViewerScreen.kt`, `ui/screens/VideoPlayerScreen.kt`
+- `ui/components/StickyGlassTopBar.kt`, `ui/components/StickyActionBar.kt`, `ui/components/MediaGridTile.kt`, `ui/components/GlassBottomSheet.kt`, `ui/components/EmptyStateView.kt`
+- `data/media/MediaStoreDataSource.kt`, `data/media/ThumbnailLoader.kt`, `data/media/MediaChangeObserver.kt`, `data/media/MediaIdentityValidator.kt`
+- `domain/model/MediaItem.kt`
+- `util/DateFormatter.kt`, `util/FileSizeFormatter.kt`, `util/BlurCapability.kt`
+
+### 2. Android platform APIs & API-level guards
+- **Paged MediaStore queries:** `ContentResolver.query(uri, projection, Bundle, CancellationSignal)` with `QUERY_ARG_LIMIT` / `QUERY_ARG_OFFSET` (`Build.VERSION.SDK_INT >= Build.VERSION_CODES.O` / API 26; document compatibility path if `minSdk < 26`).
+- **Thumbnails:** `ContentResolver.loadThumbnail(uri, size, cancellationSignal)` (`Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q` / API 29; bounded downsampled decode fallback if `minSdk < 29`).
+- **Photo viewer decode:** `ImageDecoder` (API 28+) scaled to visible viewport/zoom with worker-thread decode; downsampled fallback if `minSdk < 28`.
+- **Video playback:** Jetpack Media3 `ExoPlayer` / `Player` candidate (local `content://` data source only; do NOT add until Phase 3 dependency/size review approves exact version/modules). Handle `AudioManager` focus and `ACTION_AUDIO_BECOMING_NOISY`.
+- **Compose lazy layouts:** stable unique saveable keys (`volume + mediaType + rowId`) and `contentType` for heterogeneous tiles.
+
+### 3. Runtime flow
+**Happy path:**
+1. Grid screens request bounded pages on `Dispatchers.IO` with explicit projections and deterministic tie-breaks; close every `Cursor` immediately.
+2. `ThumbnailLoader` fetches right-sized thumbnails with bounded concurrency and keys caches by `volume + mediaIdentity + requestedSize`.
+3. Opening `PhotoViewerScreen` validates the URI, decodes at screen-appropriate size, supports bounded zoom/pan, and uses stable identity-based previous/next navigation (details sheet shows approved fields only).
+4. Opening `VideoPlayerScreen` prepares a single local player instance when foreground/visible, supports play/pause/seek/approved speed controls, and pauses/releases the decoder on stop/close.
+
+**Failure / Permission-revoked / Offline path:**
+1. On `ContentObserver` event, permission change, or volume unmount, cancel in-flight query/thumbnail tasks for the old generation; never append stale pages to refreshed results.
+2. On denied/revoked/corrupt/unreadable URI in viewer or player, show a calm unavailable state without exposing stale cached previews or switching silently to another item.
+3. On low memory/process reclaim, trim optional in-memory thumbnail cache and recover without crash.
+4. Keep browsing, zoom, and local video playback 100% offline with zero streaming data sources.
+
+### 4. Feature-specific hard prohibitions
+- Do NOT decode full-resolution bitmaps (e.g. 4000×3000 ARGB_8888) for grid/album thumbnails.
+- Do NOT blur per-tile inside scrolling `LazyVerticalGrid`.
+- Do NOT create a video player instance per thumbnail or leave hidden decoders alive.
+- Do NOT add a foreground playback service, `MediaSession` background service, or media notification unless separately approved.
+- Do NOT display unredacted EXIF GPS location by default without approved permission/consent.
+- Do NOT use list indices or `hashCode()` as Compose lazy keys.
+- Do NOT add Coil/Glide, Paging 3, Room, AppSearch, or unapproved Media3 network/streaming modules.
+- Do NOT log filenames, content URIs, paths, or thumbnail bytes.
+
+### 5. Sticky Liquid Glass UI touchpoints
+- **`StickyGlassTopBar` & `StickyActionBar`**: auto-hiding/calm translucent overlay chrome inside `PhotoViewerScreen` and `VideoPlayerScreen` that fades smoothly on tap (media-first).
+- **`GlassBottomSheet`**: frosted metadata/details sheet (approved fields only, zero unredacted GPS).
+- **`MediaGridTile`**: clean zero-blur rounded media tile with crisp subtle video duration badge.
+- **Blur-free fallback**: via `BlurCapability`, use crisp translucent tint/gradient scrims for legibility over bright or dark media.
+
+### 6. Acceptance criteria cross-link
+- [../ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md): Section 1 (`FR-001`, `FR-002`, `FR-003`, `FR-009`, `FR-010`, `NFR-001`), Section 4 (`UI-001`), Section 13 (`CAND-010` / `CAND-011` table).
+- **Execution status:** `NOT RUN` (no Android source/build exists yet).
+

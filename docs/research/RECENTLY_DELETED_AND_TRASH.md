@@ -95,3 +95,56 @@ All checks remain NOT RUN until an exact scope is approved and code exists.
 ## Smart Delete integration boundary (CAND-023; Pending)
 
 Smart Delete may send only an explicitly reviewed and user-confirmed queue into the system-trash flow above. A swipe itself must never call a trash/delete API. On API 30+, use the PendingIntent + Android system-consent sequence and verify provider state after the activity result. Smart Delete must not invoke permanent-delete. On older Android versions, do not use a destructive fallback until the CAND-008 app-managed policy has been separately approved, implemented and verified. See [Smart Delete swipe triage research](SMART_DELETE.md). CAND-023 remains Pending.
+
+## Google AI Studio Implementation Contract
+
+> **Status:** Planning contract only — `CAND-008` remains **Pending**. Cross-references: [Acceptance Criteria](../ACCEPTANCE_CRITERIA.md), [AI Studio Blueprint](../AI_STUDIO_BLUEPRINT.md), [File Tree](../FILE_TREE.md).
+
+### 1. Target Kotlin files (`com.leafgallery.app`)
+- `ui/screens/RecentlyDeletedScreen.kt`
+- `ui/components/StickyGlassTopBar.kt`, `ui/components/StickyActionBar.kt`, `ui/components/ConfirmActionSheet.kt`, `ui/components/MediaGridTile.kt`, `ui/components/EmptyStateView.kt`, `ui/components/PermissionStateCard.kt`
+- `data/media/MediaTrashManager.kt`, `data/media/MediaStoreDataSource.kt`, `data/media/MediaIdentityValidator.kt`
+- `domain/model/MediaItem.kt`
+- `util/DateFormatter.kt`, `util/FileSizeFormatter.kt`, `util/BlurCapability.kt`
+
+### 2. Android platform APIs & API-level guards
+- **API 30+ (Android 11+) native trash:**
+  - `MediaStore.createTrashRequest(contentResolver, uris, true)` → launch returned `PendingIntent` via `IntentSenderRequest` for system user confirmation.
+  - Query trashed items using `MediaStore.QUERY_ARG_MATCH_TRASHED` = `MediaStore.MATCH_ONLY` (ordinary queries exclude trashed items by default).
+  - Restore using `MediaStore.createTrashRequest(contentResolver, uris, false)`.
+  - Permanent delete using `MediaStore.createDeleteRequest(contentResolver, uris)` (always separate from trash/restore).
+  - Read `MediaStore.MediaColumns.DATE_EXPIRES` (Unix seconds, provider-managed) per item.
+- **Pre-API 30 (`Build.VERSION.SDK_INT < Build.VERSION_CODES.R`):** no native `createTrashRequest`. An app-managed fallback (app-private copy → checksum/read-back verify → authorized original deletion → restore with collision check) is **unresolved** and must NOT be enabled silently.
+- **SAF documents:** user-mediated `DocumentsContract` URI/tree; not a replacement for MediaStore trash.
+
+### 3. Runtime flow
+**Happy path:**
+1. Trash requests enter `MediaTrashManager` from explicit user action (or confirmed `CAND-023` queue review); launch API 30+ `PendingIntent` system consent and re-query MediaStore on `RESULT_OK`.
+2. `RecentlyDeletedScreen` queries `MATCH_ONLY`, reads actual `DATE_EXPIRES` per item (displaying "Expiry unavailable" when null/missing), and renders thumbnail, name, type, and original folder if known.
+3. **Restore:** launch `createTrashRequest(uris, false)`, re-query provider, and verify restored items return to ordinary gallery views.
+4. **Permanent Delete / Empty Bin:** show high-contrast in-app irreversible confirmation with exact item count and approximate size → launch `createDeleteRequest(uris)` system confirmation → re-query before reporting completion.
+
+**Failure / Permission-revoked / Offline path:**
+1. On user cancel/denial of system consent, leave items in their prior state, re-query MediaStore, and never report false success.
+2. On expired/externally removed/moved items, stale URIs, revoked permission, or unmounted volume, refresh safely without crashing.
+3. On low storage, **never** auto-empty Recently Deleted; warn the user and let them decide.
+4. Keep trash, restore, and permanent-delete flows 100% offline.
+
+### 4. Feature-specific hard prohibitions
+- Do NOT request `MANAGE_MEDIA` or `MANAGE_EXTERNAL_STORAGE` to bypass Android confirmation prompts.
+- Do NOT hard-code an exact "30 days remaining" promise — always read `DATE_EXPIRES` per item.
+- Do NOT provide one-tap permanent deletion from gallery thumbnails, bulk select, or Smart Delete.
+- Do NOT auto-empty Recently Deleted on low storage or on a background timer.
+- Do NOT silently delete originals on pre-API 30 without an approved, verified copy-and-checksum fallback.
+- Do NOT upload media/metadata or add `INTERNET` permission.
+
+### 5. Sticky Liquid Glass UI touchpoints
+- **`StickyGlassTopBar`**: calm translucent bar with item count, honest expiry note, and separate **Empty Bin** action (high-contrast destructive cue, never default).
+- **`StickyActionBar`**: pinned frosted bottom capsule when items are selected, clearly separating **Restore** from high-contrast **Delete permanently**.
+- **`ConfirmActionSheet`**: unmistakable opaque/high-contrast irreversible-action warning sheet (never rely on translucent tint or colour alone for destructive actions).
+- **Blur-free fallback**: via `BlurCapability`, use crisp translucent tint/gradient surfaces; never blur per-tile inside scrolling grids.
+
+### 6. Acceptance criteria cross-link
+- [../ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md): Section 1 (`FR-001`, `FR-002`, `FR-003`, `FR-009`, `FR-010`), Section 4 (`UI-001`), Section 6 (`CAND-008` checklist).
+- **Execution status:** `NOT RUN` (no Android source/build exists yet).
+

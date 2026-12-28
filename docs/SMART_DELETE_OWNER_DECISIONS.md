@@ -94,6 +94,9 @@ A decision on CAND-023 alone does not close Phase 1. The other Phase 1 decisions
 - [Phase 1 plan](PHASE_1_PLAN.md)
 - [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
 - [Feature backlog](FEATURE_BACKLOG.md)
+- [Feature & Tool Tree](FEATURE_TOOL_TREE.md)
+- [AI Studio Blueprint](AI_STUDIO_BLUEPRINT.md)
+- [Tool Build Prompts](../prompts/08_TOOL_BUILD_PROMPTS.md) — prompt template only; NOT approval of `CAND-023` or `SD-OD-01`–`11`, which all remain **PENDING**.
 - [Project rules](PROJECT_RULES.md)
 
 ---

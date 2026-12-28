@@ -117,7 +117,6 @@ The consolidated Phase 1 Gap Analysis records PH1-D01 through PH1-D13 for owner 
 - [ ] Private Vault threat model, authentication fallback, key recovery, backup/uninstall data-loss warning and source-media handling approved.
 - [ ] CAND-007 AES-GCM/streaming-AEAD design, Keystore hardware level, biometric/device-credential API matrix, key invalidation handling, cloud+D2D exclusion, recovery export and large-media performance are approved.
 - [ ] Recently Deleted source scope, retention/expiry display, older-Android fallback, restore and permanent-delete confirmation approved.
-- [ ] Recently Deleted retention, Android 11+ system trash behaviour, older-Android fallback, restore and permanent-delete confirmation policy approved.
 - [ ] CAND-001 timeline date precedence/grouping and missing-date/timezone behaviour approved.
 - [ ] CAND-002 folder-vs-bucket model, nested folders, virtual albums and multi-volume collision handling approved.
 - [ ] CAND-003 favourite persistence/stale-item policy, sort choices/defaults and per-view preference behaviour approved.
@@ -143,6 +142,9 @@ After sign-off, Phase 2 designs navigation, screens, user flows, wireframes, acc
 - [File tree](FILE_TREE.md)
 - [Plan tree](PLAN_TREE.md)
 - [Prompt tree](PROMPT_TREE.md)
+- [Work tree](WORK_TREE.md)
+- [Feature & Tool tree](FEATURE_TOOL_TREE.md)
+- [AI Studio blueprint](AI_STUDIO_BLUEPRINT.md)
 - [Feature feasibility](FEATURE_FEASIBILITY.md)
 - [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md)
 - [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md)
@@ -160,4 +162,8 @@ After sign-off, Phase 2 designs navigation, screens, user flows, wireframes, acc
 - [Liquid Glass UI design system](decisions/UI_DESIGN_SYSTEM.md)
 - [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
 - [Google AI Studio prompts](../prompts/README.md)
+  - [AI Studio super prompt](../prompts/07_AI_STUDIO_SUPER_PROMPT.md)
+  - [Tool build prompts](../prompts/08_TOOL_BUILD_PROMPTS.md)
+  - [Sticky Liquid Glass UI prompt](../prompts/09_STICKY_LIQUID_GLASS_UI_PROMPT.md)
+  - [Commands and rules](../prompts/10_COMMANDS_AND_RULES.md)
 - [Technology assessment](decisions/TECH_STACK.md)

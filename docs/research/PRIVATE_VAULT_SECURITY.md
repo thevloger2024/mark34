@@ -232,3 +232,56 @@ All tests remain **NOT RUN** until an exact design is approved and implemented.
 
 ---
 **Conclusion:** A local encrypted Private Vault is technically possible, but key lifecycle, large-file authenticated streaming, backup/device-transfer exclusion and recovery must be solved before implementation. The safest default is copy-and-preserve original, never silent source deletion, and no claim of recovery unless a tested encrypted export exists. CAND-007 remains Pending; no key, dependency, app permission, manifest, Gradle or Android source code was changed.
+
+## Google AI Studio Implementation Contract
+
+> **Status:** **SECURITY-GATED — Planning contract only.** `CAND-007` remains **Pending** and must NOT be scaffolded with fake/placeholder crypto or mixed into `CAND-006`. Cross-references: [Acceptance Criteria](../ACCEPTANCE_CRITERIA.md), [AI Studio Blueprint](../AI_STUDIO_BLUEPRINT.md), [File Tree](../FILE_TREE.md).
+
+### 1. Target Kotlin files (`com.leafgallery.app`)
+- `ui/screens/PrivateVaultScreen.kt` *(security-gated)*
+- `data/local/VaultStorageManager.kt` *(security-gated)*
+- `ui/components/StickyGlassTopBar.kt`, `ui/components/ConfirmActionSheet.kt`, `ui/components/GlassBottomSheet.kt`, `ui/components/EmptyStateView.kt`
+- `permissions/SafContractHelper.kt`, `data/media/MediaIdentityValidator.kt`
+- `util/BlurCapability.kt`
+
+### 2. Android platform APIs & API-level guards
+- **App-private storage:** `Context.noBackupFilesDir` dedicated vault subdirectory + explicit `android:dataExtractionRules` (API 31+ separating cloud backup & device-to-device transfer) and legacy `android:fullBackupContent` (API ≤ 30). Note: `android:allowBackup="false"` alone is insufficient against OEM D2D transfers.
+- **Keystore & AEAD:** `java.security.KeyStore` (`AndroidKeyStore`), `KeyGenParameterSpec.Builder` (`AES/GCM/NoPadding`, 256-bit key, fresh random IV per operation, AAD binding format/version/item). Inspect `KeyInfo.getSecurityLevel()` (`SOFTWARE` / `TEE` / `StrongBox`) — never falsely claim StrongBox.
+- **User authentication:** AndroidX `BiometricManager.canAuthenticate()` + `BiometricPrompt`. **API guards:** `DEVICE_CREDENTIAL` alone is unsupported before API 30; `BIOMETRIC_STRONG | DEVICE_CREDENTIAL` is unsupported on API 28–29. Use `KeyGenParameterSpec.Builder.setUserAuthenticationParameters()` on API 30+; evaluate older-API key strategy explicitly before approving `minSdk`.
+- **Exception handling:** handle `KeyPermanentlyInvalidatedException`, `UserNotAuthenticatedException`, lockout, missing hardware, no enrollment, and cancellation as distinct states.
+- **Screenshot defence in depth:** `WindowManager.LayoutParams.FLAG_SECURE` on vault screens when unlocked.
+- **Large files:** Streaming AEAD candidate (e.g. Google Tink Streaming AEAD) requires Phase 3 security/size/Keystore-auth prototype; **not approved yet**.
+
+### 3. Runtime flow
+**Happy path:**
+1. User enters `PrivateVaultScreen` → verify `BiometricManager.canAuthenticate()` and Keystore key state before rendering any metadata or thumbnails.
+2. Require system `BiometricPrompt` authentication to unlock key use; apply `FLAG_SECURE` and keep unlocked state strictly in memory (never persisted).
+3. **Atomic import:** verify available internal storage → read source via authorized `content://` or SAF URI → encrypt media bytes, filename, metadata, dates, thumbnails, and manifest into temporary staging file under `noBackupFilesDir` → flush/close → validate tag/read-back integrity → commit encrypted manifest atomically → **keep original intact by default**.
+4. **Viewing:** decrypt bounded data into memory/reviewed streaming path only; clear previews/buffers on lock, background timeout, screen off, or process death.
+5. Optional original removal requires separate explicit user confirmation after vault verification and uses Android system delete consent (`CAND-008`/`CAND-009`).
+
+**Failure / Permission-revoked / Offline path:**
+1. On `KeyPermanentlyInvalidatedException` (biometric change/lock-screen reset), **never** silently generate a replacement key or show an empty vault; preserve all ciphertext and display honest recovery guidance.
+2. On GCM tag/authentication failure or truncated/corrupted ciphertext, fail closed and render zero plaintext.
+3. On import interruption, low storage, or source permission revocation, delete staging file only and preserve the original completely untouched.
+4. Zero cloud recovery or network calls exist; optional user-initiated passphrase-encrypted SAF export/import operates 100% offline.
+
+### 4. Feature-specific hard prohibitions
+- Do NOT confuse or blend `CAND-006` Hidden Album with `CAND-007` Private Vault.
+- Do NOT store custom PINs, passwords, biometric templates, or raw/hard-coded keys in preferences or files.
+- Do NOT store plaintext filenames, thumbnails, previews, source URIs, or manifests in shared storage, ordinary cache, logs, notifications, Recents, or clipboard.
+- Do NOT reuse an AES-GCM IV/nonce or invent a custom unreviewed chunk/streaming cipher format.
+- Do NOT silently fall back to an unprotected/cleartext Tink keyset or use archived `AndroidKeysetManager` examples.
+- Do NOT silently delete originals after import or claim forensic secure erase / "100% unbreakable" security.
+- Do NOT add Tink, crypto dependencies, native/Rust/NDK code, or `INTERNET` permission without Phase 3 security approval.
+
+### 5. Sticky Liquid Glass UI touchpoints
+- **`StickyGlassTopBar`**: calm translucent bar with explicit **Lock Vault** action and honest Keystore security-level badge (e.g. only if verified).
+- **`ConfirmActionSheet` & `GlassBottomSheet`**: frosted sheets with high-contrast disclosures covering uninstall data loss, key invalidation, recovery export passphrase loss, and original-preservation default.
+- **Locked veil**: opaque/high-blur cover screen hiding all previews whenever backgrounded or locked (`FLAG_SECURE` enabled).
+- **Blur-free fallback**: via `BlurCapability`, degrade chrome cleanly without ever exposing plaintext behind translucent surfaces when locked.
+
+### 6. Acceptance criteria cross-link
+- [../ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md): Section 1 (`FR-001`, `FR-003`, `FR-004`, `FR-005`, `FR-009`, `FR-010`), Section 4 (`UI-001`), Section 5 (`CAND-007` table — all 13 checks).
+- **Execution status:** `NOT RUN` (security-gated; no Android source/build exists yet).
+

@@ -26,13 +26,20 @@ All hosted/remote AI APIs are prohibited, including Gemini, OpenAI, Anthropic Cl
 
 Dual online/offline operation is now a confirmed product direction, but exact online-only features remain open. Do not add INTERNET permission or a network client until a specific non-AI online feature or user-initiated model-pack delivery is documented and approved. No AI endpoint, remote inference, image/video/thumbnail/metadata upload, cloud backup, login, analytics, ads or telemetry is allowed. Static code search alone is insufficient: inspect merged manifest, dependency graph, binary and runtime network traffic.
 
-## 4. Liquid Glass UI verification (UI-001; design direction confirmed)
+## 4. Sticky Liquid Glass UI verification (UI-001; design direction confirmed)
 
-- Verify translucent glass surfaces, layered depth, restrained blur and fine edge highlights across approved screens.
-- Verify a translucent tint/gradient fallback when blur is unsupported, disabled or too costly; the UI must remain visually coherent without blur.
+- Verify iPhone-inspired calm, simple-yet-refined translucent glass surfaces, layered depth, restrained blur and fine edge highlights across approved screens — without noisy, neon or cluttered modern styling.
+- **Sticky top bar collapse:** Verify sticky translucent top bar collapses/transitions cleanly during scroll without hiding content, jumping layout or clipping titles/actions.
+- **Floating bottom pill clearance:** Verify floating bottom navigation pill keeps safe media clearance (appropriate bottom padding/inset) so the last row of photos/videos and controls remain reachable and unobscured.
+- **Sticky date headers:** Verify date headers pin smoothly over scrolling media with readable contrast and clean handoff between sections, without flicker or overlap.
+- **Smooth restrained motion:** Verify transitions use calm 180–280ms motion curves and honor system reduced-motion settings without bounce clutter or jank.
+- **No per-tile scrolling blur:** Verify blur is applied only to bounded sticky chrome/sheets and never per grid tile during scroll.
+- **Blur-free fallback:** Verify a crisp translucent tint/gradient fallback when blur is unsupported, disabled or too costly; the UI must remain visually coherent and readable without blur.
+- **High-contrast destructive controls:** Verify Delete, Permanent Delete, Remove and Reset actions preserve high-contrast legibility and distinct accessible labelling over light/dark media and glass surfaces.
 - Measure scrolling/frame pacing, memory, battery and thermal impact on the target handset and a lower-capability device.
 - Verify contrast over light/dark photos, text scaling, touch targets, focus/pressed/selected/error states and reduced-motion/reduced-effects behaviour.
 - Confirm no control depends only on blur, glow or colour to communicate its state.
+- Cross-references (documentation/non-approval): [AI Studio Blueprint](AI_STUDIO_BLUEPRINT.md), [Commands and Rules](../prompts/10_COMMANDS_AND_RULES.md).
 - Status: NOT RUN until Phase 2 design review and real-device tests.
 
 ## 5. Private Vault candidate verification (CAND-007; Pending)

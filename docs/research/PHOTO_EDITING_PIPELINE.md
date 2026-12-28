@@ -116,3 +116,56 @@ Set numeric latency, memory, quality and output-size budgets only after PH1-D02 
 10. [Bitmap memory guidance](https://developer.android.com/topic/performance/memory/guide/bitmaps)
 
 Research only. CAND-012 remains Pending; all build/runtime/editor tests remain NOT RUN.
+
+## Google AI Studio Implementation Contract
+
+> **Status:** Planning contract only — `CAND-012` remains **Pending** (distinct from `CAND-021` background removal and `CAND-022` model enhancement). Cross-references: [Acceptance Criteria](../ACCEPTANCE_CRITERIA.md), [AI Studio Blueprint](../AI_STUDIO_BLUEPRINT.md), [File Tree](../FILE_TREE.md).
+
+### 1. Target Kotlin files (`com.leafgallery.app`)
+- `ui/screens/PhotoEditorScreen.kt`
+- `ui/components/StickyGlassTopBar.kt`, `ui/components/StickyActionBar.kt`, `ui/components/GlassBottomSheet.kt`, `ui/components/ConfirmActionSheet.kt`
+- `domain/model/EditSession.kt`, `domain/model/MediaItem.kt`
+- `domain/usecase/PhotoEditPipeline.kt`
+- `data/media/MediaStoreDataSource.kt`, `data/media/MediaFileOperations.kt`, `data/media/MediaIdentityValidator.kt`
+- `util/BlurCapability.kt`
+
+### 2. Android platform APIs & API-level guards
+- **Decode:** `android.graphics.ImageDecoder` (`Build.VERSION.SDK_INT >= Build.VERSION_CODES.P` / API 28, using `onHeaderDecoded` target sizing on a worker thread); bounded `BitmapFactory.Options.inSampleSize` fallback if `minSdk < 28`.
+- **Transforms:** `android.graphics.Bitmap`, `Canvas`, `Matrix` (crop/90° rotate/straighten), `ColorMatrix` + `ColorMatrixColorFilter` (brightness/contrast/saturation/deterministic filters).
+- **Compression formats:** `Bitmap.CompressFormat.JPEG`, `PNG`, and `WEBP_LOSSY` / `WEBP_LOSSLESS` (`Build.VERSION.SDK_INT >= Build.VERSION_CODES.R` / API 30+; legacy `WEBP` enum deprecated on API 30+).
+- **Atomic Save Copy:** `MediaStore` insert with `IS_PENDING = 1` → encode → flush/close → verify → set `IS_PENDING = 0` (`Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q` / API 29+; compatible user-visible destination flow if `minSdk < 29`).
+- Optional metadata: AndroidX `ExifInterface` **only** if Phase 3 approves the dependency and **never** pointed at the original source URI/file.
+
+### 3. Runtime flow
+**Happy path:**
+1. Open source via current permission-checked `content://` URI; verify accessibility and read orientation/dimensions without mutating the source.
+2. Decode a screen-sized preview bitmap on `Dispatchers.IO`; store edits only in an in-memory `EditSession` (crop rect, rotation, straighten, light/colour values, filter).
+3. On slider/control updates, cancel obsolete preview jobs and re-render via `PhotoEditPipeline` with the exact same transform order used for export.
+4. Support **Reset** and **Cancel** (discard `EditSession`, zero source mutation) plus before/after preview toggle.
+5. On **Save Copy**, render final bitmap once at selected dimensions off the main thread, insert a new `MediaStore` row with `IS_PENDING = 1`, encode with explicit format/alpha handling (flatten transparency deliberately for JPEG; preserve for PNG), apply explicit EXIF allowlist (no silent GPS copy), close stream, verify output, and flip `IS_PENDING = 0`.
+6. Re-query MediaStore and return the newly created URI.
+
+**Failure / Permission-revoked / Offline path:**
+1. On unsupported/corrupt/RAW/HDR/oversized input, fail clearly and leave the source unchanged in the gallery.
+2. On source permission revocation, low storage, write error, cancel, or process death, preserve the source intact and delete only the incomplete owned `IS_PENDING` destination row when safe.
+3. Run 100% offline with zero cloud enhancement, upload, or model download.
+
+### 4. Feature-specific hard prohibitions
+- Do NOT overwrite the original source image by default.
+- Do NOT decode full-resolution bitmaps for interactive slider previews or retain unbounded full-resolution intermediates.
+- Do NOT run decode, transform, or compression on the main thread.
+- Do NOT silently copy EXIF GPS/location tags into exported copies.
+- Do NOT blend `CAND-021` background removal or `CAND-022` model-based restoration/upscaling into `CAND-012` without separate approval.
+- Do NOT add OpenCV, GPU filter SDKs, native/Rust/NDK code, ML runtimes, or `INTERNET` permission.
+- Do NOT log filenames, URIs, GPS, or image bytes.
+
+### 5. Sticky Liquid Glass UI touchpoints
+- **`StickyGlassTopBar`**: calm translucent bar with **Cancel**, **Before/After** toggle, **Reset**, and high-contrast **Save Copy** action.
+- **`StickyActionBar` / floating tool strip**: slim translucent capsule strip for tool tabs (Crop / Adjust / Filters) with generous spacing and crisp slider legibility.
+- **`GlassBottomSheet`**: frosted export-options sheet (format/alpha disclosure) and **ConfirmActionSheet** for discarding unsaved edits.
+- **Blur-free fallback**: via `BlurCapability`, use crisp translucent tint/gradient surfaces over the editor canvas.
+
+### 6. Acceptance criteria cross-link
+- [../ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md): Section 1 (`FR-001`, `FR-002`, `FR-003`, `FR-009`, `FR-010`, `NFR-001`), Section 4 (`UI-001`), Section 9 (`CAND-012 — conventional offline photo editor (Pending)` table).
+- **Execution status:** `NOT RUN` (no Android source/build exists yet).
+
