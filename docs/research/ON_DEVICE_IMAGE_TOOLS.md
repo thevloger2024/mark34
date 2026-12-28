@@ -69,7 +69,7 @@ The published ORMBG integration is verified on Pixel 8a only and explicitly list
 
 - LiteRT on Android: https://developer.android.com/ai/custom
 - LiteRT overview and Android toolchain: https://developers.google.com/edge/litert/overview
-- ORMBG LiteRT integration, model size, benchmark, licence and device limitations: https://github.com/john-rocky/LiteRT-Models/blob/main/ormbg/INTEGRATION.md
+- ORMBG LiteRT integration, model size, benchmark, licence and device limitations: https://github.com/john-rocky/LiteRT-Models/blob/main/ormbg/INTEGRATION.md *(note: differs from the repo path cited in Section 9.6, `john-rocky/LiteRT-Models-Pocket-TTS` — verify active upstream path before Phase 3 benchmarking)*
 - U²-Netp ONNX model card and Apache-2.0 provenance: https://huggingface.co/nfa04/u2netp-onnx
 - CPGA-Net low-light LiteRT model card, size and device evidence: https://huggingface.co/litert-community/CPGA-Net-LowLight-LiteRT
 - Example Android U²-Netp demo and stated quality trade-off: https://github.com/ChiangyangNPU/MattingDemo-Android
@@ -127,7 +127,7 @@ The lowest-risk progression to evaluate is: complete the CAND-012 conventional e
 - U²-Netp ONNX model card, Apache-2.0, file size and SHA-256: https://huggingface.co/nfa04/u2netp-onnx
 - U²-Net FP16 LiteRT model card and file size: https://huggingface.co/litert-community/U-2-Net
 - ORMBG LiteRT model card, Apache-2.0 and 176 MB file: https://huggingface.co/litert-community/ormbg-LiteRT
-- ORMBG Android integration and Pixel 8a measurements: https://github.com/john-rocky/LiteRT-Models-Pocket-TTS/blob/main/ormbg/INTEGRATION.md
+- ORMBG Android integration and Pixel 8a measurements: https://github.com/john-rocky/LiteRT-Models-Pocket-TTS/blob/main/ormbg/INTEGRATION.md *(note: differs from the repo path cited in Section 8, `john-rocky/LiteRT-Models` — verify active upstream path before Phase 3 benchmarking)*
 - BRIA RMBG 2.0 published non-commercial licence: https://huggingface.co/briaai/RMBG-2.0
 - CPGA-Net LiteRT model card and Pixel 8a results: https://huggingface.co/litert-community/CPGA-Net-LowLight-LiteRT
 - Zero-DCE LiteRT model card: https://huggingface.co/mlboydaisuke/zero-dce-litert
@@ -138,3 +138,54 @@ The lowest-risk progression to evaluate is: complete the CAND-012 conventional e
 - LiteRT in Google Play services update (2026-10-28): https://developers.googleblog.com/en/smaller-apps-and-faster-gpu-inference-with-litert-in-google-play-services/
 - Android NNAPI migration/deprecation guidance: https://developer.android.com/ndk/guides/neuralnetworks/migration-guide
 - MediaTek Dimensity 6100+ specifications: https://www.mediatek.com/products/smartphones/mediatek-dimensity-6100plus
+
+## Google AI Studio Implementation Contract
+
+> **Status:** Planning contract only — `CAND-021` (background removal) and `CAND-022` (model-assisted enhancement) remain **Requested/Pending**. No model, runtime, download flow, or `INTERNET` permission is approved yet. Cross-references: [Acceptance Criteria](../ACCEPTANCE_CRITERIA.md), [AI Studio Blueprint](../AI_STUDIO_BLUEPRINT.md), [File Tree](../FILE_TREE.md).
+
+### 1. Target Kotlin files (`com.leafgallery.app`)
+- `ui/screens/PhotoEditorScreen.kt` *(conventional `CAND-012` entry; separate model-tool panels/screens require Phase 3 approval before adding to canonical tree)*
+- `ui/components/StickyGlassTopBar.kt`, `ui/components/StickyActionBar.kt`, `ui/components/GlassBottomSheet.kt`, `ui/components/ConfirmActionSheet.kt`, `ui/components/EmptyStateView.kt`
+- `data/media/MediaStoreDataSource.kt`, `data/media/MediaFileOperations.kt`, `data/media/MediaIdentityValidator.kt`
+- `domain/model/EditSession.kt`, `domain/model/MediaItem.kt`
+- `domain/usecase/PhotoEditPipeline.kt` *(manual transforms only — keep model inference strictly separate once approved)*
+- `util/HashUtils.kt`, `util/FileSizeFormatter.kt`, `util/BlurCapability.kt`
+
+### 2. Android platform APIs & API-level guards
+- **On-device runtime (unapproved candidate):** LiteRT `CompiledModel` (standalone or Play-services-delivered; recheck current stable version at Phase 3 approval). Do **NOT** use Android NNAPI (deprecated since Android 15; removal starting 2027).
+- **Accelerator & fallback guard:** GPU/NPU/CPU support is model- and device-dependent (e.g., ORMBG recipe is GPU-only; Pixel 8a benchmarks do NOT verify MediaTek Mali-G57 MC2 / POCO M6 5G). Probe capability safely; never assume CPU fallback exists.
+- **Image decode/export:** `ImageDecoder` (API 28+; downsampled fallback if `minSdk < 28`), `MediaStore` `IS_PENDING = 1` → write/verify → `IS_PENDING = 0` (API 29+).
+- **Alpha output:** PNG preserves alpha where promised; JPEG/opaque export must flatten onto an explicit user-chosen background.
+- **Integrity (if optional model packs are ever approved):** `HashUtils` (`SHA-256`) verification against pinned checksum before loading any model file.
+
+### 3. Runtime flow
+**Happy path (only after a model/runtime is approved and locally present):**
+1. User selects a specific, honestly named tool (e.g. **Background removal** or task-specific **Low-light enhancement** / **Denoise** / **Upscale** — never a vague "universal AI restore").
+2. Verify local model file existence, pinned `SHA-256` checksum, and accelerator availability before opening tensor buffers.
+3. Decode bounded working input off the main thread (`Dispatchers.Default`/`IO`), run local inference with active progress and **Cancel** button, composite alpha/output off the main thread.
+4. Show before/after comparison; export strictly as a **new copy** (`IS_PENDING = 1` → flush/verify → `IS_PENDING = 0`) leaving source bytes/metadata intact.
+
+**Failure / Permission-revoked / Offline path:**
+1. When no model is installed, runtime is unavailable, or Play services lacks LiteRT, keep the core gallery and manual `CAND-012` editor completely usable and display a clear unavailable state (no crash, no silent remote fallback).
+2. On interrupted/corrupted model file, checksum mismatch, or low storage, reject the file, clean up partial data, and explain safe retry/removal.
+3. On accelerator failure, OOM, thermal pressure, cancel, or permission revocation, abort cleanly and leave the original photo untouched.
+4. Once model + runtime are present locally, execute 100% offline in airplane mode with zero outbound traffic.
+
+### 4. Feature-specific hard prohibitions
+- Do NOT call ANY hosted AI API, cloud vision service, or remote inference endpoint (zero API keys, zero media/thumbnail/metadata uploads).
+- Do NOT add `INTERNET` permission, model downloaders, or background download workers without explicit owner approval of host, size, licence, checksum, and storage-management UX.
+- Do NOT bundle/select `RMBG 2.0` (`CC BY-NC 4.0`) for commercial/distributable use without a separate licence agreement.
+- Do NOT use deprecated Android NNAPI for a new implementation.
+- Do NOT present a low-light-only model (e.g., CPGA-Net) as general denoise/deblur/super-resolution.
+- Do NOT overwrite the original photo or silently claim success when inference/GPU init fails.
+- Do NOT add LiteRT, ONNX Runtime, OpenCV, or native/NDK libraries before Phase 3 approval and target-handset benchmarks.
+
+### 5. Sticky Liquid Glass UI touchpoints
+- **`StickyGlassTopBar`**: calm translucent bar with **Cancel**, exact task name, **Before/After** toggle, and high-contrast **Save Copy** action.
+- **`GlassBottomSheet`**: frosted export options (PNG alpha vs opaque background choice) or future model-pack size/licence/checksum/delete sheet (only if delivery is approved).
+- **`EmptyStateView`**: calm frosted card when a model is absent or unsupported on the device, keeping navigation effortless back to gallery/manual editing.
+- **Blur-free fallback**: via `BlurCapability`, use crisp translucent tint/gradient chrome so GPU headroom stays available for image work.
+
+### 6. Acceptance criteria cross-link
+- [../ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md): Section 1 (`FR-003`, `FR-006`, `FR-007`, `FR-008`, `FR-009`, `FR-010`, `NFR-001`), Section 2 (Provider-neutral AI API ban), Section 3 (Network gate), Section 4 (`UI-001`), Section 9 (`CAND-021 — background removal`, `CAND-022 — model-assisted enhancement`, `Optional model-pack delivery gate`).
+- **Execution status:** `NOT RUN` (no model/runtime approved and no Android source/build exists yet).

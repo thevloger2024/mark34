@@ -154,3 +154,57 @@ A possible future visual-similarity experiment:
 
 ---
 **Conclusion:** Exact duplicate detection is feasible with local streaming SHA-256 and platform APIs. Similar-photo detection is feasible as a non-AI perceptual-hash review aid, but thresholds and false-positive rates require real-device calibration. Similar-video detection is materially more expensive and should be considered a later optional extension. CAND-005 remains Pending; no scan UI, permissions, dependency, database, deletion behaviour or Android source code was approved.
+
+## Google AI Studio Implementation Contract
+
+> **Status:** Planning contract only — `CAND-005` remains **Pending**. Cross-references: [Acceptance Criteria](../ACCEPTANCE_CRITERIA.md), [AI Studio Blueprint](../AI_STUDIO_BLUEPRINT.md), [File Tree](../FILE_TREE.md).
+
+### 1. Target Kotlin files (`com.leafgallery.app`)
+- `ui/screens/DuplicateReviewScreen.kt`
+- `ui/components/StickyGlassTopBar.kt`, `ui/components/StickyActionBar.kt`, `ui/components/ConfirmActionSheet.kt`, `ui/components/EmptyStateView.kt`, `ui/components/PermissionStateCard.kt`
+- `domain/usecase/DuplicateHasher.kt`, `domain/usecase/PerceptualHasher.kt`
+- `domain/model/DuplicateGroup.kt`, `domain/model/MediaItem.kt`
+- `data/media/MediaStoreDataSource.kt`, `data/media/MediaIdentityValidator.kt`, `data/media/ThumbnailLoader.kt`
+- `util/HashUtils.kt`, `util/FileSizeFormatter.kt`, `util/BlurCapability.kt`
+
+### 2. Android platform APIs & API-level guards
+- `java.security.MessageDigest.getInstance("SHA-256")` with bounded stream buffer via `ContentResolver.openInputStream(uri)`.
+- `ContentResolver.loadThumbnail(uri, size, cancellationSignal)` (guard `Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q` / API 29; bounded downsampled decode fallback if `minSdk < 29`; avoid deprecated `MediaStore.Images.Thumbnails`).
+- `ExifInterface` orientation handling (or platform `ImageDecoder` orientation normalization on API 28+) before computing perceptual hashes.
+- Optional future video frame experiment only: `android.media.MediaMetadataRetriever` (scaled frames, deferred from baseline scope).
+- Kotlin coroutines on `Dispatchers.IO` / `Dispatchers.Default` with structured cancellation and bounded concurrency.
+
+### 3. Runtime flow
+**Happy path:**
+1. User explicitly initiates scan on `DuplicateReviewScreen` and chooses scope (Photos / Videos / All eligible; exclude Hidden, Vault, and Recently Deleted by default).
+2. Query currently accessible MediaStore items with minimal metadata projection (`id`, `volume`, `uri`, `size`, `mimeType`, `displayName`, `date`, `dimensions`, `duration`).
+3. **Exact pass:** group by equal byte `SIZE`; for groups with ≥ 2 items, stream bytes through `DuplicateHasher` (`SHA-256`); group identical digests (optional chunk-by-chunk equality verification) and label as **Exact content match**.
+4. **Perceptual pass (photos, if enabled/approved):** obtain bounded orientation-normalized thumbnails via `ThumbnailLoader`, compute pHash/dHash in `PerceptualHasher`, compare 64-bit Hamming distance against a calibrated threshold (not hard-coded guesswork), and label separately as **Possible visual match**.
+5. Report progress and render side-by-side comparison cards without auto-selecting a "best" copy.
+6. Keep review strictly non-destructive; any user-chosen removal routes explicitly to `CAND-008` / `CAND-009` confirmation flows.
+
+**Failure / Permission-revoked / Offline path:**
+1. On scan cancel, permission revocation, or screen close, cancel active coroutines and `CancellationSignal`s immediately; close all streams/file descriptors in `use { }` blocks.
+2. If a file changes, disappears, or fails to open mid-hash, discard the partial digest and mark the item skipped rather than matching it.
+3. On partial/selected access, state honestly that only currently accessible items were scanned.
+4. Clear temporary in-memory results if permission scope changes on resume; zero network access required.
+
+### 4. Feature-specific hard prohibitions
+- Do NOT auto-delete, auto-move, overwrite, or offer a one-tap "clean all" action.
+- Do NOT load entire large photos or videos into RAM for hashing.
+- Do NOT group solely by filename, byte size, or date and call items duplicates.
+- Do NOT label perceptual-hash (`pHash`/`dHash`) matches as confirmed exact duplicates.
+- Do NOT log or transmit hashes, filenames, URIs, paths, or scan results.
+- Do NOT run continuous background duplicate scanning.
+- Do NOT add OpenCV, Room, AppSearch, LiteRT/ML models, native/NDK code, or third-party hashing libraries without Phase 3 approval.
+
+### 5. Sticky Liquid Glass UI touchpoints
+- **`StickyGlassTopBar`**: calm translucent bar with scan scope label, progress indicator during active scan, and Cancel button.
+- **`StickyActionBar`**: pinned frosted bottom capsule when items are explicitly selected for review/dismissal/trash routing (clear high-contrast warning when routing to `CAND-008`).
+- **`ConfirmActionSheet` & `EmptyStateView`**: frosted modal sheet distinguishing Exact vs Possible Visual matches and explaining that scanning never deletes files.
+- **Blur-free fallback**: via `BlurCapability`, use crisp translucent tint/gradient surfaces; keep side-by-side thumbnail grids free of per-tile blur.
+
+### 6. Acceptance criteria cross-link
+- [../ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md): Section 1 (`FR-001`, `FR-002`, `FR-003`, `FR-009`, `FR-010`), Section 4 (`UI-001`), Section 12 (`CAND-005` table).
+- **Execution status:** `NOT RUN` (no Android source/build exists yet).
+

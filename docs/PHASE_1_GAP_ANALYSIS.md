@@ -22,7 +22,7 @@ The project owner asked that the work already in progress continue. This batch t
 | Runtime privacy | No AI API, account, cloud backup, automatic upload, analytics, ads or telemetry | Confirmed |
 | Network | Online + offline operating direction; exact connected-mode functions unspecified; no INTERNET permission/client by default | Partially defined |
 | Stack | Kotlin + Jetpack Compose; one Activity/one app module proposed for first release | Recommended stack |
-| UI direction | Liquid Glass-inspired, adaptive, accessible, with blur fallback | Visual direction confirmed; screens not designed |
+| UI direction | iPhone-inspired calm, simple-yet-refined Sticky Liquid Glass UI (adaptive blur + crisp fallback, no cluttered modern styling) | Visual direction confirmed (`D-019`/`D-031`); final screen tokens remain Phase 2 |
 | Android media access | MediaStore/ContentResolver; API 33 granular permissions; API 34+ partial/reselection; Android 16/API 36 app-owned-media behaviour; 2026 Play target API policy | Research refreshed 2026-12-26; PH1-D01 full-vs-selected, PH1-D02 minSdk/device range and PH1-D12 distribution remain pending |
 | Feature feasibility | Research exists for image tools, conventional offline photo editor, video editing, timeline, folders, search, duplicates, Hidden Album, Vault, Trash, file operations and local gallery performance | Research complete; release scope pending; CAND-010/011/012 remain Pending |
 | Acceptance criteria | Draft verification matrix exists | Drafted; all runtime/build checks NOT RUN |
@@ -188,6 +188,13 @@ A proposal or a completed research document cannot satisfy owner approval. Until
 - [Smart Delete swipe triage research](research/SMART_DELETE.md)
 - [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md)
 - [Smart Delete acceptance criteria and verification matrix](ACCEPTANCE_CRITERIA.md#18-smart-delete-candidate-verification-cand-023-pending)
+- [Work Tree](WORK_TREE.md)
+- [Feature & Tool Tree](FEATURE_TOOL_TREE.md)
+- [AI Studio Blueprint](AI_STUDIO_BLUEPRINT.md)
+- [AI Studio Super Prompt](../prompts/07_AI_STUDIO_SUPER_PROMPT.md)
+- [Tool Build Prompts](../prompts/08_TOOL_BUILD_PROMPTS.md)
+- [Sticky Liquid Glass UI Prompt](../prompts/09_STICKY_LIQUID_GLASS_UI_PROMPT.md)
+- [Commands and Rules](../prompts/10_COMMANDS_AND_RULES.md)
 
 ---
 **Completion note:** This document advances Phase 1 planning only. All app/runtime/build checks remain NOT RUN; no feature is approved by this proposal.

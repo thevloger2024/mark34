@@ -79,3 +79,53 @@ CAND-013 remains Pending. The user has not yet approved a video editor feature s
 - Android: Media3 Transformer transformations: https://developer.android.com/media/media3/transformer/transformations
 - Android: Media3 Transformer getting started: https://developer.android.com/media/media3/transformer/getting-started
 - Android API reference: Transformer: https://developer.android.com/reference/androidx/media3/transformer/Transformer
+
+## Google AI Studio Implementation Contract
+
+> **Status:** Planning contract only — `CAND-013` remains **Pending** (no video editor library or scope is approved yet). Cross-references: [Acceptance Criteria](../ACCEPTANCE_CRITERIA.md), [AI Studio Blueprint](../AI_STUDIO_BLUEPRINT.md), [File Tree](../FILE_TREE.md).
+
+### 1. Target Kotlin files (`com.leafgallery.app`)
+- `ui/screens/VideoPlayerScreen.kt` *(entry point / preview; separate editor screen requires `CAND-013` approval before adding to canonical tree)*
+- `ui/components/StickyGlassTopBar.kt`, `ui/components/StickyActionBar.kt`, `ui/components/GlassBottomSheet.kt`, `ui/components/ConfirmActionSheet.kt`
+- `data/media/MediaStoreDataSource.kt`, `data/media/MediaFileOperations.kt`, `data/media/MediaIdentityValidator.kt`
+- `domain/model/MediaItem.kt`
+- `util/DateFormatter.kt`, `util/FileSizeFormatter.kt`, `util/BlurCapability.kt`
+
+### 2. Android platform APIs & API-level guards
+- Candidate pipeline: AndroidX **Media3 Transformer** (`Transformer`, `EditedMediaItem`, `Effects`, `ScaleAndRotateTransformation`, `Crop`, `OverlayEffect`, `AudioProcessor`) — **unapproved until Phase 3** dependency/size/licence/AGP check (avoid duplicate Media3 versions if ExoPlayer is adopted for `CAND-011`).
+- Platform alternative: `MediaCodec` + `MediaMuxer` (low-level, higher complexity).
+- **HDR guard:** HDR-preserving export documented only on Android 12+ (`Build.VERSION.SDK_INT >= Build.VERSION_CODES.S`) with capable encoder; handle tone-mapping or unsupported-format error gracefully.
+- **Atomic Save Copy:** `MediaStore` `IS_PENDING = 1` → export → verify → `IS_PENDING = 0` (`Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q` / API 29+; compatible user-visible destination flow if `minSdk < 29`).
+- Note: Trim optimizations via MP4 edit-list can expose trimmed-away frames in players that ignore edit lists — verify actual output or force full re-encode when privacy-safe trim is required.
+
+### 3. Runtime flow
+**Happy path:**
+1. Open local video via current permission-checked `content://` URI; validate codec/dimensions/duration and confirm source accessibility.
+2. Preview edits locally without mutating source bytes; keep an explicit in-memory edit spec (trim bounds, crop/rotate, resize, audio removal, approved overlays/filters).
+3. On **Export Copy**, insert a new `MediaStore` video row with `IS_PENDING = 1` (API 29+), start local export off the main thread with progress callback and active **Cancel** control.
+4. Close/flush output, verify playable metadata/duration/trim boundaries (confirm original source checksum unchanged), and flip `IS_PENDING = 0`.
+5. Re-query MediaStore and return the new exported URI.
+
+**Failure / Permission-revoked / Offline path:**
+1. On unsupported codec/HDR/multi-track input, fail clearly and explain the unsupported format without crashing or damaging the source.
+2. On cancel, low storage, thermal/memory pressure, permission revocation, or process death, abort export cleanly, delete only the incomplete owned `IS_PENDING` destination when safe, and leave the original untouched.
+3. Run 100% offline with zero remote transcoding or uploads.
+
+### 4. Feature-specific hard prohibitions
+- Do NOT overwrite the original source video by default.
+- Do NOT rely on MP4 edit-list-only trimming as secure removal of excluded frames without independent verification.
+- Do NOT promise speed-change export, split/multi-clip join, or multi-track music mixing until separately validated.
+- Do NOT add Media3 Transformer / Effect / Common dependencies in Phase 1 or duplicate mismatched Media3 versions.
+- Do NOT add `INTERNET` permission, cloud transcoding, or AI video APIs.
+- Do NOT log filenames, URIs, paths, or private media metadata.
+
+### 5. Sticky Liquid Glass UI touchpoints
+- **`StickyGlassTopBar`**: calm translucent bar with **Cancel**, clip duration readout, and high-contrast **Export Copy** action.
+- **`StickyActionBar` / floating trim bar**: slim translucent capsule strip for tool controls and accessible trim/progress readout with explicit **Cancel Export** button.
+- **`GlassBottomSheet`**: frosted export settings sheet (codec/resolution disclosure and estimated size notice).
+- **Blur-free fallback**: via `BlurCapability`, use crisp translucent tint/gradient scrims over the video preview surface.
+
+### 6. Acceptance criteria cross-link
+- [../ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md): Section 1 (`FR-001`, `FR-002`, `FR-003`, `FR-009`, `FR-010`, `NFR-001`), Section 4 (`UI-001`), Section 8 (`CAND-013`).
+- **Execution status:** `NOT RUN` (no Android source/build exists yet).
+

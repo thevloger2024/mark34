@@ -205,3 +205,24 @@ Append significant decisions with date, rationale, source and status.
 - These are recommendations for owner review, not selected product decisions. No owner acceptance is recorded by this entry. CAND-023 remains Pending; PH1-D13 remains open; Phase 1 remains In Progress.
 - No app source, UI, permission, manifest, dependency, database, background worker, network, AI API, signing, APK/AAB or release workflow is approved or changed.
 - Status: Proposal/documentation register only — owner decision required.
+
+## D-031 — Owner UI refinement: iPhone-inspired Sticky Liquid Glass direction
+- 2026-12-28 — Refines `D-019` with the owner's explicit aesthetic preference: **iPhone-inspired, calm, simple-yet-refined Sticky Liquid Glass UI**.
+- Key design traits: sticky floating translucent top bar, bottom pill navigation, sticky date headers and sheets; restrained frosted blur with a crisp blur-free translucent fallback when unsupported, disabled or too costly; high-contrast readable typography and destructive controls; calm spacing and smooth restrained motion.
+- Explicit anti-goal: **NOT** noisy, neon, over-animated or cluttered modern UI.
+- Final visual tokens, exact screen layouts, blur radii and interaction timings remain Phase 2 design deliverables, and runtime smoothness/contrast checks remain `NOT RUN` until device testing.
+- Related: [UI Design System Direction](decisions/UI_DESIGN_SYSTEM.md), [AI Studio Blueprint](AI_STUDIO_BLUEPRINT.md), [Sticky Liquid Glass UI Prompt](../prompts/09_STICKY_LIQUID_GLASS_UI_PROMPT.md).
+- Status: Visual direction refined; final tokens and screens remain Phase 2.
+
+## D-032 — Complete Tree Suite, AI Studio Blueprint & Prompt Kit (documentation only)
+- 2026-12-28 — Added the consolidated Phase 1 planning/handoff documentation package:
+  - [Work Tree](WORK_TREE.md)
+  - [Feature & Tool Tree](FEATURE_TOOL_TREE.md)
+  - [AI Studio Blueprint](AI_STUDIO_BLUEPRINT.md)
+  - [AI Studio Super Prompt](../prompts/07_AI_STUDIO_SUPER_PROMPT.md)
+  - [Tool Build Prompts](../prompts/08_TOOL_BUILD_PROMPTS.md)
+  - [Sticky Liquid Glass UI Prompt](../prompts/09_STICKY_LIQUID_GLASS_UI_PROMPT.md)
+  - [Commands and Rules](../prompts/10_COMMANDS_AND_RULES.md)
+- **Non-approval boundary:** These documents organize requirements, tool boundaries, UI direction and prompt templates only. They grant **zero** feature, permission, library, ML model, database, network exception or implementation code approvals. All `CAND-001`–`023` items, `PH1-D01`–`13` decisions and `SD-OD-01`–`11` Smart Delete defaults remain Pending; all Android build/runtime checks remain `NOT RUN`.
+- **Audit-register note:** Historical duplicate IDs already present in `docs/CHANGELOG.md` are preserved untouched in accordance with the append-only audit rule in `MARK-UNIVERSAL-CHANGE-CONTROL.md`.
+- Status: Documentation/blueprint package recorded; Phase 1 remains In Progress.

@@ -147,3 +147,55 @@ Any on-device ML proposal must be researched separately for model licence, asset
 
 ---
 **Conclusion:** CAND-004 is technically feasible as an offline, metadata-only feature using Android platform queries. A separate local full-text index may be evaluated only if measured results justify it. CAND-004 remains Pending; no UI, new permission, database, library, AI feature or implementation was approved.
+
+## Google AI Studio Implementation Contract
+
+> **Status:** Planning contract only — `CAND-004` remains **Pending**. Cross-references: [Acceptance Criteria](../ACCEPTANCE_CRITERIA.md), [AI Studio Blueprint](../AI_STUDIO_BLUEPRINT.md), [File Tree](../FILE_TREE.md).
+
+### 1. Target Kotlin files (`com.leafgallery.app`)
+- `ui/screens/SearchScreen.kt`
+- `ui/components/StickyGlassTopBar.kt`, `ui/components/FloatingGlassNavBar.kt`, `ui/components/MediaGridTile.kt`, `ui/components/EmptyStateView.kt`, `ui/components/PermissionStateCard.kt`
+- `domain/usecase/LocalSearchMatcher.kt`
+- `domain/model/MediaItem.kt`, `domain/model/SortOrder.kt`
+- `data/media/MediaStoreDataSource.kt`, `data/media/ThumbnailLoader.kt`
+- `data/local/FavouritesStore.kt` (optional filter if `CAND-003` approved), `data/local/HiddenMarkersStore.kt` (exclusion filter if `CAND-006` approved)
+- `util/DateFormatter.kt`, `util/FileSizeFormatter.kt`, `util/BlurCapability.kt`
+
+### 2. Android platform APIs & API-level guards
+- `ContentResolver.query()` against `MediaStore.Images.Media` and `MediaStore.Video.Media` with explicit projection, `?` selection placeholders, `selectionArgs`, and `CancellationSignal`.
+- Structured query `Bundle` arguments (`QUERY_ARG_SQL_SELECTION`, `QUERY_ARG_SQL_SELECTION_ARGS`, `QUERY_ARG_LIMIT`, `QUERY_ARG_OFFSET` on API 26+; provide compatible selection overload below API 26 if `minSdk < 26`).
+- `VOLUME_NAME` + `RELATIVE_PATH` (`Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q` / API 29; bucket fallback below API 29) for folder filter disambiguation.
+- Normalized Unicode/case-insensitive Kotlin matching in `LocalSearchMatcher` for bounded result sets where OEM collation varies.
+
+### 3. Runtime flow
+**Happy path:**
+1. User enters query text and/or selects quick filters (`All` / `Photos` / `Videos`, date range, folder, optional size/dimensions/duration) on `SearchScreen`.
+2. Debounce rapid keystrokes and cancel any previous `CancellationSignal`/coroutine job before starting the new search.
+3. Run parameterized MediaStore queries on `Dispatchers.IO` against Images and Video collections using only currently accessible permissions.
+4. Combine active filter groups predictably (`AND`), normalize timestamps (`DATE_TAKEN` ms vs `DATE_ADDED`/`DATE_MODIFIED` s), and exclude `HiddenMarkersStore` items (`CAND-006` if enabled).
+5. Return paginated, deterministically sorted results with an active filter summary and clear **Reset filters** control.
+
+**Failure / Permission-revoked / Offline path:**
+1. If user input contains quotes, SQL wildcards (`%`, `_`), or Unicode/emoji, treat strictly as literal bound arguments in `selectionArgs` / safe escaping — never crash or inject SQL.
+2. On screen close, permission revocation, or selected-media reselection, cancel in-flight queries and drop stale matches immediately.
+3. On zero matches, render `EmptyStateView` distinguishing no matches from denied/partial permission.
+4. Perform 100% locally in airplane mode; connected mode must generate zero search traffic.
+
+### 4. Feature-specific hard prohibitions
+- Do NOT concatenate user query text into a SQL `selection` string.
+- Do NOT query `MediaStore.Files` to bypass scoped-storage boundaries.
+- Do NOT include OCR, face/person search, object/scene labels, semantic search, audio transcripts, or EXIF GPS search in `CAND-004`.
+- Do NOT log search terms, filenames, URIs, or paths.
+- Do NOT persist search history by default (requires separate approval + clearable UX).
+- Do NOT add AppSearch (`PlatformStorage`/`PlayServicesStorage`/`LocalStorage`), Room, SQLite, network clients, or AI APIs without Phase 3 approval.
+
+### 5. Sticky Liquid Glass UI touchpoints
+- **`StickyGlassTopBar`**: pinned translucent search capsule with clear (`X`) button, honest active filter chips row beneath it, and crisp readable contrast over scrolled results.
+- **`FloatingGlassNavBar`**: detached floating glass bottom capsule pill consistent with top-level gallery navigation.
+- **`EmptyStateView` & `PermissionStateCard`**: calm frosted state cards with generous whitespace and clear Reset action.
+- **Blur-free fallback**: via `BlurCapability`, degrade gracefully to crisp translucent tint/gradient chrome; never blur per-tile inside scrolling result grids.
+
+### 6. Acceptance criteria cross-link
+- [../ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md): Section 1 (`FR-001`, `FR-002`, `FR-003`, `FR-009`, `FR-010`), Section 4 (`UI-001`), Section 11 (`CAND-004` table).
+- **Execution status:** `NOT RUN` (no Android source/build exists yet).
+

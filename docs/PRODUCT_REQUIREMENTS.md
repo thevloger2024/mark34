@@ -22,9 +22,9 @@ Leaf Gallery is a native Android gallery for displaying/managing the user's loca
 | FR-009 | Approved features are built in and work locally/offline. | No required remote service, subscription or companion app for core approved features. |
 | FR-010 | Support both online and offline operating conditions. | Core gallery and every approved local feature work with network disabled; connected mode only runs specifically approved non-AI online functions; no photo/video upload or remote AI. |
 | NFR-001 | Minimum practical app size. | Dependencies/assets/model sizes reviewed; real release size recorded. |
-| UI-001 | Liquid Glass-inspired native Android visual system. | Translucent glass surfaces, readable contrast, smooth restrained motion and blur fallback are defined and verified across target devices. |
+| UI-001 | iPhone-inspired calm, simple-yet-refined Sticky Liquid Glass native Android visual system. | Sticky floating translucent chrome (top bar, bottom pill, date headers, sheets), smooth frosted blur with crisp fallback, uncluttered layout, readable contrast, restrained motion and verified accessibility across target devices (final tokens in Phase 2). |
 
-Detailed, testable criteria and evidence requirements are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+Detailed, testable criteria and evidence requirements are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md). See also [AI Studio Blueprint](AI_STUDIO_BLUEPRINT.md) and [Feature & Tool Tree](FEATURE_TOOL_TREE.md) for planning maps (non-approval documentation).
 
 ## 3. AI and network restrictions
 
@@ -82,7 +82,7 @@ See [Android media access research](research/ANDROID_MEDIA_ACCESS.md), [On-devic
 
 ## 8. UI design direction
 
-UI-001 is the confirmed user visual direction: Liquid Glass-inspired native Android UI. Use translucent layered surfaces, restrained blur/highlights, fine borders, subtle depth and short smooth transitions. Maintain contrast and readable controls. Blur must be adaptive and performance-aware, with a translucent-gradient fallback when unsupported or too expensive. Detailed tokens and screens belong in Phase 2. See [UI Design System Direction](decisions/UI_DESIGN_SYSTEM.md).
+UI-001 is the confirmed user visual direction (`D-019` / `D-031`): **iPhone-inspired calm, simple-yet-refined Sticky Liquid Glass native Android UI**. Use sticky floating translucent chrome (top bar, bottom pill, date headers, sheets), restrained frosted blur/highlights, fine borders, subtle depth and smooth restrained motion — explicitly avoiding noisy, neon or cluttered modern styling. Maintain contrast and readable controls. Blur must be adaptive and performance-aware, with a crisp blur-free translucent-gradient fallback when unsupported or too expensive. Detailed tokens and screens belong in Phase 2. See [UI Design System Direction](decisions/UI_DESIGN_SYSTEM.md) and [AI Studio Blueprint](AI_STUDIO_BLUEPRINT.md).
 
 ## 9. Change control
 

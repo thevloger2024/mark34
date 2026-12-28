@@ -136,3 +136,61 @@ These remain questions for later approval; none is silently decided here:
 
 ---
 **Conclusion:** Android provides a viable, offline, dependency-light foundation for all three candidates. CAND-001, CAND-002 and CAND-003 remain Pending. No first-release priority, UI layout, permission change, library, database or Android source code was approved or added by this research.
+
+## Google AI Studio Implementation Contract
+
+> **Status:** Planning contract only — `CAND-001`, `CAND-002`, and `CAND-003` remain **Pending**. Cross-references: [Acceptance Criteria](../ACCEPTANCE_CRITERIA.md), [AI Studio Blueprint](../AI_STUDIO_BLUEPRINT.md), [File Tree](../FILE_TREE.md).
+
+### 1. Target Kotlin files (`com.leafgallery.app`)
+- `ui/screens/TimelineScreen.kt`, `ui/screens/AlbumsScreen.kt`, `ui/screens/AlbumDetailScreen.kt`
+- `ui/components/StickyGlassTopBar.kt`, `ui/components/FloatingGlassNavBar.kt`, `ui/components/StickyDateHeader.kt`, `ui/components/MediaGridTile.kt`, `ui/components/EmptyStateView.kt`, `ui/components/PermissionStateCard.kt`
+- `data/media/MediaStoreDataSource.kt`, `data/media/MediaIdentityValidator.kt`, `data/media/MediaChangeObserver.kt`, `data/media/ThumbnailLoader.kt`
+- `data/local/FavouritesStore.kt`, `data/local/PreferencesStore.kt`
+- `domain/model/MediaItem.kt`, `domain/model/Album.kt`, `domain/model/SortOrder.kt`
+- `domain/usecase/TimelineGrouper.kt`
+- `util/DateFormatter.kt`, `util/FileSizeFormatter.kt`, `util/BlurCapability.kt`
+
+### 2. Android platform APIs & API-level guards
+- `ContentResolver.query()` against `MediaStore.Images.Media` and `MediaStore.Video.Media` (explicit projection + `CancellationSignal`).
+- `MediaStore.VOLUME_EXTERNAL` & `MediaStore.getExternalVolumeNames()` (guard `Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q` / API 29; fall back to `EXTERNAL_CONTENT_URI` below API 29 if included in `PH1-D02` `minSdk`).
+- `MediaStore.MediaColumns.RELATIVE_PATH` (API 29+); pair with `VOLUME_NAME` (API 29+) and `BUCKET_ID`/`BUCKET_DISPLAY_NAME` compatibility fallback below API 29.
+- `ContentResolver.QUERY_ARG_SORT_COLUMNS`, `QUERY_ARG_SORT_DIRECTION`, `QUERY_ARG_LIMIT`, `QUERY_ARG_OFFSET` (API 26+ `Bundle` overload; provide fallback sort/windowing if `minSdk < 26`).
+- `MediaStore.getVersion(context)` at startup to trigger full reconciliation when changed; optional `MediaStore.getGeneration(context, volume)` / `GENERATION_ADDED` / `GENERATION_MODIFIED` guarded behind R Extensions 1+ check (`SdkExtensions.getExtensionVersion(Build.VERSION_CODES.R) >= 1`).
+- `ContentObserver` registered on Images/Video collection URIs with coroutine debounce/coalescing.
+
+### 3. Runtime flow
+**Happy path:**
+1. On screen entry or resume, read current permission state via `MediaPermissionManager` before querying.
+2. Check `MediaStore.getVersion()`; if changed (or no baseline exists), clear cached projections/counts and run a full reconciliation.
+3. Query Images and Video collections on `Dispatchers.IO` with explicit projections and deterministic tie-break (`volume + rowId`).
+4. Normalise timestamp units explicitly (`DATE_TAKEN` ms preferred; `DATE_ADDED` s × 1000 fallback; keep `DATE_MODIFIED` separate; mark invalid/zero as undated).
+5. Group combined items via `TimelineGrouper` by local calendar day/month; group folder albums by `volumeName + normalizedRelativePath` (never display name alone).
+6. Apply `HiddenMarkersStore` filter (`CAND-006` if enabled) and merge local `FavouritesStore` markers after `MediaIdentityValidator` check.
+7. Emit immutable UI state with stable saveable Compose keys (`volume + mediaType + rowId`) and `contentType`.
+
+**Failure / Permission-revoked / Offline path:**
+1. On denied/revoked access, clear cached rows, album counts, and thumbnails immediately; render `PermissionStateCard` without crashing.
+2. On selected/partial access (`API 34+`), display an honest scope notice ("Showing selected items") and never label an empty subset as an empty device library.
+3. On `ContentObserver` burst, volume unmount, or `SecurityException`/reopen failure, cancel obsolete queries, drop stale pages, and re-query fresh accessible rows.
+4. Keep all operations strictly local; airplane mode produces identical behaviour with zero retry/network errors.
+
+### 4. Feature-specific hard prohibitions
+- Do NOT query `MediaStore.Files` as a shortcut to read other apps' photos/videos under scoped storage.
+- Do NOT concatenate `RELATIVE_PATH` into raw filesystem paths or `File(...)` objects.
+- Do NOT mix seconds (`DATE_ADDED`/`DATE_MODIFIED`) with milliseconds (`DATE_TAKEN`) or mislabel `DATE_MODIFIED` as capture time.
+- Do NOT group albums by `BUCKET_DISPLAY_NAME` alone.
+- Do NOT assume photo/video permissions grant access to another app's `MediaStore.Downloads` items (requires separate user-mediated SAF flow).
+- Do NOT add Room, Paging 3, DataStore, AppSearch, Coil/Glide, network clients, or AI APIs without Phase 3 approval.
+- Do NOT mutate original media files or EXIF when favouriting or sorting.
+
+### 5. Sticky Liquid Glass UI touchpoints
+- **`StickyGlassTopBar`**: calm translucent bar with title, sort/filter action, and subtle hairline bottom stroke; collapses gently on scroll.
+- **`FloatingGlassNavBar`**: detached floating glass capsule pill for top-level navigation (Timeline / Albums / Search / Tools).
+- **`StickyDateHeader`**: pinned translucent day/month pill/header inside `TimelineScreen` with high-contrast legible label over light and dark media.
+- **`PermissionStateCard` & `EmptyStateView`**: frosted glass cards using calm opacity/whitespace.
+- **Blur-free fallback**: gate blur behind `BlurCapability`; render crisp translucent tint + subtle gradient + hairline border when blur is unsupported/disabled/expensive. **Never** apply blur per tile inside scrolling `LazyVerticalGrid`.
+
+### 6. Acceptance criteria cross-link
+- [../ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md): Section 1 (`FR-001`, `FR-002`, `FR-003`, `FR-009`, `FR-010`, `NFR-001`), Section 4 (`UI-001`), Section 10 (`CAND-001` / `CAND-002` / `CAND-003` table).
+- **Execution status:** `NOT RUN` (no Android source/build exists yet).
+

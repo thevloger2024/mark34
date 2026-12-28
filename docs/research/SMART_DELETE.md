@@ -114,3 +114,59 @@ All SD criteria remain NOT RUN because there is no Android app source/build in t
 - Android shared media storage and user confirmation flows: https://developer.android.com/training/data-storage/shared/media
 - Leaf Gallery's existing delete/restore research: [Recently Deleted and Trash](RECENTLY_DELETED_AND_TRASH.md)
 - Android media permissions and partial access: [Android Media Access](ANDROID_MEDIA_ACCESS.md)
+
+## Google AI Studio Implementation Contract
+
+> **Status:** Planning contract only — `CAND-023` and owner decisions `SD-OD-01`–`SD-OD-11` remain **Pending/Open**. Cross-references: [Acceptance Criteria](../ACCEPTANCE_CRITERIA.md#18-smart-delete-candidate-verification-cand-023-pending), [AI Studio Blueprint](../AI_STUDIO_BLUEPRINT.md), [File Tree](../FILE_TREE.md).
+
+### 1. Target Kotlin files (`com.leafgallery.app`)
+- `ui/screens/SmartDeleteScreen.kt`, `ui/screens/SmartDeleteQueueScreen.kt`
+- `ui/components/StickyGlassTopBar.kt`, `ui/components/StickyActionBar.kt`, `ui/components/ConfirmActionSheet.kt`, `ui/components/EmptyStateView.kt`, `ui/components/PermissionStateCard.kt`
+- `data/local/SmartDeleteSessionStore.kt` *(scope/persistence gated on `SD-OD-06`)*
+- `data/media/MediaStoreDataSource.kt`, `data/media/MediaTrashManager.kt`, `data/media/MediaIdentityValidator.kt`, `data/media/ThumbnailLoader.kt`
+- `domain/model/TriageDecision.kt`, `domain/model/MediaItem.kt`
+- `util/FileSizeFormatter.kt`, `util/DateFormatter.kt`, `util/BlurCapability.kt`
+
+### 2. Android platform APIs & API-level guards
+- `ContentResolver.query()` against `MediaStore.Images.Media` (baseline photos-only proposal; videos blocked unless `SD-OD-01` approved) with explicit projection and `CancellationSignal`.
+- **API 30+ (`Build.VERSION.SDK_INT >= Build.VERSION_CODES.R`) trash commit:** `MediaStore.createTrashRequest(contentResolver, uris, true)` → launch returned `PendingIntent` via `IntentSenderRequest` **only** after queue review + in-app confirmation.
+- **Pre-API 30 (`Build.VERSION.SDK_INT < Build.VERSION_CODES.R`):** disable final removal action and display honest limitation until `CAND-008` fallback (`SD-OD-09`) is separately approved and verified.
+- **API 34+ Selected Photos Access:** re-check permissions on `ON_RESUME` and immediately before queue commit.
+- `MediaStore.MediaColumns.DATE_EXPIRES` read per item on the `CAND-008` side (never hard-code 30 days).
+
+### 3. Runtime flow
+**Happy path:**
+1. User deliberately opens `SmartDeleteScreen` (never auto-launched or scheduled).
+2. Display honest scope label (e.g. "Showing selected photos" under partial access) and eligible count (excluding Videos unless approved, Hidden Album, Private Vault, already-trashed, and inaccessible items).
+3. Render one full-screen photo card at a time preserving aspect ratio, with visible **Keep**, **Mark for review**, **Undo**, and **Review Queue** controls plus optional horizontal swipe shortcuts (`right = Keep`, `left = Mark for review`).
+4. Swiping/tapping records a local `TriageDecision` only — **zero** MediaStore writes/trash calls occur during triage. Guard against double-taps and stale callbacks; Undo restores the exact previous card without skipping/duplicating.
+5. Opening `SmartDeleteQueueScreen` lists all pending items, lets user inspect/unmark items, and shows exact count (storage estimate only if `SD-OD-08` approved).
+6. Tapping **Move selected to Recently Deleted** opens an in-app `ConfirmActionSheet` showing exact eligible count → revalidates every queued URI via `MediaIdentityValidator` → on API 30+, launches `createTrashRequest` `PendingIntent` → on `RESULT_OK`, re-queries MediaStore and routes reconciliation to `CAND-008`.
+
+**Failure / Permission-revoked / Offline path:**
+1. On system prompt cancel/denial, `SecurityException`, or partial provider failure, do NOT clear queue entries as deleted; re-query actual provider state and show honest per-item status.
+2. On permission revocation, selected-photo reselection, external move/delete, or volume unmount, remove inaccessible URIs immediately and report updated eligible count.
+3. On process death/rotation/restart, follow approved `SD-OD-06` persistence policy (never promise resume if session-only).
+4. Execute triage, review, and Undo 100% offline with zero AI classification.
+
+### 4. Feature-specific hard prohibitions
+- Do NOT call trash, delete, move, rename, or write APIs on swipe or while merely viewing/editing the queue.
+- Do NOT include permanent delete or one-tap "clean all" inside Smart Delete.
+- Do NOT add an up-swipe favourite gesture (explicitly excluded unless requested by owner).
+- Do NOT use AI/ML, cloud vision, or "bad photo" auto-judgement.
+- Do NOT include Hidden Album, Private Vault, or already-trashed items in the ordinary deck.
+- Do NOT request `MANAGE_MEDIA`, `MANAGE_EXTERNAL_STORAGE`, or `INTERNET`.
+- Do NOT add Room, SQLite, background workers, or scheduled cleanup notifications.
+- Do NOT log URIs, filenames, paths, thumbnails, or queue details.
+
+### 5. Sticky Liquid Glass UI touchpoints
+- **`StickyGlassTopBar`**: calm translucent bar showing `reviewed / remaining` progress, honest scope cue, and **Review Queue (N)** capsule pill.
+- **`StickyActionBar`**: floating frosted bottom capsule holding accessible **Keep**, **Undo**, and **Mark for review** buttons (48dp+ touch targets, text + icon — never color/motion alone).
+- **`ConfirmActionSheet`**: distinct high-contrast confirmation before launching Android's `createTrashRequest` dialog.
+- **Reduced motion & TalkBack**: calm spring card transition respecting reduced-motion settings; TalkBack announces position/action without leaking sensitive filenames by default.
+- **Blur-free fallback**: via `BlurCapability`, degrade gracefully to crisp translucent tint/gradient surfaces.
+
+### 6. Acceptance criteria cross-link
+- [../ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md#18-smart-delete-candidate-verification-cand-023-pending): Section 1 (`FR-001`–`FR-003`, `FR-009`, `FR-010`), Section 4 (`UI-001`), Section 18 (`SD-01` through `SD-14`, plus owner-decision checks `SD-OD-01` through `SD-OD-11`).
+- **Execution status:** `NOT RUN` (no Android source/build exists yet).
+

@@ -1,6 +1,7 @@
 # Leaf Gallery — Feature Backlog
 
-**Status:** Research candidates only; none are approved solely by appearing here.
+**Status:** Research candidates only; none are approved solely by appearing here. Every `CAND-001`–`CAND-023` entry remains **Pending / Requested** until explicit owner approval.  
+**Related maps & prompt kit (non-approval):** [Feature & Tool Tree](FEATURE_TOOL_TREE.md) | [AI Studio Blueprint](AI_STUDIO_BLUEPRINT.md) | [Tool Build Prompts](../prompts/08_TOOL_BUILD_PROMPTS.md)
 
 | ID | Candidate feature | Reference inspiration | Status |
 |---|---|---|---|
@@ -36,7 +37,7 @@ CAND-021 and CAND-022 record the requested built-in background removal and image
 
 See [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md) for model sizes, licences, benchmark caveats and the small-vs-high-quality trade-off.
 
-**Scope clarification proposed for owner review (not yet approved):** CAND-012 covers conventional manual, non-ML editing controls; CAND-021 covers background segmentation/removal; CAND-022 would cover model-assisted, task-specific enhancement such as low-light correction, denoising and super-resolution. The current CAND-022 table wording still mentions “basic controls”; do not treat that overlap as resolved until the owner accepts or revises this proposal. CAND-017 generative/object removal remains a separate candidate.
+**Proposed split, pending owner confirmation (CAND-012 vs CAND-022 wording overlap):** CAND-012 covers conventional manual, non-ML editing controls; CAND-021 covers background segmentation/removal; CAND-022 would cover model-assisted, task-specific enhancement such as low-light correction, denoising and super-resolution. The current CAND-022 table wording still mentions “basic controls”; do not treat that overlap as resolved until the owner accepts or revises this proposal. CAND-017 generative/object removal remains a separate candidate.
 
 CAND-013 remains Pending. Android Media3 Transformer documents local trim, crop, rotate, scale, overlays/effects, audio processing, format conversion and export. Speed-change export, split/join and multi-track music mixing require additional verification. See [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md).
 
@@ -136,3 +137,7 @@ For every candidate:
 - Integrate successful trash operations with CAND-008. Do not permanently delete, bypass the system prompt, or invent an exact trash-retention period. Keep inaccessible, hidden, vault and already-trashed media out of the normal queue by default.
 - The feature remains local/offline, without AI APIs, online scoring, uploads, account, analytics, ads or telemetry. No new permission, dependency, database or background worker is approved.
 - See [Smart Delete swipe triage research](research/SMART_DELETE.md). All acceptance checks remain NOT RUN and CAND-023 remains Pending.
+
+---
+**Related planning maps & prompt kit (non-approval):** [Feature & Tool Tree](FEATURE_TOOL_TREE.md) | [AI Studio Blueprint](AI_STUDIO_BLUEPRINT.md) | [Tool Build Prompts](../prompts/08_TOOL_BUILD_PROMPTS.md)  
+All `CAND-001`–`CAND-023` items remain **Pending / Requested** until explicit owner approval.

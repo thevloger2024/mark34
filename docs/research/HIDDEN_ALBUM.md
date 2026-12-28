@@ -148,3 +148,56 @@ Never promise protection against someone who can use the unlocked device, anothe
 
 ---
 **Conclusion:** CAND-006 is feasible as an app-local visibility filter with no file mutation and no extra media permission. The feature must clearly disclose its non-secure nature; `.nomedia` and MediaStore pending/trash flags are not suitable substitutes. CAND-006 remains Pending; no UI, app lock, storage dependency, manifest change or app source code was approved.
+
+## Google AI Studio Implementation Contract
+
+> **Status:** Planning contract only — `CAND-006` remains **Pending**. Cross-references: [Acceptance Criteria](../ACCEPTANCE_CRITERIA.md), [AI Studio Blueprint](../AI_STUDIO_BLUEPRINT.md), [File Tree](../FILE_TREE.md).
+
+### 1. Target Kotlin files (`com.leafgallery.app`)
+- `ui/screens/HiddenAlbumScreen.kt`
+- `ui/components/StickyGlassTopBar.kt`, `ui/components/StickyActionBar.kt`, `ui/components/ConfirmActionSheet.kt`, `ui/components/EmptyStateView.kt`, `ui/components/PermissionStateCard.kt`
+- `data/local/HiddenMarkersStore.kt`
+- `data/media/MediaStoreDataSource.kt`, `data/media/MediaIdentityValidator.kt`
+- `domain/model/MediaItem.kt`
+- `util/BlurCapability.kt`
+
+### 2. Android platform APIs & API-level guards
+- App-private internal no-backup storage (`Context.noBackupFilesDir`) for minimal hidden-item markers; explicit cloud-backup and device-transfer exclusions (`android:dataExtractionRules` for API 31+ targets and `android:fullBackupContent` for API ≤ 30).
+- Existing approved `MediaStore` Images/Video read permissions only (no additional permission).
+- `MediaIdentityValidator` matching collection type + volume name + row ID/URI + lightweight metadata fingerprint (MIME type, byte size, modified/generation marker where supported).
+- Note: Do NOT assume any API provides encryption or lock for Hidden Album — `BiometricPrompt` belongs strictly to `CAND-007` Private Vault.
+
+### 3. Runtime flow
+**Happy path:**
+1. User selects currently accessible item(s) and taps **Hide from Leaf Gallery**.
+2. Validate item identity and current access via `MediaIdentityValidator`.
+3. Atomically write the minimal marker (no media bytes, thumbnails, or raw filesystem paths) into `HiddenMarkersStore` inside `noBackupFilesDir` on `Dispatchers.IO`.
+4. Emit updated hidden-ID filter so the item disappears consistently from Timeline, Albums (counts/covers), Search, Favourites, Duplicate scans, Smart Delete, and widgets.
+5. Offer optional Undo snackbar/banner (`GlassBottomSheet` or transient bar) if approved.
+6. Opening `HiddenAlbumScreen` displays only currently accessible, validated hidden items with a clear honest disclosure banner ("Visibility filter only — not encrypted").
+7. Tapping **Unhide** removes the local marker and refreshes ordinary views.
+
+**Failure / Permission-revoked / Offline path:**
+1. If local metadata write fails (low storage, I/O error, corrupt index), do NOT claim the item was hidden; leave original untouched and surface a recoverable error.
+2. On denied/revoked access, remove inaccessible hidden items and cached thumbnails from `HiddenAlbumScreen` immediately; on partial access, clarify that only accessible hidden items are shown.
+3. On external move/rename/delete/volume change where identity no longer matches confidently, never hide an unrelated item; flag/reconcile stale markers safely.
+4. On uninstall/reinstall, local markers vanish while original shared media stay intact; keep behaviour 100% offline.
+
+### 4. Feature-specific hard prohibitions
+- Do NOT create, modify, or delete `.nomedia` files.
+- Do NOT misuse `MediaStore.MediaColumns.IS_PENDING`, `IS_TRASHED`, or `IS_FAVORITE` to simulate hiding.
+- Do NOT label Hidden Album as encrypted, vault, private, PIN-protected, or biometric-protected.
+- Do NOT copy media bytes, store thumbnails, or store full filesystem paths in `HiddenMarkersStore`.
+- Do NOT place hidden markers in default cloud-backed preferences or databases.
+- Do NOT add Room, DataStore, crypto libraries, biometric libraries, or `INTERNET` permission for `CAND-006`.
+
+### 5. Sticky Liquid Glass UI touchpoints
+- **`StickyGlassTopBar`**: calm translucent header with item count and unobtrusive disclosure cue distinguishing Hidden Album from `CAND-007` Private Vault.
+- **`StickyActionBar`**: pinned frosted bottom capsule for multi-select **Unhide**.
+- **`EmptyStateView` & `ConfirmActionSheet`**: frosted glass card explaining that originals remain in shared storage and may be visible to other apps/file managers.
+- **Blur-free fallback**: via `BlurCapability`, use crisp translucent tint/gradient surfaces; never blur per-tile inside scrolling grids.
+
+### 6. Acceptance criteria cross-link
+- [../ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md): Section 1 (`FR-001`, `FR-002`, `FR-003`, `FR-009`, `FR-010`), Section 4 (`UI-001`), Section 14 (`CAND-006` table).
+- **Execution status:** `NOT RUN` (no Android source/build exists yet).
+

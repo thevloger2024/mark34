@@ -160,3 +160,57 @@ All checks remain **NOT RUN** until the exact feature scope is approved and impl
 ---
 
 **Conclusion:** All five operations are technically possible through Android platform APIs, but their behaviour differs by media ownership, API level and provider capabilities. The safest baseline is copy-with-source-preservation, capability-checked move/rename, explicit Sharesheet transfer using content URIs, and a separately consented trash/permanent-delete path. CAND-009 remains Pending; no code, dependency, manifest permission, provider or first-release scope is approved.
+
+## Google AI Studio Implementation Contract
+
+> **Status:** Planning contract only — `CAND-009` remains **Pending**. Cross-references: [Acceptance Criteria](../ACCEPTANCE_CRITERIA.md), [AI Studio Blueprint](../AI_STUDIO_BLUEPRINT.md), [File Tree](../FILE_TREE.md).
+
+### 1. Target Kotlin files (`com.leafgallery.app`)
+- `data/media/MediaFileOperations.kt`, `data/media/MediaTrashManager.kt`, `data/media/MediaStoreDataSource.kt`, `data/media/MediaIdentityValidator.kt`
+- `permissions/SafContractHelper.kt`, `permissions/MediaPermissionManager.kt`
+- `ui/components/StickyActionBar.kt`, `ui/components/GlassBottomSheet.kt`, `ui/components/ConfirmActionSheet.kt`
+- `domain/model/MediaItem.kt`, `util/FileSizeFormatter.kt`
+
+### 2. Android platform APIs & API-level guards
+- **Rename / Move (MediaStore):** `ContentResolver.update(uri, ContentValues)` on `DISPLAY_NAME` / `RELATIVE_PATH` (API 29+ for owned items). Other-app items: `RecoverableSecurityException` (`Build.VERSION.SDK_INT == Build.VERSION_CODES.Q` / API 29) and `MediaStore.createWriteRequest()` (`Build.VERSION.SDK_INT >= Build.VERSION_CODES.R` / API 30+).
+- **Copy (MediaStore):** API 29+ `IS_PENDING = 1` on insert → bounded stream copy via `ContentResolver.openInputStream`/`openOutputStream` → verify → update `IS_PENDING = 0`.
+- **SAF operations:** `DocumentsContract.copyDocument()` / `moveDocument()` (API 24+), `renameDocument()` (API 21+, always adopt returned URI), `deleteDocument()` — always gated by `FLAG_SUPPORTS_COPY`, `FLAG_SUPPORTS_MOVE`, `FLAG_SUPPORTS_RENAME`, `FLAG_SUPPORTS_DELETE`.
+- **Share:** `Intent.ACTION_SEND` / `ACTION_SEND_MULTIPLE` via Android Sharesheet with `content://` URI, accurate MIME type, `ClipData`, and `Intent.FLAG_GRANT_READ_URI_PERMISSION`.
+- **Delete / Trash:** delegate shared-media trash & permanent delete to `MediaTrashManager` (`CAND-008`: `MediaStore.createTrashRequest()` / `createDeleteRequest()` on API 30+).
+
+### 3. Runtime flow
+**Happy path:**
+1. User selects currently accessible item(s) (excluding Hidden/Vault items from ordinary bulk flows) and chooses Move, Copy, Rename, Share, or Delete.
+2. Revalidate identity and current access via `MediaIdentityValidator` and `MediaPermissionManager` immediately before execution.
+3. Show target sheet (`GlassBottomSheet` / `ConfirmActionSheet`) with collision check and clear effect description (distinguishing Trash vs Permanent Delete).
+4. Execute I/O off the main thread (`Dispatchers.IO`) using bounded buffers, reporting progress and tracking per-item results for batches.
+5. For API 30+ non-owned items, launch the system `IntentSender` from `createWriteRequest` / `createTrashRequest` / `createDeleteRequest` and wait for activity result.
+6. Re-query source and destination providers after completion; replace any URI re-issued by `renameDocument()`.
+
+**Failure / Permission-revoked / Offline path:**
+1. On user cancel/denial of system consent, make zero mutations, preserve originals, and show cancelled feedback.
+2. On name collision, refuse silent overwrite and prompt for resolution.
+3. On copy interruption, low storage, or volume disconnect, leave source untouched and delete only the incomplete owned `IS_PENDING` destination when safe.
+4. When `FLAG_SUPPORTS_MOVE` is absent or cross-volume move is unsupported, do NOT run destructive copy-then-delete; offer Copy separately.
+5. For partial batch failures, display honest per-item status; never report false all-success.
+6. Operate 100% offline (Sharesheet is a user-initiated OS handoff, not a Leaf Gallery upload).
+
+### 4. Feature-specific hard prohibitions
+- Do NOT use `Uri.fromFile()`, `file://` URIs, or raw filesystem paths built from `RELATIVE_PATH`.
+- Do NOT silently overwrite existing destination files.
+- Do NOT silently turn an unsupported Move into copy-then-delete.
+- Do NOT use `IS_PENDING` as a hidden-album flag.
+- Do NOT request `MANAGE_MEDIA`, `MANAGE_EXTERNAL_STORAGE`, or `INTERNET`.
+- Do NOT add an unapproved `FileProvider` manifest entry or share decrypted Vault bytes through ordinary share caches.
+- Do NOT log filenames, paths, URIs, or metadata.
+
+### 5. Sticky Liquid Glass UI touchpoints
+- **`StickyActionBar`**: pinned frosted bottom capsule appearing during multi-select with crisp, high-contrast action icons/labels (48dp+ targets).
+- **`GlassBottomSheet`**: calm frosted rename / destination picker / copy-progress sheet with explicit Cancel control.
+- **`ConfirmActionSheet`**: high-contrast confirmation sheet separating **Move to Recently Deleted** from **Delete permanently** (never translucent-only for destructive intent).
+- **Blur-free fallback**: via `BlurCapability`, use crisp translucent tint/gradient surfaces with hairline edge borders.
+
+### 6. Acceptance criteria cross-link
+- [../ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md): Section 1 (`FR-001`, `FR-002`, `FR-003`, `FR-009`, `FR-010`), Section 4 (`UI-001`), Section 15 (`CAND-009` table).
+- **Execution status:** `NOT RUN` (no Android source/build exists yet).
+

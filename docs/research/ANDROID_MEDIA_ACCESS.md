@@ -109,3 +109,54 @@ All checks below are plans, not completed tests. Run them only after an approved
 - Exact P0 media actions and whether any edit/delete/write capability is approved.
 
 These are requirements and product decisions, not implementation approvals. Re-check official platform and Play documentation when Phase 3 starts and immediately before Play submission.
+
+## Google AI Studio Implementation Contract
+
+> **Status:** Planning contract only — `PH1-D01`, `PH1-D02`, `PH1-D03`, and `PH1-D12` remain **Open**. Cross-references: [Acceptance Criteria](../ACCEPTANCE_CRITERIA.md), [AI Studio Blueprint](../AI_STUDIO_BLUEPRINT.md), [File Tree](../FILE_TREE.md).
+
+### 1. Target Kotlin files (`com.leafgallery.app`)
+- `permissions/MediaPermissionState.kt`, `permissions/MediaPermissionManager.kt`, `permissions/SafContractHelper.kt`
+- `ui/screens/OnboardingScreen.kt`, `ui/components/PermissionStateCard.kt`, `ui/components/EmptyStateView.kt`
+- `data/media/MediaStoreDataSource.kt`, `data/media/MediaIdentityValidator.kt`
+- `MainActivity.kt`, `LeafGalleryApp.kt`
+
+### 2. Android platform APIs & API-level guards
+- `Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2` (API ≤ 32): legacy `Manifest.permission.READ_EXTERNAL_STORAGE` (only if included in approved `minSdk`).
+- `Build.VERSION.SDK_INT == Build.VERSION_CODES.TIRAMISU` (API 33): granular `Manifest.permission.READ_MEDIA_IMAGES` and `Manifest.permission.READ_MEDIA_VIDEO` requested separately per approved media scope.
+- `Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE` (API 34–35): add `Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED` handling to distinguish `FULL`, `PARTIAL_SELECTED`, and `DENIED` states and support user-initiated reselection.
+- `Build.VERSION.SDK_INT >= 36` (Android 16 / target API 36+): treat app-owned media as revocable if deselected in the system selected-media dialog; reconcile on resume and on query errors.
+- `ActivityResultContracts.PickVisualMedia` / `PickMultipleVisualMedia`: Photo Picker contract for selected-only/hybrid flows.
+- `ActivityResultContracts.OpenDocument` / `OpenDocumentTree`: SAF contract for user-selected documents outside MediaStore scope.
+- Note: Google Play policy checked 2026-12-26 requires targeting API 36+ for Play submissions from 2026-08-31 (`targetSdk` is distinct from `minSdk`).
+
+### 3. Runtime flow
+**Happy path:**
+1. On clean install, launch `OnboardingScreen` explaining offline local-media access before invoking any system dialog (never prompt blindly on first frame).
+2. On user action, evaluate `MediaPermissionManager.evaluateCurrentState()` for the active API level.
+3. Request only the permissions required for the chosen feature (`PH1-D01` pending: full gallery vs selected-only).
+4. Map OS result into `MediaPermissionState` (`FULL`, `PARTIAL_SELECTED`, `DENIED`, `IMAGES_ONLY`, `VIDEO_ONLY`, `PERMANENTLY_DENIED`) and expose honest scope messaging.
+5. On every `Lifecycle.Event.ON_RESUME`, re-evaluate `MediaPermissionState` and trigger a fresh `MediaStoreDataSource` query.
+
+**Failure / Permission-revoked / Offline path:**
+1. On `DENIED` or Settings revocation, clear cached media lists, counts, and thumbnails immediately; show `PermissionStateCard` with a calm retry or "Open App Settings" button (never loop OS prompts automatically).
+2. On `PARTIAL_SELECTED` with zero accessible items, explain that the selected set is empty rather than saying "no photos on device".
+3. On URI reopen failure (`SecurityException`, `FileNotFoundException`), drop the row and refresh accessible state without showing stale previews.
+4. Keep onboarding, permission explanation, Photo Picker, and SAF launch 100% functional offline.
+
+### 4. Feature-specific hard prohibitions
+- Do NOT declare `MANAGE_EXTERNAL_STORAGE` or `MANAGE_MEDIA`.
+- Do NOT declare `ACCESS_MEDIA_LOCATION` unless a separately approved feature explicitly needs unredacted location metadata.
+- Do NOT declare `INTERNET` permission or add any network client by default.
+- Do NOT interpret `READ_MEDIA_VISUAL_USER_SELECTED` or an image/video grant alone as proof of full-library access.
+- Do NOT use `file://` URIs or raw filesystem paths when passing selected media.
+- Do NOT bypass Photo Picker evaluation or fabricate Play Console declaration approval.
+
+### 5. Sticky Liquid Glass UI touchpoints
+- **`OnboardingScreen` & `PermissionStateCard`**: calm, spacious frosted glass card with restrained tint, hairline border, and clear primary + secondary actions (48dp+ touch targets).
+- **`StickyGlassTopBar`**: compact translucent scope indicator banner/chip when in `PARTIAL_SELECTED` mode with a user-initiated **Reselect** button.
+- **Blur-free fallback**: via `BlurCapability`, degrade gracefully to crisp translucent tint/gradient surfaces with full WCAG contrast even when blur is unavailable.
+
+### 6. Acceptance criteria cross-link
+- [../ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md): Section 1 (`FR-001`, `FR-002`, `FR-003`, `FR-009`, `FR-010`), Section 3 (Network gate), Section 4 (`UI-001`), Section 7 (Permission scenario matrix, 7.1 `PH1-D01`, 7.2 API/release-policy checks).
+- **Execution status:** `NOT RUN` (no Android source/build exists yet).
+

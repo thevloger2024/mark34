@@ -48,6 +48,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Refresh CAND-021/022 research with U²-Netp/U²-Net/ORMBG, task-specific enhancement candidates, current LiteRT CompiledModel/Play-services runtime guidance and NNAPI deprecation (research only; no model, runtime or dependency selected).
 - [x] Research built-in offline video editing options, codec/trim risks and dependency evaluation.
 - [x] Record Liquid Glass UI direction and research Android blur fallbacks/performance.
+- [x] Capture owner UI refinement: iPhone-inspired calm, simple-yet-refined Sticky Liquid Glass UI direction (`D-031`; final tokens and screens remain Phase 2).
 - [x] Research private vault storage, Keystore, biometric authentication and recovery risks.
 - [x] Extend CAND-007 research for authenticated encryption, authenticator API compatibility, hardware security levels, streaming large files, backup/D2D exclusion and recovery-export risks (CAND-007 remains Pending).
 - [x] Research Recently Deleted, MediaStore trash/restore, expiry metadata and older-Android fallback risks.
@@ -59,6 +60,7 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [x] Research CAND-023 Smart Delete swipe triage, review queue, undo and Android system-trash safety (CAND-023 remains Pending; implementation not approved).
 - [x] Prepare the [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md) with eleven non-binding defaults for explicit owner review.
 - [x] Prepare a Phase 1 gap analysis and non-binding proposed first-release staging for owner review.
+- [x] Add complete documentation/blueprint suite: [Work Tree](WORK_TREE.md), [Feature & Tool Tree](FEATURE_TOOL_TREE.md), [AI Studio Blueprint](AI_STUDIO_BLUEPRINT.md), and prompt kit `prompts/07`–`10` (`D-032`; documentation only — zero feature, permission, or code approvals implied).
 - [ ] Resolve the owner decisions and confirm the exact first-release P0/P1/P2 scope; do not infer approval from the proposal.
 - [ ] Capture remaining user ideas and define exact online-only functions.
 - [ ] Define enhancement operations, background-removal quality and model/package size/delivery.
@@ -114,6 +116,9 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [File tree](FILE_TREE.md)
 - [Plan tree](PLAN_TREE.md)
 - [Prompt tree](PROMPT_TREE.md)
+- [Work tree](WORK_TREE.md)
+- [Feature & Tool tree](FEATURE_TOOL_TREE.md)
+- [AI Studio blueprint](AI_STUDIO_BLUEPRINT.md)
 - [Feature feasibility](FEATURE_FEASIBILITY.md)
 - [On-device image tools research](research/ON_DEVICE_IMAGE_TOOLS.md)
 - [Built-in offline video tools research](research/VIDEO_EDITING_TOOLS.md)
@@ -130,6 +135,10 @@ A reliable, lightweight gallery for local photos/videos. No login, cloud backup,
 - [Smart Delete Owner Decision Brief](SMART_DELETE_OWNER_DECISIONS.md)
 - [Liquid Glass UI design system](decisions/UI_DESIGN_SYSTEM.md)
 - [AI Studio prompts](../prompts/README.md)
+  - [AI Studio super prompt](../prompts/07_AI_STUDIO_SUPER_PROMPT.md)
+  - [Tool build prompts](../prompts/08_TOOL_BUILD_PROMPTS.md)
+  - [Sticky Liquid Glass UI prompt](../prompts/09_STICKY_LIQUID_GLASS_UI_PROMPT.md)
+  - [Commands and rules](../prompts/10_COMMANDS_AND_RULES.md)
 - [Technology assessment](decisions/TECH_STACK.md)
 
 ## 5. Reporting
